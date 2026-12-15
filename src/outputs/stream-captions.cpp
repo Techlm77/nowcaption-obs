@@ -3,14 +3,6 @@
 
 #include "outputs/live.h"
 
-#include <set>
-
-bool StreamCaptionsOutput::can_carry(const std::string &language)
-{
-	static const std::set<std::string> other = {"zh", "ru", "uk", "el"};
-	return !other.count(language);
-}
-
 void StreamCaptionsOutput::configure(bool enabled, const std::string &language, double clear_after_s)
 {
 	enabled_ = enabled && can_carry(language);

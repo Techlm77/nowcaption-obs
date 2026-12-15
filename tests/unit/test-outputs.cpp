@@ -4,6 +4,7 @@
 #include "outputs/caption-feed.h"
 #include "outputs/caption-rows.h"
 #include "outputs/srt.h"
+#include "outputs/stream-captions.h"
 #include "util/files.h"
 
 using namespace nc;
@@ -54,6 +55,28 @@ int main()
 		CHECK(c.stopped(&started).empty() && started < 0);
 		CHECK_EQ(ustr(upath(srt_path("/videos/2026-12-15 10-00-00.mkv", "en", "Mic"))),
 			 "/videos/2026-12-15 10-00-00.en.srt");
+	}
+	{ // Persian, written right to left: the text outputs keep its words in reading order, with nothing added (a
+		// Text source, a player or an editor lays them out from the right itself)
+		CaptionRows rows;
+		CaptionRows::Options o;
+		o.rows = 2;
+		o.columns = 16;
+		o.min_interval_s = 0;
+		rows.set_options(o);
+		rows.passage("من هر روز با Linux و Windows 11 کار می کنم", 0.0);
+		auto t = rows.due(0.0);
+		CHECK(t && *t == "Linux و Windows\n11 کار می کنم");
+		std::string line = "سال ۱۴۰۳ را دوست دارم، شما چطور؟";
+		CHECK_EQ(format_srt({{100.6, line}}, 100.0, 110.0),
+			 "1\n00:00:00,100 --> 00:00:02,233\n" + line + "\n\n");
+		CHECK_EQ(ustr(upath(srt_path("/videos/a.mkv", "fa", "Mic"))), "/videos/a.fa.srt");
+	}
+	{ // the stream's caption track carries Latin letters only
+		for (const char *lang : {"en", "es", "fr", "de", "pt", "pl", "cs", "hr", "sk"})
+			CHECK(StreamCaptionsOutput::can_carry(lang));
+		for (const char *lang : {"zh", "ru", "uk", "el", "fa", "ar", "he", "ja", ""})
+			CHECK(!StreamCaptionsOutput::can_carry(lang));
 	}
 	{
 		auto feed = std::make_shared<CaptionFeed>();
