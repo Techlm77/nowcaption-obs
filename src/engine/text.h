@@ -28,6 +28,8 @@ char32_t to_upper(char32_t c);
 #define NC_CJK_CLOSE U"、。，．！？：；）］｝〉》」』】〕〗〙〛〞〟"
 inline constexpr std::u32string_view CJK_OPEN = NC_CJK_OPEN;
 inline constexpr std::u32string_view CJK_CLOSE = NC_CJK_CLOSE;
+// Persian (and Arabic) comma, semicolon and question mark: they end a clause or sentence as , ; ? do (words.py).
+#define NC_ARABIC_MARKS U"،؛؟"
 inline bool in_set(std::u32string_view set, char32_t c)
 {
 	return set.find(c) != std::u32string_view::npos;

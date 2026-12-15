@@ -120,6 +120,22 @@ int main()
 		run.feed(1.5, 1000);
 		CHECK_EQ(run.last(), "hola. que tal");
 	}
+	{ // the same with Persian's question mark (the app's test_a_late_persian_question_mark_goes_back_to_the_end_of_its_line)
+		FakeRecognizer rec([W](int, double t) {
+			return t > W + 2.2 ? "حال شما چطور است ؟ خوبم." : t > W + 0.3 ? "حال شما چطور است" : "";
+		});
+		Run run(rec, nullptr, true);
+		run.feed(1.0, 1000);
+		run.feed(
+			1.5,
+			3); // quiet (not loud for long without new words, which the overlap fix would take for two voices)
+		CHECK(run.cap.count() == 1);
+		run.feed(0.5, 1000);
+		CHECK_EQ(run.last(), "حال شما چطور است؟ خوبم.");
+		run.feed(1.0, 3);
+		run.cap.finish();
+		CHECK(run.lines.size() == 2 && run.lines[0] == "حال شما چطور است؟" && run.lines[1] == "خوبم.");
+	}
 	{ // two voices: the stream stops giving words in loud sound; a fresh stream hears them (the overlap fix)
 		FakeRecognizer rec([W](int s, double t) {
 			if (s > 0)
