@@ -70,7 +70,7 @@ flowchart TB
 | `src/engine/captioner.{h,cpp}` | Audio → lines: warm-up, decoding, line ends at pauses, restart after digital silence (`captioner.py`). |
 | `src/engine/captioner-lines.cpp` | Lines → the caption passage: punctuation of the live lines, frozen older lines, growing words. |
 | `src/engine/captioner-watch.cpp` | The overlap fix (`unstick`): a fresh stream when the model stops hearing a voice. |
-| `src/packs/catalogue.*` | The list of downloadable languages (`languages-2.json`), checked as the app checks it. |
+| `src/packs/catalogue.*` | The list of downloadable languages (`languages-3.json`), checked as the app checks it. |
 | `src/packs/manifest.*` | A pack's `manifest.json`, installed packs, which are complete. |
 | `src/packs/names.*` | Shared checks: plain file names, pack ids, SHA-256 strings. |
 | `src/packs/models.*` | Each language's model files and decoding (English files and their SHA-256s, Chinese beam search and hot words). |
@@ -92,6 +92,7 @@ flowchart TB
 | `src/style/caption-style.*` | The style settings and their defaults (the desktop app's look). |
 | `src/style/word-tracker.*` | Words followed from update to update (appear times for fades; hidden after a silence); rows by characters. |
 | `src/style/layout.*` | Rows of at most a width, from a measuring function. |
+| `src/style/bidi.*`, `bidi-table.h` | A passage written right to left (Persian): each row placed from the right, Latin words kept in their order (the app's rule); each character's direction from Unicode's data (`tests/tools/bidi_table.py`). |
 | `src/style/motion.*` | Easing, word fade, rows gliding up (the app's timings). |
 | `src/style/render.*`, `blur.*` | Qt drawing: box, words as cached sprites with outline and blurred shadow. |
 | `src/ui/filter-properties.*` | The filter's settings in OBS (language, download, Text source, stream captions, subtitles). |
@@ -116,8 +117,8 @@ flowchart TB
 | `tests/unit/test-catalogue.cpp` | `packs/catalogue`, `manifest`, `names`, `models` |
 | `tests/unit/test-tar-install.cpp` | `packs/tar`, `packs/install`: good packs, path traversal, links, devices, wrong SHA-256/size, cut-off archives |
 | `tests/unit/test-caption-worker.cpp` | `audio/input-buffer`, `audio/caption-worker` with fake models |
-| `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `srt`, `caption-feed` |
-| `tests/unit/test-style.cpp` | `style/word-tracker`, `layout`, `motion`, `caption-style` |
+| `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `srt`, `caption-feed`, which languages stream captions carry |
+| `tests/unit/test-style.cpp` | `style/word-tracker`, `layout`, `bidi`, `motion`, `caption-style` |
 | `tests/unit/test-render.cpp` | `style/render` (Qt offscreen): pixels of several styles, frame time; writes PNGs |
 | `tests/tools/replay_record.py` + `nowcaption-cli replay` | The port against the desktop app's Python Captioner, call for call, on real models |
 | `tests/tools/reference.py` + `nowcaption-cli run` + `compare.py` | Word error rate of both engines on the same clips (`run-comparison.sh` runs all of it) |
@@ -146,6 +147,7 @@ The results of every check so far are in [TEST-RESULTS.md](TEST-RESULTS.md).
 | The language list is wrong or a new language is missing | `packs/catalogue.cpp`, `data/languages.json`, Check for new languages (`Languages::check_for_new`) | `test-catalogue` |
 | Font, colour, outline, shadow or box looks wrong | `style/render.cpp`, `style/caption-style.h`, `ui/source-properties.cpp` (settings → style) | `test-render` (look at its PNGs) |
 | Rows wrap oddly, words fade or glide wrongly | `style/layout.cpp`, `style/motion.cpp`, `style/word-tracker.cpp` | `test-style` |
+| Persian words in the wrong order or against the wrong side | `style/bidi.cpp` (which passages read right to left, which words keep left to right), `style/render.cpp` (`sprite`) | `test-style`, `test-render` (its `persian-*.png`) |
 | The caption source shows nothing | `obs/source.cpp` (feed lookup, sample text), `outputs/caption-feed.cpp`, the filter's status (`ui/status-text.cpp`) | `test-outputs`, `obs-headless/run.sh` |
 | The Text source is not updated | `outputs/text-source.cpp`, `outputs/caption-rows.cpp` | `test-outputs`, `obs-headless/run.sh` |
 | Stream captions don't show on a platform | `outputs/stream-captions.cpp` (Latin only, 1 a second), `outputs/live.cpp` (streaming output); the platform must show captions sent in the video | a test stream to the platform |

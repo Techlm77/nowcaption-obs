@@ -29,11 +29,11 @@ NowCaption för OBS fungerar på Windows, macOS och Linux, med OBS Studio 31 ell
 - **Textning i själva streamen.** Den kan också skicka textningen i själva streamen, för plattformar där
   tittarna kan slå på textning i sin spelare (CC).
 - **Undertextfiler.** Varje inspelning får en `.srt`-undertextfil bredvid sig, klar att ladda upp med videon.
-- **20 språk.** Engelska, samt kinesiska (普通话), kroatiska (Hrvatski), tjeckiska (Čeština), danska (Dansk),
+- **21 språk.** Engelska, samt kinesiska (普通话), kroatiska (Hrvatski), tjeckiska (Čeština), danska (Dansk),
   nederländska (Nederlands), finska (Suomi), franska (Français), tyska (Deutsch), grekiska (Ελληνικά), ungerska
-  (Magyar), italienska (Italiano), polska (Polski), portugisiska (Português), rumänska (Română), ryska (Русский),
-  slovakiska (Slovenčina), spanska (Español), svenska (Svenska) och ukrainska (Українська). Varje språk laddas ned en
-  gång, när du väljer det (cirka 120 MB; kinesiska 166 MB), och sparas på din dator.
+  (Magyar), italienska (Italiano), persiska (فارسی), polska (Polski), portugisiska (Português), rumänska (Română),
+  ryska (Русский), slovakiska (Slovenčina), spanska (Español), svenska (Svenska) och ukrainska (Українська). Varje
+  språk laddas ned en gång, när du väljer det (cirka 120 MB; kinesiska 166 MB), och sparas på din dator.
 - **Lätt för datorn.** Talmodellen körs på en enda processortråd, bredvid ditt spel och din kodare; inget grafikkort
   används för textningen.
 

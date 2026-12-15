@@ -30,11 +30,11 @@ NowCaption za OBS radi na Windowsima, macOS-u i Linuxu, uz OBS Studio 31 ili nov
   gledatelji mogu uključiti titlove u svom reproduktoru (CC).
 - **Datoteke titlova.** Svaka snimka dobiva uz sebe datoteku titlova `.srt`, spremnu za prijenos zajedno s
   videozapisom.
-- **20 jezika.** Engleski te kineski (普通话), hrvatski, češki (Čeština), danski (Dansk), nizozemski (Nederlands),
-  finski (Suomi), francuski (Français), njemački (Deutsch), grčki (Ελληνικά), mađarski (Magyar), talijanski
-  (Italiano), poljski (Polski), portugalski (Português), rumunjski (Română), ruski (Русский), slovački (Slovenčina),
-  španjolski (Español), švedski (Svenska) i ukrajinski (Українська). Svaki se jezik preuzima jednom, kad ga odaberete
-  (oko 120 MB; kineski 166 MB), i ostaje na vašem računalu.
+- **21 jezik.** Engleski te kineski (普通话), hrvatski, češki (Čeština), danski (Dansk), nizozemski (Nederlands), finski
+  (Suomi), francuski (Français), njemački (Deutsch), grčki (Ελληνικά), mađarski (Magyar), talijanski (Italiano),
+  perzijski (فارسی), poljski (Polski), portugalski (Português), rumunjski (Română), ruski (Русский), slovački
+  (Slovenčina), španjolski (Español), švedski (Svenska) i ukrajinski (Українська). Svaki se jezik preuzima jednom,
+  kad ga odaberete (oko 120 MB; kineski 166 MB), i ostaje na vašem računalu.
 - **Lagan za vaše računalo.** Model za prepoznavanje govora radi na jednoj CPU niti, uz vašu igru i vaš enkoder; za
   titlove se ne koristi grafička kartica.
 

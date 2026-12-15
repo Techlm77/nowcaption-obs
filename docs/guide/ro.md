@@ -33,11 +33,11 @@ NowCaption pentru OBS funcționează pe Windows, macOS și Linux, cu OBS Studio 
   le permit spectatorilor să activeze subtitrările în player (CC).
 - **Fișiere de subtitrări.** Fiecare înregistrare primește lângă ea un fișier de subtitrări `.srt`, gata de încărcat
   împreună cu videoclipul.
-- **20 de limbi.** Engleză, plus chineză (普通话), croată (Hrvatski), cehă (Čeština), daneză (Dansk), neerlandeză
+- **21 de limbi.** Engleză, plus chineză (普通话), croată (Hrvatski), cehă (Čeština), daneză (Dansk), neerlandeză
   (Nederlands), finlandeză (Suomi), franceză (Français), germană (Deutsch), greacă (Ελληνικά), maghiară (Magyar),
-  italiană (Italiano), poloneză (Polski), portugheză (Português), română (Română), rusă (Русский), slovacă
-  (Slovenčina), spaniolă (Español), suedeză (Svenska) și ucraineană (Українська). Fiecare limbă se descarcă o singură
-  dată, când o alegeți (circa 120 MB; chineza 166 MB), și rămâne pe computer.
+  italiană (Italiano), persană (فارسی), poloneză (Polski), portugheză (Português), română (Română), rusă (Русский),
+  slovacă (Slovenčina), spaniolă (Español), suedeză (Svenska) și ucraineană (Українська). Fiecare limbă se descarcă o
+  singură dată, când o alegeți (circa 120 MB; chineza 166 MB), și rămâne pe computer.
 - **Ușor pentru computer.** Modelul vocal rulează pe un singur fir de execuție al procesorului, alături de joc și de
   encoder; pentru subtitrări nu se folosește placa video.
 

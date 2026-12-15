@@ -34,11 +34,11 @@ NowCaption for OBS works on Windows, macOS and Linux, with OBS Studio 31 or newe
 - **Captions inside the stream.** It can also send the captions in the stream itself, for platforms
   that let viewers turn captions on in their player (CC).
 - **Subtitle files.** Each recording gets a `.srt` subtitle file beside it, ready to upload with the video.
-- **20 languages.** English, and Chinese (普通话), Croatian (Hrvatski), Czech (Čeština), Danish (Dansk), Dutch
+- **21 languages.** English, and Chinese (普通话), Croatian (Hrvatski), Czech (Čeština), Danish (Dansk), Dutch
   (Nederlands), Finnish (Suomi), French (Français), German (Deutsch), Greek (Ελληνικά), Hungarian (Magyar),
-  Italian (Italiano), Polish (Polski), Portuguese (Português), Romanian (Română), Russian (Русский), Slovak
-  (Slovenčina), Spanish (Español), Swedish (Svenska) and Ukrainian (Українська). Each language is downloaded
-  once, when you choose it (about 120 MB; Chinese 166 MB), and kept on your computer.
+  Italian (Italiano), Persian (فارسی), Polish (Polski), Portuguese (Português), Romanian (Română), Russian
+  (Русский), Slovak (Slovenčina), Spanish (Español), Swedish (Svenska) and Ukrainian (Українська). Each
+  language is downloaded once, when you choose it (about 120 MB; Chinese 166 MB), and kept on your computer.
 - **Light on your computer.** The speech model runs on one CPU thread, beside your game and your encoder; no
   graphics card is used for captions.
 

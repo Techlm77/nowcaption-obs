@@ -30,11 +30,11 @@ NowCaption OBS:lle toimii Windowsissa, macOSissa ja Linuxissa, OBS Studion versi
   katsojat voivat ottaa tekstityksen käyttöön soittimessaan (CC).
 - **Tekstitystiedostot.** Jokainen tallenne saa viereensä `.srt`-tekstitystiedoston, joka on valmis lähetettäväksi
   palveluun videon mukana.
-- **20 kieltä.** Englanti sekä kiina (普通话), kroatia (Hrvatski), tšekki (Čeština), tanska (Dansk), hollanti
+- **21 kieltä.** Englanti sekä kiina (普通话), kroatia (Hrvatski), tšekki (Čeština), tanska (Dansk), hollanti
   (Nederlands), suomi, ranska (Français), saksa (Deutsch), kreikka (Ελληνικά), unkari (Magyar), italia (Italiano),
-  puola (Polski), portugali (Português), romania (Română), venäjä (Русский), slovakki (Slovenčina), espanja (Español),
-  ruotsi (Svenska) ja ukraina (Українська). Jokainen kieli ladataan kerran, kun valitset sen (noin 120 MB; kiina
-  166 MB), ja se säilyy tietokoneellasi.
+  persia (فارسی), puola (Polski), portugali (Português), romania (Română), venäjä (Русский), slovakki (Slovenčina),
+  espanja (Español), ruotsi (Svenska) ja ukraina (Українська). Jokainen kieli ladataan kerran, kun valitset sen (noin
+  120 MB; kiina 166 MB), ja se säilyy tietokoneellasi.
 - **Kevyt tietokoneellesi.** Puhemalli toimii yhdellä suoritinsäikeellä pelisi ja enkooderisi rinnalla;
   tekstitykseen ei käytetä näytönohjainta.
 

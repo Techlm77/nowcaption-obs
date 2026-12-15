@@ -30,11 +30,11 @@ NowCaption til OBS virker på Windows, macOS og Linux, med OBS Studio 31 eller n
   platforme, hvor seerne kan slå undertekster til i deres afspiller (CC).
 - **Undertekstfiler.** Hver optagelse får en `.srt`-undertekstfil ved siden af sig, klar til at blive uploadet sammen
   med videoen.
-- **20 sprog.** Engelsk samt kinesisk (普通话), kroatisk (Hrvatski), tjekkisk (Čeština), dansk, nederlandsk
+- **21 sprog.** Engelsk samt kinesisk (普通话), kroatisk (Hrvatski), tjekkisk (Čeština), dansk, nederlandsk
   (Nederlands), finsk (Suomi), fransk (Français), tysk (Deutsch), græsk (Ελληνικά), ungarsk (Magyar), italiensk
-  (Italiano), polsk (Polski), portugisisk (Português), rumænsk (Română), russisk (Русский), slovakisk (Slovenčina),
-  spansk (Español), svensk (Svenska) og ukrainsk (Українська). Hvert sprog downloades én gang, når du vælger det (ca.
-  120 MB; kinesisk 166 MB), og gemmes på din computer.
+  (Italiano), persisk (فارسی), polsk (Polski), portugisisk (Português), rumænsk (Română), russisk (Русский),
+  slovakisk (Slovenčina), spansk (Español), svensk (Svenska) og ukrainsk (Українська). Hvert sprog downloades én
+  gang, når du vælger det (ca. 120 MB; kinesisk 166 MB), og gemmes på din computer.
 - **Let for din computer.** Talemodellen kører på én CPU-tråd ved siden af dit spil og din encoder; der bruges intet
   grafikkort til underteksterne.
 

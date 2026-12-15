@@ -29,11 +29,11 @@ NowCaption voor OBS werkt op Windows, macOS en Linux, met OBS Studio 31 of nieuw
 - **Ondertiteling in de stream.** Het kan de ondertiteling ook in de stream zelf meesturen, voor platforms
   waarop kijkers ondertiteling in hun speler kunnen inschakelen (CC).
 - **Ondertitelbestanden.** Elke opname krijgt er een `.srt`-ondertitelbestand naast, klaar om met de video te uploaden.
-- **20 talen.** Engels, en Chinees (普通话), Kroatisch (Hrvatski), Tsjechisch (Čeština), Deens (Dansk), Nederlands,
-  Fins (Suomi), Frans (Français), Duits (Deutsch), Grieks (Ελληνικά), Hongaars (Magyar), Italiaans (Italiano), Pools
-  (Polski), Portugees (Português), Roemeens (Română), Russisch (Русский), Slowaaks (Slovenčina), Spaans (Español),
-  Zweeds (Svenska) en Oekraïens (Українська). Elke taal wordt één keer gedownload, wanneer u die kiest (ongeveer
-  120 MB; Chinees 166 MB), en blijft op uw computer staan.
+- **21 talen.** Engels, en Chinees (普通话), Kroatisch (Hrvatski), Tsjechisch (Čeština), Deens (Dansk), Nederlands,
+  Fins (Suomi), Frans (Français), Duits (Deutsch), Grieks (Ελληνικά), Hongaars (Magyar), Italiaans (Italiano),
+  Perzisch (فارسی), Pools (Polski), Portugees (Português), Roemeens (Română), Russisch (Русский), Slowaaks
+  (Slovenčina), Spaans (Español), Zweeds (Svenska) en Oekraïens (Українська). Elke taal wordt één keer gedownload,
+  wanneer u die kiest (ongeveer 120 MB; Chinees 166 MB), en blijft op uw computer staan.
 - **Licht voor uw computer.** Het spraakmodel draait op één CPU-thread, naast uw game en uw encoder; voor de
   ondertiteling wordt geen videokaart gebruikt.
 

@@ -33,12 +33,12 @@ NowCaption pour OBS fonctionne sous Windows, macOS et Linux, avec OBS Studio 31 
   plateformes qui permettent aux spectateurs d'activer les sous-titres dans leur lecteur (CC).
 - **Des fichiers de sous-titres.** Chaque enregistrement reçoit à côté de lui un fichier de sous-titres `.srt`, prêt à
   être mis en ligne avec la vidéo.
-- **20 langues.** L'anglais, ainsi que le chinois (普通话), le croate (Hrvatski), le tchèque (Čeština), le danois
-  (Dansk), le néerlandais (Nederlands), le finnois (Suomi), le français, l'allemand (Deutsch), le grec (Ελληνικά), le
-  hongrois (Magyar), l'italien (Italiano), le polonais (Polski), le portugais (Português), le roumain (Română), le russe
-  (Русский), le slovaque (Slovenčina), l'espagnol (Español), le suédois (Svenska) et l'ukrainien (Українська). Chaque
-  langue est téléchargée une seule fois, quand vous la choisissez (environ 120 Mo ; le chinois 166 Mo), et conservée
-  sur votre ordinateur.
+- **21 langues.** L'anglais, ainsi que le chinois (普通话), le croate (Hrvatski), le tchèque (Čeština), le danois (Dansk),
+  le néerlandais (Nederlands), le finnois (Suomi), le français, l'allemand (Deutsch), le grec (Ελληνικά), le hongrois
+  (Magyar), l'italien (Italiano), le persan (فارسی), le polonais (Polski), le portugais (Português), le roumain
+  (Română), le russe (Русский), le slovaque (Slovenčina), l'espagnol (Español), le suédois (Svenska) et l'ukrainien
+  (Українська). Chaque langue est téléchargée une seule fois, quand vous la choisissez (environ 120 Mo ; le chinois
+  166 Mo), et conservée sur votre ordinateur.
 - **Léger pour votre ordinateur.** Le modèle vocal tourne sur un seul thread du processeur, à côté de votre jeu et de
   votre encodeur ; aucune carte graphique n'est utilisée pour les sous-titres.
 

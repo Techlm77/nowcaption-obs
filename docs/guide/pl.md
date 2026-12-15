@@ -30,11 +30,11 @@ NowCaption dla OBS działa w systemach Windows, macOS i Linux, z OBS Studio 31 l
 - **Napisy w samym streamie.** Może też wysyłać napisy w samym streamie, dla platform, na których widzowie
   mogą włączyć napisy w odtwarzaczu (CC).
 - **Pliki napisów.** Każde nagranie dostaje obok siebie plik napisów `.srt`, gotowy do przesłania razem z filmem.
-- **20 języków.** Angielski oraz chiński (普通话), chorwacki (Hrvatski), czeski (Čeština), duński (Dansk),
-  niderlandzki (Nederlands), fiński (Suomi), francuski (Français), niemiecki (Deutsch), grecki (Ελληνικά), węgierski
-  (Magyar), włoski (Italiano), polski (Polski), portugalski (Português), rumuński (Română), rosyjski (Русский),
-  słowacki (Slovenčina), hiszpański (Español), szwedzki (Svenska) i ukraiński (Українська). Każdy język jest
-  pobierany raz, gdy go wybierzesz (około 120 MB; chiński 166 MB), i zostaje na twoim komputerze.
+- **21 języków.** Angielski oraz chiński (普通话), chorwacki (Hrvatski), czeski (Čeština), duński (Dansk), niderlandzki
+  (Nederlands), fiński (Suomi), francuski (Français), niemiecki (Deutsch), grecki (Ελληνικά), węgierski (Magyar),
+  włoski (Italiano), perski (فارسی), polski (Polski), portugalski (Português), rumuński (Română), rosyjski
+  (Русский), słowacki (Slovenčina), hiszpański (Español), szwedzki (Svenska) i ukraiński (Українська). Każdy język
+  jest pobierany raz, gdy go wybierzesz (około 120 MB; chiński 166 MB), i zostaje na twoim komputerze.
 - **Lekki dla komputera.** Model mowy działa na jednym wątku procesora, obok twojej gry i enkodera; do napisów nie
   jest używana karta graficzna.
 
