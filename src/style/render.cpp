@@ -100,9 +100,11 @@ void CaptionRenderer::relayout(const std::vector<ShownWord> &words, double now)
 // A word drawn once in the style, with its outline and blurred shadow, ready to be put on the caption each
 // frame: turning text into paths, stroking and blurring them is most of the cost of drawing, and a word
 // stays on screen for many frames (fading in, gliding up). Neighbouring words' shadows overlap a little,
-// as they would on one layer.
-const CaptionRenderer::Sprite &CaptionRenderer::sprite(const std::string &text, double width)
+// as they would on one layer. right_to_left: a number or marks in a right-to-left passage, drawn after a
+// right-to-left mark (U+200F, which has no width) so that its marks go on its left, where it ends ("۱۴۰۲،").
+const CaptionRenderer::Sprite &CaptionRenderer::sprite(const std::string &word, double width, bool right_to_left)
 {
+	const std::string text = right_to_left ? "\xE2\x80\x8F" + word : word; // U+200F in UTF-8
 	auto it = sprites_.find(text);
 	if (it != sprites_.end())
 		return it->second;
@@ -208,7 +210,7 @@ bool CaptionRenderer::render(const std::vector<ShownWord> &words, uint64_t versi
 		for (const RowWord &w : row.words) {
 			double a = motion::word_alpha(words[w.index].appeared, now, word_s);
 			moving = moving || a < 1;
-			const Sprite &sp = sprite(texts_[w.index], w.width);
+			const Sprite &sp = sprite(texts_[w.index], w.width, w.right_to_left);
 			p.setOpacity(a * opacity);
 			p.drawImage(QPointF(std::round(x0 + w.x) + sp.origin.x(), std::round(y) + sp.origin.y()),
 				    sp.image);

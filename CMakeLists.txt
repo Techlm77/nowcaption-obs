@@ -65,6 +65,7 @@ target_sources(
     src/outputs/caption-feed.cpp
     src/outputs/caption-rows.cpp
     src/outputs/srt.cpp
+    src/style/bidi.cpp
     src/style/caption-style.cpp
     src/style/layout.cpp
     src/style/motion.cpp

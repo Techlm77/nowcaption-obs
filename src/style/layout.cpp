@@ -1,6 +1,8 @@
 // NowCaption for OBS: the visible words wrapped into rows (see layout.h).
 #include "style/layout.h"
 
+#include "style/bidi.h"
+
 std::vector<Row> layout_rows(const std::vector<ShownWord> &words, const std::vector<std::string> &texts,
 			     double max_width, double space_width,
 			     const std::function<double(const std::string &)> &measure)
@@ -25,5 +27,6 @@ std::vector<Row> layout_rows(const std::vector<ShownWord> &words, const std::vec
 	}
 	if (!row.words.empty())
 		rows.push_back(std::move(row));
+	bidi::place_rows(rows, texts);
 	return rows;
 }

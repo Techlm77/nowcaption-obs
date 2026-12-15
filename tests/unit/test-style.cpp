@@ -1,12 +1,37 @@
 // Tests of the style's maths: words followed from update to update (style/word-tracker), rows
-// (style/layout), motion (style/motion) and colours (style/caption-style).
+// (style/layout), right-to-left rows (style/bidi), motion (style/motion) and colours (style/caption-style).
 #include "check.h"
+#include "engine/text.h"
+#include "style/bidi.h"
 #include "style/caption-style.h"
 #include "style/layout.h"
 #include "style/motion.h"
 #include "style/word-tracker.h"
 
 #include <cmath>
+
+// Rows of a passage, each word as wide as its characters, a space 1 wide.
+static std::vector<Row> rows_of(const std::string &passage, double max_width, std::vector<std::string> *texts = nullptr)
+{
+	WordTracker w;
+	w.update(passage, 0);
+	std::vector<std::string> t;
+	for (auto &x : w.words())
+		t.push_back(x.text);
+	if (texts)
+		*texts = t;
+	return layout_rows(w.words(), t, max_width, 1,
+			   [](const std::string &s) { return (double)nc::from_utf8(s).size(); });
+}
+
+// A row's words as drawn, left to right.
+static std::string drawn(const Row &row, const std::vector<std::string> &texts)
+{
+	std::string s;
+	for (auto &w : row.words)
+		s += (s.empty() ? "" : "|") + texts[w.index];
+	return s;
+}
 
 int main()
 {
@@ -38,6 +63,88 @@ int main()
 		auto rows = layout_rows(w.words(), texts, 7, 1, [](const std::string &s) { return (double)s.size(); });
 		CHECK(rows.size() == 2 && rows[0].words.size() == 2 && rows[0].width == 6 && rows[1].key == "cccc d");
 		CHECK(rows[1].words[1].x == 5);
+	}
+	{ // right to left: each character's direction, from Unicode's data
+		using bidi::Class;
+		CHECK(bidi::class_of(U'a') == Class::L && bidi::class_of(U'я') == Class::L &&
+		      bidi::class_of(U'中') == Class::L);
+		CHECK(bidi::class_of(U'ب') == Class::R && bidi::class_of(U'پ') == Class::R &&
+		      bidi::class_of(U'א') == Class::R);
+		CHECK(bidi::class_of(U'؟') == Class::R &&
+		      bidi::class_of(0x200F) == Class::R); // AL; the right-to-left mark
+		CHECK(bidi::class_of(U'1') == Class::EN && bidi::class_of(U'۱') == Class::EN &&
+		      bidi::class_of(U'١') == Class::AN);
+		CHECK(bidi::class_of(U' ') == Class::Other && bidi::class_of(U'،') == Class::Other &&
+		      bidi::class_of(0x064E) == Class::Other &&
+		      bidi::class_of(0x200C) == Class::Other); // a mark, the ZWNJ
+		CHECK(bidi::class_of(U'!') == Class::Other && bidi::class_of(0x2014) == Class::Other &&
+		      bidi::class_of(0) == Class::Other);
+	}
+	{ // a passage reads right to left when more of its letters do
+		CHECK(bidi::right_to_left({"سلام", "دنیا"}));
+		CHECK(!bidi::right_to_left({"hello", "سلام"})); // 5 letters to 4
+		CHECK(!bidi::right_to_left({"۱۴۰۳", "2024"}));  // digits are not letters
+		CHECK(!bidi::right_to_left({}));
+		CHECK(!bidi::right_to_left({"Hello", "world"}));
+		CHECK(bidi::right_to_left({"من", "با", "Linux", "کار", "می", "کنم"}));
+	}
+	{ // which words keep left to right inside a right-to-left passage
+		std::vector<std::string> w = {"من", "با", "Linux", "و", "Windows", "11", "کار", "سال", "۱۴۰۳", "را"};
+		std::vector<bool> ltr = bidi::left_to_right_words(w);
+		CHECK(ltr == (std::vector<bool>{false, false, true, false, true, true, false, false, false, false}));
+		// a number after a Latin word reads with it, in Persian digits too; Arabic digits do not (as UAX #9 says)
+		CHECK(bidi::left_to_right_words({"با", "Windows", "۱۱"}) == (std::vector<bool>{false, true, true}));
+		CHECK(bidi::left_to_right_words({"با", "Windows", "١١"}) == (std::vector<bool>{false, true, false}));
+		CHECK(bidi::left_to_right_words({"۱۱", "Windows"}) == (std::vector<bool>{false, true}));
+		// marks alone go with Latin words on both sides, otherwise with the passage
+		CHECK(bidi::left_to_right_words({"با", "Linux", "-", "Windows", "-", "کار"}) ==
+		      (std::vector<bool>{false, true, true, true, false, false}));
+		CHECK(bidi::left_to_right_words({"-", "Linux"}) == (std::vector<bool>{false, true}));
+		// a number or marks reading right to left is drawn right to left, so its comma ends up on its left
+		CHECK(bidi::shape_right_to_left("۱۴۰۳،", false) && bidi::shape_right_to_left("،", false));
+		CHECK(!bidi::shape_right_to_left("۱۴۰۳", true) && !bidi::shape_right_to_left("سال", false) &&
+		      !bidi::shape_right_to_left("Linux", false));
+	}
+	{ // right-to-left rows: placed from the right, a run of Latin words and its number kept in order
+		std::vector<std::string> t;
+		auto rows = rows_of("سلام دنیا Linux 11 خوب", 100, &t);
+		CHECK(rows.size() == 1 && rows[0].width == 22);
+		CHECK_EQ(drawn(rows[0], t), "خوب|Linux|11|دنیا|سلام");
+		auto &w = rows[0].words;
+		CHECK(w[0].x == 0 && w[1].x == 4 && w[2].x == 10 && w[3].x == 13 && w[4].x == 18);
+		CHECK(rows[0].key == "سلام دنیا linux 11 خوب"); // the key stays in reading order
+		CHECK(!w[2].right_to_left);
+		// wrapped: each row starts at its right end, as the desktop app's rows do
+		rows = rows_of("یک دو سه چهار پنج شش هفت", 12, &t);
+		CHECK(rows.size() == 3);
+		CHECK_EQ(drawn(rows[0], t), "سه|دو|یک");
+		CHECK_EQ(drawn(rows[1], t), "شش|پنج|چهار");
+		CHECK(rows[0].words.back().x + rows[0].words.back().width == rows[0].width);
+		CHECK(rows[0].words.front().x == 0);
+		// a run of Latin words across a row's end keeps its order on both rows
+		rows = rows_of("من با Visual Studio Code کار می کنم و سال ۱۴۰۳، خوب بود", 22, &t);
+		CHECK(rows.size() == 3);
+		CHECK_EQ(drawn(rows[0], t), "Visual|Studio|با|من");
+		CHECK_EQ(drawn(rows[1], t), "سال|و|کنم|می|کار|Code");
+		CHECK_EQ(drawn(rows[2], t), "بود|خوب|۱۴۰۳،");
+		CHECK(rows[2].words[2].right_to_left && !rows[2].words[0].right_to_left);
+		// anything else is left as it was: English, and Persian outnumbered by Latin letters
+		rows = rows_of("aaa bb cccc d", 7, &t);
+		CHECK_EQ(drawn(rows[0], t), "aaa|bb");
+		rows = rows_of("Visual Studio Code و", 100, &t);
+		CHECK_EQ(drawn(rows[0], t), "Visual|Studio|Code|و");
+		CHECK(rows[0].words[3].x == 19);
+		// words hidden after a silence do not count
+		WordTracker h;
+		h.update("hello there everyone", 0);
+		h.hide_all();
+		h.update("hello there everyone سلام دنیا", 1);
+		std::vector<std::string> ht;
+		for (auto &x : h.words())
+			ht.push_back(x.text);
+		rows = layout_rows(h.words(), ht, 100, 1,
+				   [](const std::string &s) { return (double)nc::from_utf8(s).size(); });
+		CHECK(rows.size() == 1 && drawn(rows[0], ht) == "دنیا|سلام");
 	}
 	{ // motion: the desktop app's easing and glide
 		CHECK(motion::ease_out(0) == 0 && motion::ease_out(1) == 1 && motion::ease_out(0.5) > 0.5);

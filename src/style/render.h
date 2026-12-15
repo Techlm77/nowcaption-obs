@@ -35,7 +35,7 @@ private:
 		QImage image;
 		QPoint origin; // where the word's start, on its baseline, is in the image (negative)
 	};
-	const Sprite &sprite(const std::string &text, double width);
+	const Sprite &sprite(const std::string &word, double width, bool right_to_left);
 	void relayout(const std::vector<ShownWord> &words, double now);
 	double measure(const std::string &text);
 	int margin() const;

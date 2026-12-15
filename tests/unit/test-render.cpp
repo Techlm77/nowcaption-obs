@@ -10,6 +10,7 @@
 #include <QPainterPath>
 #include <QGuiApplication>
 
+#include <algorithm>
 #include <chrono>
 
 static int count_pixels(const QImage &img, std::function<bool(QRgb)> want)
@@ -97,6 +98,71 @@ int main(int argc, char **argv)
 	CHECK(moving); // still fading
 	CHECK(!r.render(words("fading in", 10.0), 3, 11.0, 1.0, img));
 	img.save(out + "/faded.png");
+
+	// Persian, written right to left: each row placed from the right. With the captions right-aligned, a row's first
+	// word is where it would be alone, and the next word is to its left.
+	CaptionStyle right = def;
+	right.align = Align::Right;
+	right.box = false;
+	r.set_style(right);
+	QImage alone, both;
+	r.render(words("سلام"), 10, 10.0, 1.0, alone);
+	r.render(words("سلام دنیا"), 11, 10.0, 1.0, both);
+	int first = alone.width(), last = 0;
+	for (int y = 0; y < alone.height(); y++)
+		for (int x = 0; x < alone.width(); x++)
+			if (qAlpha(alone.pixel(x, y)) > 0) {
+				first = std::min(first, x);
+				last = std::max(last, x);
+			}
+	CHECK(last - first > 20 && last > alone.width() * 3 / 4); // at the right
+	bool same = true;
+	for (int y = 0; y < alone.height(); y++)
+		for (int x = first; x < alone.width(); x++)
+			same = same && alone.pixel(x, y) == both.pixel(x, y);
+	CHECK(same);
+	CHECK(count_pixels(both.copy(0, 0, first - 2, both.height()), [](QRgb p) { return qAlpha(p) > 200; }) > 100);
+	// the same in English: the first word at the left end
+	r.render(words("Hello"), 12, 10.0, 1.0, alone);
+	r.render(words("Hello there"), 13, 10.0, 1.0, both);
+	CHECK(alone != both && count_pixels(alone, [](QRgb p) { return qAlpha(p) > 200; }) > 100);
+	bool moved = false;
+	for (int y = 0; y < alone.height() && !moved; y++)
+		for (int x = alone.width() * 3 / 4; x < alone.width() && !moved; x++)
+			moved = alone.pixel(x, y) != both.pixel(x, y);
+	CHECK(moved); // "Hello" moved to the left to make room for "there" after it
+
+	// Persian samples to look at: three rows; Latin words and numbers in it, new words fading in, a box that fits;
+	// each alignment
+	const char *fa =
+		"همزمان اسرائیل نیز در فضای مجازی عملیات روانی علیه ارتش سودان انجام می دهد. در حالی که نهادهای "
+		"بین المللی برای ثبت جنایات و حمایت از غیر نظامیان فعال شدند؟ سال ۱۴۰۳ تمام شد.";
+	const char *mixed = "من هر روز با Linux و Windows 11 کار می کنم و سال ۱۴۰۳ را دوست دارم، شما چطور؟";
+	CaptionStyle three = def;
+	three.rows = 3;
+	r.set_style(three);
+	r.render(words(fa), 20, 10.0, 1.0, img);
+	img.save(out + "/persian-three-rows.png");
+	CaptionStyle fade = def;
+	fade.box_fits_text = true;
+	r.set_style(fade);
+	WordTracker t;
+	t.update("من هر روز با Linux و Windows 11 کار می کنم و سال", 9.0);
+	t.update(mixed, 10.0); // the last words still fading in
+	CHECK(r.render(t.words(), 21, 10.05, 1.0, img));
+	img.save(out + "/persian-mixed-fading.png");
+	r.render(t.words(), 21, 11.0, 1.0, img);
+	img.save(out + "/persian-mixed.png");
+	for (Align a : {Align::Left, Align::Right}) {
+		CaptionStyle s = fade;
+		s.align = a;
+		r.set_style(s);
+		r.render(words(mixed), 22, 10.0, 1.0, img);
+		img.save(out + (a == Align::Left ? "/persian-left.png" : "/persian-right.png"));
+	}
+	r.set_style(bold);
+	r.render(words(mixed), 23, 10.0, 1.0, img);
+	img.save(out + "/persian-outline-shadow.png");
 
 	// how long a frame takes, with the heaviest style (outline, blurred shadow)
 	r.set_style(bold);
