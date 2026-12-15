@@ -1,0 +1,25 @@
+// NowCaption for OBS: captions written into an existing Text source (Text (GDI+) on Windows, Text (FreeType 2)
+// elsewhere), chosen by name, for streamers who already have a text style they like.
+#pragma once
+
+#include "outputs/caption-rows.h"
+
+#include <obs.h>
+
+#include <string>
+
+class TextSourceOutput {
+public:
+	~TextSourceOutput();
+	void configure(const std::string &source_name, const CaptionRows::Options &options);
+	void passage(const std::string &passage, double changed) { rows_.passage(passage, changed); }
+	void tick(double now); // the caption worker's thread
+
+	static bool is_text_source(obs_source_t *source);
+
+private:
+	obs_source_t *target();
+	CaptionRows rows_;
+	std::string name_, found_name_;
+	obs_weak_source_t *weak_ = nullptr;
+};

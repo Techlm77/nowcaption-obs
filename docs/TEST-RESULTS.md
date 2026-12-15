@@ -1,0 +1,283 @@
+# Test results (version 0.1.0)
+
+How the plugin was checked before its first release, and how to run each check again.
+
+## The engine against the desktop app
+
+The same test clips were captioned by the NowCaption desktop app's Python engine (`tests/tools/reference.py`)
+and by the plugin's C++ engine (`nowcaption-cli run`), each set played as one continuous recording with pauses
+of digital silence between clips (`tests/tools/run-comparison.sh`), for all 20 languages: English on LibriSpeech
+test-other, every language pack on 40 FLEURS test sentences (picked as the app's language checks pick them;
+Croatian and Slovak, which those checks have no clips of, by `tests/tools/fleurs_set.py` from FLEURS' own files).
+Error rates are against the references, lowercased without punctuation (Chinese: characters). Each pack is the
+catalogue's current version, installed from the language-packs release through the plugin's own installer.
+
+| Language | Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay | Same library: identical | Plugin CPU (one core) |
+|---|---|---|---|---|---|---|---|---|---|
+| English | LibriSpeech test-other, 60 clips | WER | 8.16% | 8.16% | 0.28% | 54 / 60 | PASS | 60 / 60 | 7.5% |
+| Chinese | FLEURS, 40 clips | CER | 20.34% | 20.21% | 0.75% | 29 / 40 | PASS | 40 / 40 | 9.3% |
+| Croatian | FLEURS, 40 clips | WER | 23.57% | 24.66% | 2.52% | 29 / 40 | PASS | 40 / 40 | 6.6% |
+| Czech | FLEURS, 40 clips | WER | 19.45% | 19.45% | 2.88% | 24 / 40 | PASS | 40 / 40 | 6.5% |
+| Danish | FLEURS, 40 clips | WER | 26.18% | 26.42% | 1.92% | 29 / 40 | PASS | 40 / 40 | 6.6% |
+| Dutch | FLEURS, 40 clips | WER | 15.64% | 15.43% | 0.41% | 37 / 40 | PASS | 40 / 40 | 6.6% |
+| Finnish | FLEURS, 40 clips | WER | 12.36% | 12.67% | 1.39% | 31 / 40 | PASS | 40 / 40 | 6.6% |
+| French | FLEURS, 40 clips | WER | 19.74% | 19.94% | 0.81% | 35 / 40 | PASS | 40 / 40 | 6.3% |
+| German | FLEURS, 40 clips | WER | 17.08% | 16.97% | 1.01% | 31 / 40 | PASS | 40 / 40 | 6.2% |
+| Greek | FLEURS, 40 clips | WER | 22.43% | 22.85% | 1.48% | 29 / 40 | PASS | 40 / 40 | 6.6% |
+| Hungarian | FLEURS, 40 clips | WER | 20.73% | 20.59% | 1.94% | 30 / 40 | PASS | 40 / 40 | 6.5% |
+| Italian | FLEURS, 40 clips | WER | 11.31% | 11.21% | 0.54% | 33 / 40 | PASS | 40 / 40 | 6.4% |
+| Polish | FLEURS, 40 clips | WER | 27.02% | 27.14% | 1.15% | 34 / 40 | PASS | 40 / 40 | 6.3% |
+| Portuguese | FLEURS, 40 clips | WER | 10.07% | 10.26% | 0.68% | 35 / 40 | PASS | 40 / 40 | 6.2% |
+| Romanian | FLEURS, 40 clips | WER | 17.04% | 17.68% | 2.63% | 27 / 40 | PASS | 40 / 40 | 6.4% |
+| Russian | FLEURS, 40 clips | WER | 19.11% | 18.16% | 2.76% | 30 / 40 | PASS | 40 / 40 | 6.2% |
+| Slovak | FLEURS, 40 clips | WER | 17.17% | 18.18% | 2.58% | 27 / 40 | PASS | 40 / 40 | 6.1% |
+| Spanish | FLEURS, 40 clips | WER | 8.04% | 7.94% | 0.29% | 35 / 40 | PASS | 40 / 40 | 6.3% |
+| Swedish | FLEURS, 40 clips | WER | 21.38% | 21.17% | 0.87% | 33 / 40 | PASS | 40 / 40 | 6.1% |
+| Ukrainian | FLEURS, 40 clips | WER | 22.98% | 22.48% | 1.77% | 32 / 40 | PASS | 40 / 40 | 6.1% |
+
+Also, two voices at once (the overlap fix), English, 42 mixes with no references: 30 of 42 identical, words 0.87%
+apart, the replay PASS, the same library 42 / 42 identical (10 of 10 overlap fixes).
+
+**Replay** (`tests/tools/replay_record.py`, `nowcaption-cli replay`): the app's Captioner was recorded call by call
+on the real models (every stream made, every block of audio by length and fingerprint, every decode, result,
+reset and punctuation call), then the plugin's Captioner was given the same audio and a recogniser that answers
+from the recording. In every language it made the same 29,863 to 57,424 calls in the same order and showed every
+caption update and every line identically, character for character (this is what found a start-up order bug
+that emptied the Chinese mark sets).
+
+**Where the differences come from (Plugin vs app):** k2-fsa's prebuilt sherpa-onnx library (which the plugin
+ships) and the one inside sherpa-onnx's Python package are separate builds, and their audio features differ in the
+last bits, which moves a word now and then: at most about a point either way (Croatian 1.1 worse, Slovak 1.0 worse, Russian 0.95 better), the plugin better in 9 languages,
+worse in 9, the same in 2. **Same library:** run on the Python package's own library
+(`LD_LIBRARY_PATH=…/sherpa_onnx/lib nowcaption-cli run …`), the plugin's output is identical to the app's in every
+clip of all 20 languages, with every update and line the same.
+
+CPU: 6 to 7% of one core for a language pack, 7.5% for English (with its punctuation model) and 9.3% for Chinese
+(beam search), on one thread, the same as the app (CPU seconds over seconds of audio).
+
+## Unit tests
+
+`ctest`: 11 test programs, one per module (`tests/unit/`), all passing; the archive tests refuse path traversal,
+absolute paths, other folders, subfolders, symbolic and hard links, devices, hidden names, files the manifest
+does not list, duplicates, wrong SHA-256s and sizes, a missing manifest or file, another pack's archive, archives
+larger than the catalogue says and cut-off archives, and never write outside the models folder.
+
+`tests/tools/test-download.sh` (no network: its own network namespace and a local server): a real Spanish pack
+(118 MB) installs; a redirect to plain http, a cut-off download, a damaged one and a missing one are refused
+with the reason, leaving nothing behind. Live: the catalogue fetched from GitHub (19 languages) and English
+(126 MB) downloaded from Hugging Face and checked.
+
+## In OBS Studio 33.0.3 on Linux
+
+`tests/obs-headless/run.sh`: a fresh OBS profile in a temporary folder, its own X server with software OpenGL, a
+private D-Bus, no network and no sound server. A Media Source plays recorded speech (LibriSpeech, CC-BY-4.0) with
+monitoring off; the NowCaption filter on it writes into a Text (FreeType 2) source; a NowCaption Captions source
+shows the same captions with an outline and shadow; OBS records with x264.
+
+| Run | Plugin loaded | Text source | Subtitle file beside the recording | Recording |
+|---|---|---|---|---|
+| English, 66 s of speech | yes | captions | 10 cues, 6.4% WER against the references (156 words) | 77 s H.264/AAC |
+| Chinese (zh-v3 pack), 59 s | yes | captions (its font has no Chinese: boxes) | 5 cues, 19.6% CER (143 characters) | yes |
+
+![English, a frame of the recording](images/obs-headless-english.png)
+![Chinese, a frame of the recording: the caption source falls back to a font with Chinese; the Text source's font has none](images/obs-headless-chinese.png)
+
+The caption source's styles, drawn by `tests/unit/test-render.cpp`:
+
+![Default style](images/style-default.png)
+![Yellow, outline and shadow, no box](images/style-outline-shadow.png)
+
+A frame takes 0.1 ms to draw once its words are drawn (each word is drawn once, with its outline and blurred
+shadow, then reused).
+
+## In OBS Studio 33.0.3 on Windows 11
+
+The package users get from CI (`nowcaption-obs-0.1.0-windows-x64`, commit f2c4337), unzipped into
+`C:\ProgramData\obs-studio\plugins\`, in the official OBS Studio 33.0.3 for Windows x64 (its zip, SHA-256 checked
+against the release), in a Windows 11 test VM: Microsoft's Basic Render Driver (D3D11 on WARP, no graphics card), no
+sound device, its firewall closed to everything but the host. OBS was started on the desktop as the normal,
+unelevated user and driven through obs-websocket over an SSH tunnel (`tests/obs-windows/`). The VM needed
+Microsoft's Visual C++ runtime first, as OBS itself does (OBS's installer brings it; its zip does not).
+
+- **The plugin loads**: `[nowcaption] NowCaption for OBS 0.1.0 loaded (sherpa-onnx 2.0.1)`, the filter and the
+  caption source are there, and nothing about it in the log is an error (only OBS's note that there is no en-GB
+  translation, so it uses en-US's text).
+- **English, recorded**: the Media Source's speech captioned into a Text (GDI+) source and the NowCaption Captions
+  source; the recording (89.6 s, H.264/AAC) got `….en.srt`, 10 cues, 6.4% WER against the references (156
+  words), as on Linux.
+- **Folders that aren't plain ASCII**: OBS's whole configuration under `C:\test\Tëst 日本\AppData\obs-studio`, so
+  the speech models were opened from that path: every language loaded (sherpa-onnx gets the folder's short 8.3
+  name). A portable OBS in `C:\test\Tëst 日本\obs` with recordings in `…\Tëst 日本\rec`: captions, and the
+  `.srt` saved there under its right name.
+- **Portable OBS** (`--portable`) looks for plugins only in its own folders: the package's files go in
+  `obs-plugins\64bit` and `data\obs-plugins\nowcaption-obs` (the README says so). Installed OBS reads
+  `%ProgramData%\obs-studio\plugins\nowcaption-obs\bin\64bit` (OBS 33 calls this layout "legacy" but loads it).
+- **All 20 languages, one after another, in one running OBS** (`tests/obs-windows/tour.py`): the filter's
+  language switched, three FLEURS sentences played, the captions shown. Every language loaded its model and
+  showed captions in its own script (Latin with its accents, Greek, Cyrillic, Chinese), nothing failed in the log:
+
+![All 20 languages in OBS on Windows](images/windows-languages.jpg)
+
+![OBS on Windows with the caption source](images/windows-obs-window.png)
+
+**Found and fixed:** Chinese characters came from different fonts within one caption (Windows chose a Japanese
+or Traditional Chinese font for some characters and another for the next, as the screenshot shows), because the
+chosen font (Segoe UI) has no Chinese. The caption source now names the system's Simplified Chinese fonts after
+the chosen one (Microsoft YaHei on Windows, PingFang SC on macOS, Noto Sans CJK SC on Linux;
+`platform::chinese_font_families`), tested in `test-render`, and seen in OBS on Windows with the next build
+(below: Chinese downloaded in OBS and captioned in one font).
+
+For the language tour, the language packs were put in the VM from this PC: they were installed from the
+language-packs release files through the plugin's own installer code (SHA-256 of each archive against the
+catalogue, of each file against its manifest), then copied in. Downloading inside Windows was tested next.
+
+### Downloading languages inside Windows
+
+The CI package of commit a30f456 in OBS 33.0.3, in the test VM restored to its clean snapshot: OBS's settings
+had the test profile and scene but no NowCaption languages at all. Everything was done through the plugin's own
+settings (the Speech source's Filters, the NowCaption filter), with clicks on the VM's screen.
+
+- **No network** (the VM's firewall blocks everything going out): **Download English** showed *Could not
+  download English: it could not connect. Check your internet connection.* within 3 seconds, and **Check for new
+  languages** added *Could not download the list of languages: it could not connect…* under it. OBS stayed
+  responsive (the Media Source kept playing); nothing hung or crashed.
+- **One rule for OBS only**, `New-NetFirewallRule -Direction Outbound -Program C:\test\obs\bin\64bit\obs64.exe
+  -Action Allow -Profile Any`, and nothing else opened. The first try with that rule failed with *the secure
+  connection failed*: Windows looks up whether a certificate was revoked, and fetches root certificates it does
+  not have yet, through its own certificate service, which the firewall still blocked (the CAPI2 log said *the
+  revocation server was offline*). Two changes followed: the plugin now lets an unanswered revocation lookup
+  through (curl's `REVOKE_BEST_EFFORT`, the soft-fail browsers use; a revoked certificate is still refused, and
+  every file is SHA-256 checked), and Check for new languages shows its result in the filter, not only in the
+  log. The VM also lacked ISRG Root X1, the root of GitHub's release-asset host, which Windows downloads on
+  demand through that same service: that one certificate (SHA-256
+  `96BCEC06264976F37460779ACF28C5A7CFE8A3C0AAE11A8FFCEE05C0BDDF08C6`, from this PC's trust store) was put in the
+  VM's root store instead of opening the firewall further.
+- Then, with the new build: **English** (126 MB from Hugging Face), **Check for new languages** (the catalogue
+  from GitHub), **French** (118 MB) and **Chinese** (166 MB, both from GitHub's releases), one after another. Each
+  showed its progress in the filter (*French (Français): downloading, 32% (39 MB of 118 MB)* → *checking and
+  installing, 10%* → *Loading the speech model...* → *Ready: captions are on.*). OBS's log:
+
+  ```
+  [nowcaption] en: installed
+  [nowcaption] 'NowCaption': captioning in English
+  [nowcaption] catalogue: installed
+  [nowcaption] fr: installed
+  [nowcaption] 'NowCaption': captioning in French (Français)
+  [nowcaption] zh: installed
+  [nowcaption] 'NowCaption': captioning in Chinese (普通话)
+  ```
+
+  Afterwards every installed file was hashed again inside Windows: all 5 of French's and 6 of Chinese's match
+  their `manifest.json`, all 8 of English's match `src/packs/models.cpp`.
+- **Captions with the downloaded languages**, recorded: Chinese speech (four FLEURS sentences) 6 cues, 18.2% CER
+  against the references (143 characters), and the caption source drew every character in the same Simplified Chinese
+  font (the plugin asks for Microsoft YaHei first); French (three FLEURS sentences) 4 cues, 18.5% WER (65 words). Both `.srt` files were saved beside the
+  recordings. OBS then closed normally, with no crash report.
+
+![Chinese, downloaded inside OBS on Windows and captioned](images/windows-chinese-downloaded.png)
+
+## Another plugin with its own ONNX Runtime
+
+OBS runs every plugin in one process. LocalVocal 0.6.2 (another captioning plugin; its official Windows zip,
+SHA-256 `463f6c47…122871b`) puts its own `onnxruntime.dll` (ONNX Runtime 1.20) in OBS's own
+`obs-plugins\64bit` folder, which OBS loads before `%ProgramData%`'s plugins. Windows hands any later request for
+a DLL of that name the one already loaded.
+
+**Before** (the package of commit f2c4337, with sherpa-onnx's DLLs beside the plugin), in the Windows VM: OBS
+crashed as soon as the NowCaption filter loaded its model:
+
+```
+Unhandled exception: c0000005
+Fault address: 7FF98C464B61 (c:\programdata\obs-studio\plugins\nowcaption-obs\bin\64bit\sherpa-onnx-c-api.dll)
+sherpa-onnx-c-api.dll!0x7ff98c464b61
+nowcaption-obs.dll!nc::load_recognizer+0x199
+nowcaption-obs.dll!Languages::load+0x1b3
+nowcaption-obs.dll!CaptionWorker::load+0x1ec
+```
+
+**The fix:** sherpa-onnx 2.0.1's static builds (ONNX Runtime 1.28 inside; pinned SHA-256 for Linux, macOS
+universal and Windows) are linked into the plugin. It imports no ONNX Runtime or sherpa-onnx library on any
+system, and exports only OBS's `obs_module_*` functions: on Linux the archives' symbols are kept inside
+(`--exclude-libs,ALL`), on macOS only `_obs_module_*` is exported (so dyld cannot merge two ONNX Runtimes' weak
+C++ definitions), and a Windows DLL exports only what it marks.
+
+**After** (the package of commit 591e940), the same VM and the same LocalVocal: both loaded, LocalVocal's own
+filter transcribed the same speech (49 lines in OBS's log), and NowCaption captioned it as it does alone (10
+cues, 6.4% WER against the references, 156 words). The only ONNX Runtime in OBS was LocalVocal's:
+
+```
+C:\test\obs\obs-plugins\64bit\obs-localvocal.dll  0.6.2
+C:\test\obs\obs-plugins\64bit\onnxruntime.dll  1.20.20241119.10.5c1b7cc
+C:\ProgramData\obs-studio\plugins\nowcaption-obs\bin\64bit\nowcaption-obs.dll  0.1.0
+```
+
+![OBS on Windows with LocalVocal and NowCaption: NowCaption's captions](images/windows-with-localvocal.png)
+
+**On Linux**, `tests/obs-clash/run-linux.sh` does the same in the sealed headless OBS: LocalVocal's official
+Linux build (its generic `.deb`, SHA-256 `6b487d64…be58cf`; on other distributions two Ubuntu 22.04 libraries it
+needs are added from Ubuntu's signed archive) loaded before every other plugin (`OBS_PLUGINS_PATH`), its filter
+on the speech with the Whisper model it ships, on the CPU only (its graphics-card backends left out):
+
+```
+PASS  LocalVocal loaded (log line 65)
+PASS  NowCaption loaded (log line 67)
+PASS  LocalVocal transcribed the same speech at the same time (52 lines in the log)
+PASS  LocalVocal loaded first
+PASS  nowcaption-obs.so exports no ONNX Runtime or sherpa-onnx symbol
+PASS  OBS has LocalVocal's ONNX Runtime mapped
+PASS  and no other ONNX Runtime or sherpa-onnx file
+```
+
+and NowCaption's `.srt`: 10 cues, 6.4% WER, as without LocalVocal. (The shared build happened to be safe beside
+this particular plugin on Linux, because the two libraries' sonames differ, `libonnxruntime.so` and
+`libonnxruntime.so.1`; with the engine linked in, the question no longer arises.) CI repeats the Windows check
+after every build (next section).
+
+## In the official OBS on macOS, Windows and Ubuntu (CI, after every build)
+
+`.github/workflows/obs-smoke.yaml` takes the packages each CI run builds and installs them the way users do, into
+the official OBS Studio 33.0.3 (its release files, SHA-256 checked): the `.pkg` with `installer -target
+CurrentUserHomeDirectory` on macOS, the zip into `C:\ProgramData\obs-studio\plugins` on Windows (once more with
+LocalVocal 0.6.2's official zip unzipped into OBS's folder first), and the user-folder package into
+`~/.config/obs-studio/plugins` on Ubuntu 26.04 (OBS's own `.deb` for 26.04). `tests/obs-smoke/smoke.py` then
+fetches English as the plugin does (each file SHA-256 checked against `src/packs/models.cpp`), has OBS record
+`tests/data/speech-en.flac` (46 s, two LibriSpeech utterances, CC-BY-4.0) with the NowCaption filter on it,
+drives it over obs-websocket on 127.0.0.1, and checks the log, the Text source, the `.srt` and the recording.
+The log, the `.srt`, the recording, a screenshot of the program and one of the screen are kept as artifacts.
+
+Run 49465066933 (commit 0dee05f):
+
+| Runner | Plugin loaded | Captions | .srt | WER (100 words) | All checks |
+|---|---|---|---|---|---|
+| macOS 15, Apple Silicon (macos-15) | PASS | PASS | PASS | 7.0% | PASS |
+| macOS 15, Intel (macos-15-intel) | PASS | PASS | PASS | 7.0% | PASS |
+| Windows Server 2022 (windows-2022) | PASS | PASS | PASS | 7.0% | PASS |
+| Windows Server 2022, beside LocalVocal 0.6.2 | PASS | PASS | PASS | 7.0% | PASS |
+| Ubuntu 26.04 (OBS's own `.deb`) | PASS | PASS | PASS | 7.0% | PASS |
+
+Every log has `[nowcaption] NowCaption for OBS 0.1.0 loaded (sherpa-onnx 2.0.1)` and `captioning in English`,
+and OBS closed normally everywhere. Beside LocalVocal, LocalVocal also transcribed the speech (29 lines) and OBS
+held one ONNX Runtime, LocalVocal's: `C:\obs\obs-plugins\64bit\onnxruntime.dll`.
+
+**Found and fixed by its first run:** Ubuntu 26.04's OBS would not load the plugin: *cannot enable executable stack
+as shared object requires*. An assembly file in ONNX Runtime's static archive has no stack note, so Ubuntu 24.04's
+linker marked the plugin as needing an executable stack, and newer glibc no longer grants one to a library loaded
+later. The plugin is now linked with `-z noexecstack` (its `GNU_STACK` is `RW`). The sealed tests on this PC had
+not shown it, because this PC's linker already left the stack non-executable.
+
+macOS notes: the CI's downloads carry no quarantine flag, so Gatekeeper was not involved (a browser download
+would be, and the README says what to do). OBS needed no permission for a Media Source; macOS only asked about
+OBS's own virtual camera extension, which does not stop OBS. `screencapture` worked on the runners.
+
+![OBS on macOS (CI runner), recording with captions](images/macos-ci-program.png)
+![The macOS runner's screen: OBS 33.0.3 with the captions, and macOS asking about OBS's virtual camera](images/macos-ci-obs.png)
+
+## Not checked yet
+
+- **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the
+  installer package opened from a browser download (macOS quarantines it; System Settings → Privacy & Security →
+  Open Anyway, as the README says), a microphone as the audio source (macOS asks OBS, not the plugin, for the
+  microphone), and an Intel Mac's speed beside a game.
+- **Windows with a normal firewall**: downloads were tested with only OBS let out (and one root certificate
+  added by hand), not on a PC where Windows' own certificate service can go online too, as on most PCs.
+- **Captions sent in the stream** have not been tried on a live platform.

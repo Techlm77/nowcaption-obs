@@ -1,0 +1,191 @@
+name: In OBS
+# The packages this run built, installed the way users install them into the official OBS Studio 33.0.3 (its
+# release files, SHA-256 checked), then tests/obs-smoke/smoke.py: OBS records the speech in tests/data with the
+# NowCaption filter on it, and the log, the captions and the .srt beside the recording are checked. Every job and
+# step has a time limit, so nothing hangs.
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  macos:
+    name: macOS ${{ matrix.arch }} 🍏
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: Apple
+            sha256: 92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8
+          - runner: macos-15-intel
+            arch: Intel
+            sha256: 45269723d1265563524cb3d635fe090a0b0e1104e3a2eb02ee5355bd16742903
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: This run's package
+        id: run
+        run: echo "sha=${GITHUB_SHA:0:9}" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nowcaption-obs-*-macos-universal-${{ steps.run.outputs.sha }}
+          path: package
+          merge-multiple: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/nc-models
+          key: nowcaption-english-${{ hashFiles('src/packs/models.cpp') }}
+      - name: Install OBS Studio 33.0.3 for macOS (${{ matrix.arch }})
+        timeout-minutes: 10
+        run: |
+          curl -fsSL --retry 3 -o obs.dmg \
+            "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-macOS-${{ matrix.arch }}.dmg"
+          echo "${{ matrix.sha256 }}  obs.dmg" | shasum -a 256 -c
+          hdiutil attach -nobrowse -readonly -mountpoint /tmp/obs-dmg obs.dmg
+          ditto /tmp/obs-dmg/OBS.app /Applications/OBS.app
+          hdiutil detach /tmp/obs-dmg
+      - name: Install NowCaption for OBS
+        timeout-minutes: 5
+        run: |
+          plugins="$HOME/Library/Application Support/obs-studio/plugins"
+          ls -la package
+          if ls package/*.pkg >/dev/null 2>&1; then
+            # the installer package is for the user's own Library: no administrator needed
+            installer -pkg package/*.pkg -target CurrentUserHomeDirectory
+          else
+            mkdir -p "$plugins" && tar -xJf package/*.tar.xz -C "$plugins"
+          fi
+          ls -la "$plugins"
+          # Downloaded with a browser, the files would carry com.apple.quarantine (see README); here they don't.
+          xattr -lr "$plugins" | head -5 || true
+          codesign -dv "$plugins/nowcaption-obs.plugin" 2>&1 | head -4 || true
+          lipo -archs "$plugins/nowcaption-obs.plugin/Contents/MacOS/nowcaption-obs"
+      - name: Record speech in OBS with captions
+        timeout-minutes: 10
+        env:
+          CI: 'true'
+        run: python3 tests/obs-smoke/smoke.py --obs /Applications/OBS.app/Contents/MacOS/OBS --out smoke --models-cache ~/nc-models
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: obs-smoke-macos-${{ matrix.arch }}-${{ steps.run.outputs.sha }}
+          path: smoke
+          if-no-files-found: warn
+
+  windows:
+    name: Windows ${{ matrix.with && format('with {0}', matrix.with) || '' }} 🪟
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        with: ['', LocalVocal]
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: This run's package
+        id: run
+        run: '"sha=$($env:GITHUB_SHA.Substring(0, 9))" >> $env:GITHUB_OUTPUT'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nowcaption-obs-*-windows-x64-${{ steps.run.outputs.sha }}
+          path: package
+          merge-multiple: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/nc-models
+          key: nowcaption-english-${{ hashFiles('src/packs/models.cpp') }}
+      - name: Install OBS Studio 33.0.3 for Windows
+        timeout-minutes: 10
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          Invoke-WebRequest -Uri https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64.zip -OutFile obs.zip
+          $h = (Get-FileHash obs.zip -Algorithm SHA256).Hash.ToLower()
+          if ($h -ne '18a68c325adbda6f6082d5281021a8d1e35a6432842800618e8690b71925c107') { throw "OBS zip SHA-256 $h" }
+          Expand-Archive obs.zip C:\obs
+      - name: Install LocalVocal 0.6.2 (it brings its own onnxruntime.dll)
+        if: matrix.with == 'LocalVocal'
+        timeout-minutes: 10
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          Invoke-WebRequest -Uri https://github.com/royshil/obs-localvocal/releases/download/0.6.2/obs-localvocal-0.6.2-windows-x64-generic.zip -OutFile lv.zip
+          $h = (Get-FileHash lv.zip -Algorithm SHA256).Hash.ToLower()
+          if ($h -ne '463f6c4733c76c80a4174f1930a8b3b329d3b92a72df0ecdb21780fab122871b') { throw "LocalVocal zip SHA-256 $h" }
+          # as its zip is laid out: into OBS's own folder, loaded before ProgramData's plugins
+          Expand-Archive lv.zip C:\obs -Force
+          (Get-Item C:\obs\obs-plugins\64bit\onnxruntime.dll).VersionInfo.FileVersion
+      - name: Install NowCaption for OBS
+        run: |
+          New-Item -ItemType Directory -Force C:\ProgramData\obs-studio\plugins | Out-Null
+          Expand-Archive (Get-Item package\*.zip).FullName C:\ProgramData\obs-studio\plugins -Force
+          Get-ChildItem -Recurse C:\ProgramData\obs-studio\plugins | Select-Object -ExpandProperty FullName
+      - name: Record speech in OBS with captions
+        timeout-minutes: 10
+        env:
+          CI: 'true'
+        run: |
+          $lv = @()
+          if ('${{ matrix.with }}' -eq 'LocalVocal') { $lv = @('--localvocal', 'C:\obs') }
+          python tests/obs-smoke/smoke.py --obs C:\obs\bin\64bit\obs64.exe --out smoke --models-cache "$HOME\nc-models" @lv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: obs-smoke-windows${{ matrix.with && '-' || '' }}${{ matrix.with }}-${{ steps.run.outputs.sha }}
+          path: smoke
+          if-no-files-found: warn
+
+  ubuntu:
+    name: Ubuntu 26.04 🐧
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: This run's package
+        id: run
+        run: echo "sha=${GITHUB_SHA:0:9}" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nowcaption-obs-*-ubuntu-24.04-x86_64-${{ steps.run.outputs.sha }}
+          path: package
+          merge-multiple: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/nc-models
+          key: nowcaption-english-${{ hashFiles('src/packs/models.cpp') }}
+      - name: Install OBS Studio 33.0.3 for Ubuntu 26.04
+        timeout-minutes: 10
+        run: |
+          curl -fsSL --retry 3 -o obs.deb \
+            https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Ubuntu-26.04-x86_64.deb
+          echo "5056f517efafcf720047fb3848e5c04398ddbd9caea548f5e2024ed32c97689a  obs.deb" | sha256sum -c
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ./obs.deb xvfb xauth
+      - name: Install NowCaption for OBS (the user-folder package)
+        run: |
+          ls -la package
+          mkdir -p ~/.config/obs-studio/plugins
+          tar -xJf package/*-user-folder.tar.xz -C ~/.config/obs-studio/plugins
+          find ~/.config/obs-studio/plugins -maxdepth 4
+      - name: Record speech in OBS with captions
+        timeout-minutes: 10
+        env:
+          CI: 'true'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          xvfb-run -a -s '-screen 0 1600x1000x24' \
+            python3 tests/obs-smoke/smoke.py --obs "$(command -v obs)" --out smoke --models-cache ~/nc-models
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: obs-smoke-ubuntu-${{ steps.run.outputs.sha }}
+          path: smoke
+          if-no-files-found: warn

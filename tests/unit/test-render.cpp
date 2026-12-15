@@ -1,0 +1,110 @@
+// Tests of style/render: captions drawn in a few styles (with Qt's offscreen platform), checked by their
+// pixels, and saved as PNG files to look at: test-render OUT_DIR.
+#include "check.h"
+#include "style/render.h"
+
+#include "platform/platform.h"
+
+#include <QDir>
+#include <QFontDatabase>
+#include <QPainterPath>
+#include <QGuiApplication>
+
+#include <chrono>
+
+static int count_pixels(const QImage &img, std::function<bool(QRgb)> want)
+{
+	int n = 0;
+	for (int y = 0; y < img.height(); y++)
+		for (int x = 0; x < img.width(); x++)
+			n += want(img.pixel(x, y));
+	return n;
+}
+
+static std::vector<ShownWord> words(const char *text, double appeared = 0)
+{
+	WordTracker t;
+	t.update(text, appeared);
+	return t.words();
+}
+
+int main(int argc, char **argv)
+{
+	QGuiApplication app(argc, argv);
+	QString out = argc > 1 ? argv[1] : "render-samples";
+	QDir().mkpath(out);
+	const char *sample = "Captions appear here as people talk, with NowCaption for OBS.";
+	CaptionRenderer r;
+	QImage img;
+
+	CaptionStyle def; // white text on a dark box
+	r.set_style(def);
+	r.render(words(sample), 1, 10.0, 1.0, img);
+	CHECK(img.width() == r.width() && img.height() == r.height());
+	QRgb corner_in = img.pixel(r.width() / 2, 8); // inside the box, above the text
+	CHECK(qAlpha(corner_in) > 150 && qRed(corner_in) < 10);
+	CHECK(count_pixels(img, [](QRgb p) { return qRed(p) > 240 && qGreen(p) > 240 && qAlpha(p) > 240; }) > 500);
+	CHECK(qAlpha(img.pixel(0, 0)) == 0); // outside the rounded corner
+	img.save(out + "/default.png");
+
+	CaptionStyle bold = def; // yellow, outline and shadow, no box
+	bold.box = false;
+	bold.text = Rgba{255, 255, 0, 255};
+	bold.outline = 4;
+	bold.shadow = true;
+	bold.shadow_blur = 8;
+	r.set_style(bold);
+	r.render(words(sample), 1, 10.0, 1.0, img);
+	CHECK(count_pixels(img, [](QRgb p) { return qRed(p) > 240 && qGreen(p) > 240 && qBlue(p) < 30; }) > 500);
+	CHECK(count_pixels(img, [](QRgb p) { return qAlpha(p) > 200 && qRed(p) < 20 && qGreen(p) < 20; }) > 500);
+	CHECK(qAlpha(img.pixel(r.width() / 2, 3)) < 40); // no box
+	img.save(out + "/outline-shadow-yellow.png");
+
+	CaptionStyle fit = def; // a box that fits the text, left, upper case, three rows
+	fit.box_fits_text = true;
+	fit.align = Align::Left;
+	fit.uppercase = true;
+	fit.rows = 3;
+	fit.radius = 30;
+	fit.box_colour = Rgba{122, 26, 156, 230};
+	r.set_style(fit);
+	r.render(words("short line"), 1, 10.0, 1.0, img);
+	CHECK(qAlpha(img.pixel(r.width() - 10, r.height() / 2)) == 0); // the box ends after the text
+	CHECK(qAlpha(img.pixel(20, 8)) == 0 && qAlpha(img.pixel(40, r.height() - 30)) > 200); // one row: at the bottom
+	img.save(out + "/fit-left-upper.png");
+
+	r.set_style(def); // Chinese, and a word still fading in
+	r.render(words("我们一起看直播，今天天气很好。"), 2, 10.0, 1.0, img);
+	img.save(out + "/chinese.png");
+	CHECK(count_pixels(img, [](QRgb p) { return qRed(p) > 240 && qAlpha(p) > 240; }) > 200);
+	// Chinese in a font without it comes from one Simplified Chinese font, the same as choosing that font: not a
+	// different fallback font for each character (Windows 11 mixed Japanese and Chinese ones)
+	CHECK(r.font().families().size() > 1 &&
+	      r.font().families()[1].toStdString() == platform::chinese_font_families()[0]);
+	std::string sc = platform::chinese_font_families()[0];
+	if (QFontDatabase::hasFamily(QString::fromStdString(sc))) {
+		QString zh = QString::fromUtf8("边缘组织选举保护了多数席位");
+		QFont direct(QString::fromStdString(sc));
+		direct.setPixelSize(r.font().pixelSize());
+		QPainterPath fallback, chosen;
+		fallback.addText(0, 0, r.font(), zh);
+		chosen.addText(0, 0, direct, zh);
+		CHECK(fallback == chosen); // every character's outline is the Simplified Chinese font's
+	} else {
+		printf("(no %s here: the Chinese fallback font is not compared)\n", sc.c_str());
+	}
+	bool moving = r.render(words("fading in", 10.0), 3, 10.06, 1.0, img);
+	CHECK(moving); // still fading
+	CHECK(!r.render(words("fading in", 10.0), 3, 11.0, 1.0, img));
+	img.save(out + "/faded.png");
+
+	// how long a frame takes, with the heaviest style (outline, blurred shadow)
+	r.set_style(bold);
+	auto t0 = std::chrono::steady_clock::now();
+	for (int i = 0; i < 30; i++)
+		r.render(words(sample, 10.0), 1, 10.0 + i * 0.016, 1.0, img);
+	double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count() / 30;
+	printf("a frame with outline and shadow: %.1f ms (%dx%d)\n", ms, img.width(), img.height());
+	CHECK(ms < 40);
+	return check_report("render");
+}
