@@ -4,7 +4,7 @@
 # one and a missing one are each refused with the reason, and leave nothing behind.
 #
 #   tests/tools/test-download.sh NOWCAPTION_CLI PACK.tar.gz CATALOGUE.json LANGUAGE
-# CATALOGUE.json: the catalogue (languages-2.json) whose entry for LANGUAGE is PACK.tar.gz.
+# CATALOGUE.json: the catalogue (languages-3.json) whose entry for LANGUAGE is PACK.tar.gz.
 set -u
 cli=$(realpath "$1") pack=$(realpath "$2") cat=$(realpath "$3") lang=$4
 here=$(cd "$(dirname "$0")" && pwd)

@@ -85,7 +85,7 @@ bool obs_module_load(void)
 {
 	nc::http_global_init();
 	std::string models = module_path(obs_module_config_path("models"));
-	std::string fetched = module_path(obs_module_config_path("languages-2.json"));
+	std::string fetched = module_path(obs_module_config_path(nc::CATALOGUE_FILE));
 	std::string builtin = module_path(obs_module_file("languages.json"));
 	os_mkdirs(models.c_str());
 	Languages::get().start(models, builtin, fetched, std::string("NowCaption-OBS/") + PLUGIN_VERSION_STRING);

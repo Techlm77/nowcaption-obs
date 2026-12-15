@@ -30,7 +30,7 @@ static std::string manifest(const std::string &id, const std::string &extra = ""
 int main()
 {
 	// The default caption language follows OBS's own language when NowCaption has it.
-	const std::vector<std::string> offered{"en", "es", "zh", "pt", "de"};
+	const std::vector<std::string> offered{"en", "es", "zh", "pt", "de", "fa"};
 	CHECK(speech_language_for("es-ES", offered) == "es");
 	CHECK(speech_language_for("zh-CN", offered) == "zh");
 	CHECK(speech_language_for("zh-TW", offered) == "zh");
@@ -41,17 +41,22 @@ int main()
 	CHECK(speech_language_for("", offered) == "en");
 	CHECK(speech_language_for("x1-YY", offered) == "en");
 	CHECK(speech_language_for("ES-es", offered) == "es");
+	CHECK(speech_language_for("fa-IR", offered) == "fa");
 
-	// the catalogue that comes with the plugin: English is built in, these 19 are packs
+	// the catalogue that comes with the plugin (format 3, with the languages written right to left): English is
+	// built in, these 20 are packs
 	std::string data, err;
 	CHECK(read_file("data/languages.json", data, 1 << 20));
 	Catalogue c;
 	CHECK(parse_catalogue(data, c, &err));
-	CHECK(c.offers.size() == 19);
+	CHECK(c.offers.size() == 20);
 	CHECK(c.offers.count("zh") && c.offers["zh"].id == "nowcaption-zh-v3");
+	CHECK(c.offers.count("fa") && c.offers["fa"].id == "nowcaption-fa-v1");
+	CHECK_EQ(language_title(c.offers["fa"].name, c.offers["fa"].native), "Persian (فارسی)");
 	CHECK_EQ(language_title("Chinese (Mandarin)", "普通话"), "Chinese (普通话)");
 	CHECK_EQ(language_title("French", "Français"), "French (Français)");
-	CHECK(!parse_catalogue("{\"catalogue\": 3, \"packs\": []}", c, &err)); // a newer format
+	CHECK(parse_catalogue("{\"catalogue\": 2, \"packs\": []}", c, &err));  // an older format
+	CHECK(!parse_catalogue("{\"catalogue\": 4, \"packs\": []}", c, &err)); // a newer one
 	CHECK(!parse_catalogue("[]", c, &err));
 	// a bad entry is left out, the others kept: never a file name with a path in it
 	std::string bad = "{\"catalogue\": 2, \"packs\": [{\"id\": \"nowcaption-xx-v1\", \"language\": \"xx\","

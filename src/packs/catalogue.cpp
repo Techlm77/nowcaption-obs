@@ -11,7 +11,9 @@ namespace nc {
 
 static const size_t MAX_CATALOGUE = 256 * 1024;
 static const uint64_t MAX_PACK = 1000000000ULL;
-static const int CATALOGUE_VERSION = 2; // the format this plugin reads (2 adds languages without spaces)
+// The format this plugin reads: 2 added languages written without spaces (Chinese), 3 languages written right to left
+// (Persian). NowCaption for OBS 0.1.0 reads languages-2.json, which leaves those out.
+static const int CATALOGUE_VERSION = 3;
 
 std::string language_title(const std::string &name, const std::string &native)
 {
