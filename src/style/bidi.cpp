@@ -40,8 +40,8 @@ Word word_of(const std::string &text)
 			strong = true;
 			w.kind = k == Class::L ? Kind::L : Kind::R;
 		}
-		w.l += k == Class::L;
-		w.r += k == Class::R;
+		w.l += k == Class::L ? 1 : 0;
+		w.r += k == Class::R ? 1 : 0;
 		en = en || k == Class::EN;
 		an = an || k == Class::AN;
 	}
