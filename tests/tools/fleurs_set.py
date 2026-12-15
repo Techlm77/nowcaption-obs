@@ -6,7 +6,9 @@ Web's test/lang_clips.py form: OUT_DIR/SET/NNN.wav (16 kHz mono 16-bit, as FLEUR
 same lead and gaps (seed 0, 2.0 to 2.1 s). FLEURS' recordings are 32-bit float at 16 kHz: they become 16-bit as the
 desktop app's evaluation scripts read them (rounded, clipped). Needs NumPy and soundfile.
 
-    PYTHON -I fleurs_set.py TEST.tsv TEST.tar.gz OUT_DIR SET [N]
+    PYTHON -I fleurs_set.py TEST.tsv TEST.tar.gz|AUDIO_DIR OUT_DIR SET [N]
+
+AUDIO_DIR: the test recordings already unpacked, in place of the archive.
 """
 import io
 import json
@@ -31,11 +33,15 @@ def main():
     picked = random.Random(0).sample(ids, min(n, len(ids)))
     want = {by_sentence[i][0]: i for i in picked}
     audio = {}
-    with tarfile.open(archive, 'r:gz') as tar:
-        for m in tar:
-            base = m.name.rsplit('/', 1)[-1]
-            if m.isfile() and base in want:
-                audio[base] = tar.extractfile(m).read()
+    if Path(archive).is_dir():
+        for base in want:
+            audio[base] = (Path(archive) / base).read_bytes()
+    else:
+        with tarfile.open(archive, 'r:gz') as tar:
+            for m in tar:
+                base = m.name.rsplit('/', 1)[-1]
+                if m.isfile() and base in want:
+                    audio[base] = tar.extractfile(m).read()
     d = out / name
     d.mkdir(parents=True, exist_ok=True)
     rng = random.Random(0)

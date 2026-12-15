@@ -5,11 +5,13 @@ filter on it writing into a Text (FreeType 2) source, and a NowCaption Captions 
     python3 -I scene.py SPEECH.wav [LANGUAGE [OTHER_FILTER.json]] > Test.json
 
 OTHER_FILTER.json: another plugin's audio filter ({"id": ..., "settings": ...}) put on the speech before NowCaption's,
-so both work on the same sound (tests/obs-clash).
+so both work on the same sound (tests/obs-clash). $TEXT_FONT: the Text source's font (default Sans Serif, on Windows
+Arial), such as one with the language's letters.
 
 A grey background is behind them, so the caption source's dark box shows in screenshots.
 """
 import json
+import os
 import sys
 
 SPEECH, TEXT, CAPTIONS, SCENE, FILTER, BACKGROUND = (f'00000000-0000-4000-8000-00000000000{i}' for i in range(1, 7))
@@ -29,7 +31,7 @@ def source(name, uuid, sid, settings, **extra):
             'monitoring_type': 0, 'private_settings': {}, **extra}
 
 
-def scene(wav, language='en', text='ft2', other_filter=None):
+def scene(wav, language='en', text='ft2', other_filter=None, text_font=None):
     """The collection; text: 'ft2' for Text (FreeType 2), 'gdiplus' for Windows' Text (GDI+)."""
     nowcaption = {'name': 'NowCaption', 'uuid': FILTER, 'id': 'nowcaption_filter', 'versioned_id': 'nowcaption_filter',
                   'settings': {'language': language, 'text_source': 'Captions Text', 'text_lines': 2, 'text_chars': 48,
@@ -51,10 +53,10 @@ def scene(wav, language='en', text='ft2', other_filter=None):
                                                          'restart_on_activate': True, 'close_when_inactive': False},
                    filters=([{'name': 'Other plugin', 'uuid': '00000000-0000-4000-8000-000000000007', 'enabled': True,
                               'versioned_id': other_filter['id'], **other_filter}] if other_filter else []) + [nowcaption]),
-            source('Captions Text', TEXT, 'text_ft2_source', {'text': '', 'font': {'face': 'Sans Serif', 'size': 40},
+            source('Captions Text', TEXT, 'text_ft2_source', {'text': '', 'font': {'face': text_font or 'Sans Serif', 'size': 40},
                                                               'outline': True}, versioned_id='text_ft2_source_v2')
             if text == 'ft2' else
-            source('Captions Text', TEXT, 'text_gdiplus', {'text': '', 'font': {'face': 'Arial', 'size': 40},
+            source('Captions Text', TEXT, 'text_gdiplus', {'text': '', 'font': {'face': text_font or 'Arial', 'size': 40},
                                                            'outline': True, 'outline_size': 2},
                    versioned_id='text_gdiplus_v3'),
             source('NowCaption Captions', CAPTIONS, 'nowcaption_captions',
@@ -67,7 +69,8 @@ def scene(wav, language='en', text='ft2', other_filter=None):
 
 def main():
     other = json.load(open(sys.argv[3], encoding='utf-8')) if len(sys.argv) > 3 else None
-    print(json.dumps(scene(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'en', other_filter=other), indent=1))
+    print(json.dumps(scene(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'en', other_filter=other,
+                           text_font=os.environ.get('TEXT_FONT')), indent=1))
 
 
 if __name__ == '__main__':

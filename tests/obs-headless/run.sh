@@ -16,7 +16,8 @@
 # For tests/obs-clash: FIRST_PLUGIN=folder (a plugin in the user layout, folder/bin/64bit/NAME.so + folder/data) is
 # loaded before every other plugin (OBS_PLUGINS_PATH is searched first), EXTRA_LIBS=folder is put on
 # LD_LIBRARY_PATH, OTHER_FILTER=file.json puts that plugin's filter on the speech too (scene.py), and
-# OUT_DIR/loaded-libraries.txt lists the ONNX Runtime and sherpa-onnx files OBS has mapped.
+# OUT_DIR/loaded-libraries.txt lists the ONNX Runtime and sherpa-onnx files OBS has mapped. TEXT_FONT=face: the Text
+# source's font (scene.py).
 set -eu
 rundir=$(realpath "$1") wav=$(realpath "$2") refs=$(realpath "$3") models=$(realpath "$4") out=$5 seconds=${6:-40}
 language=${7:-en} pack=${8:-}
