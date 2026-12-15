@@ -1,6 +1,7 @@
-# Test results (version 0.1.0)
+# Test results (versions 0.1.0 and 0.1.1)
 
-How the plugin was checked before its first release, and how to run each check again.
+How the plugin was checked before its releases, and how to run each check again. Persian, new in 0.1.1, has
+[its own section](#persian-written-right-to-left-011).
 
 ## The engine against the desktop app
 
@@ -272,6 +273,49 @@ OBS's own virtual camera extension, which does not stop OBS. `screencapture` wor
 ![OBS on macOS (CI runner), recording with captions](images/macos-ci-program.png)
 ![The macOS runner's screen: OBS 33.0.3 with the captions, and macOS asking about OBS's virtual camera](images/macos-ci-obs.png)
 
+## Persian, written right to left (0.1.1)
+
+The Persian pack (`nowcaption-fa-v1`) through the same comparison with the desktop app's engine as the other languages
+(`tests/tools/run-comparison.sh`), on the pack's own held-out YouTube test clips (`tests/tools/jsonl_set.py`) and on 40
+FLEURS test sentences (`tests/tools/fleurs_set.py`, from FLEURS' unpacked test files).
+
+| Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay | Same library: identical |
+|---|---|---|---|---|---|---|---|
+| YouTube, 396 clips (70 min) | WER | 9.65% | 9.60% | 0.27% | 375 / 396 | PASS | 396 / 396 |
+| FLEURS, 40 clips | WER | 23.45% | 23.65% | 0.50% | 35 / 40 | PASS | 40 / 40 |
+
+The replay made the app's 327,934 (YouTube) and 47,284 (FLEURS) calls in the same order and showed every caption
+update and line identically; on the Python package's own library every clip, update and line was identical. CPU:
+6.9% of one core on the FLEURS clips, one thread, as for the other packs (Spanish's on the same audio, run straight
+after it: 6.8%).
+
+**The caption source** places a passage with more right-to-left letters than left-to-right ones from the right
+(`style/bidi`), as the desktop app and NowCaption Web do; `test-style` checks which words go where, `test-render` the
+pixels (a row's first word at its right end). English and every other language are drawn as before: 3,402 frames
+(11 passages: English; Spanish, Czech, Polish, Hungarian, Romanian and Croatian letters; Russian; Greek; Chinese;
+English with Persian and Hebrew words; in 6 styles, the words coming one by one, fading in, rows gliding up) are
+identical, pixel for pixel, to 0.1.0's.
+
+![Persian in the caption source: Latin words and a number in it, the last words still fading in](images/style-persian.png)
+
+**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with the pack, `TEXT_FONT="DejaVu Sans"`): 64 s of
+Persian speech (five of the YouTube test clips): the filter captioned in Persian (فارسی), the `.fa.srt` beside the
+recording has 8 cues, 19.1% WER against the references (115 words). The NowCaption Captions source shows each row
+from the right. The Text (FreeType 2) source, though its font has Persian letters, shows each letter on its own and
+each word back to front: OBS's FreeType 2 text source does not join letters or lay text out right to left.
+
+![Persian in OBS on Linux: the Text (FreeType 2) source above, the NowCaption Captions source below](images/obs-headless-persian.png)
+
+**Text (GDI+) on Windows**: the filter's rows drawn in the Windows 11 test VM by GDI+ as OBS's Text (GDI+) source
+draws them (its string format, Arial, with and without an outline). Persian letters are joined and a row of
+Persian words reads right to left, against the left edge unless the source is set to align right; a comma at a
+row's end is drawn at its right end, and a row with Latin words in it is laid out in the wrong order. (OBS itself
+was not run on Windows for this version.)
+
+**Subtitle files and the Text source** get the words in reading order, as written, with nothing added
+(`test-outputs`). **Stream captions** are not sent in Persian; the filter shows its note, as for Chinese, Greek,
+Russian and Ukrainian: only the languages written in Latin letters are sent, by name (`test-outputs`).
+
 ## Not checked yet
 
 - **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the
@@ -281,3 +325,5 @@ OBS's own virtual camera extension, which does not stop OBS. `screencapture` wor
 - **Windows with a normal firewall**: downloads were tested with only OBS let out (and one root certificate
   added by hand), not on a PC where Windows' own certificate service can go online too, as on most PCs.
 - **Captions sent in the stream** have not been tried on a live platform.
+- **Persian in OBS on Windows and macOS**: the caption source's rows from the right were seen in OBS on Linux
+  only.
