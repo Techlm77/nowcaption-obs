@@ -8,7 +8,7 @@
 namespace nc {
 
 // What punctuation may put around a word (words.py EDGE_MARKS).
-static constexpr std::u32string_view EDGE_MARKS = U".,?!;:\"'()[]¿¡…“”‘’«»-" NC_CJK_OPEN NC_CJK_CLOSE;
+static constexpr std::u32string_view EDGE_MARKS = U".,?!;:\"'()[]¿¡…“”‘’«»-" NC_CJK_OPEN NC_CJK_CLOSE NC_ARABIC_MARKS;
 
 static bool word_or_apostrophe(char32_t c)
 {

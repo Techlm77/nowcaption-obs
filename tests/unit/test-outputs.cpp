@@ -148,6 +148,9 @@ int main()
 		CHECK_EQ(left_out_for("# note\nit pesce\nit porco\nen scat\n", "it"), "pesce\nporco\n");
 		ProfanityFilter it("pesce\ncazzo\n", ProfanityMode::Hide, "pesce\n");
 		CHECK_EQ(it.apply("un pesce, cazzo"), "un pesce, *****");
+		// Persian marks right after a word (، ؛ ؟) are marks too, as . , ? are
+		ProfanityFilter fa("سکس\n", ProfanityMode::Mask);
+		CHECK_EQ(fa.apply("هیچ کس سکس نگفت؟ سکس؟"), "هیچ کس س** نگفت؟ س**؟");
 		std::string en, left;
 		CHECK(read_file("data/profanity/en.txt", en, 1 << 20) &&
 		      read_file("data/profanity/left-out.txt", left, 1 << 20));
