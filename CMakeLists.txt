@@ -66,6 +66,7 @@ target_sources(
     src/outputs/arabic-shaping.cpp
     src/outputs/caption-feed.cpp
     src/outputs/caption-rows.cpp
+    src/outputs/profanity.cpp
     src/outputs/rtl-rows.cpp
     src/outputs/srt.cpp
     src/style/bidi.cpp

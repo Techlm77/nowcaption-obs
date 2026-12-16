@@ -56,6 +56,15 @@ https://github.com/k2-fsa/sherpa-onnx
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
 
+## List of Dirty, Naughty, Obscene, and Otherwise Bad Words (the profanity filter's lists, `data/profanity/`)
+
+The lists for Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Persian, Polish,
+Portuguese, Russian, Spanish and Swedish are Shutterstock's List of Dirty, Naughty, Obscene, and Otherwise Bad Words,
+https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words (commit 5faf2ba), shipped
+unchanged. Licence: Creative Commons Attribution 4.0 International (CC-BY-4.0),
+https://creativecommons.org/licenses/by/4.0/. The profanity filter leaves some of their entries out, everyday
+words in speech (`data/profanity/left-out.txt`).
+
 ## Speech models (downloaded when the user asks, not shipped)
 
 - NowCaption's English model (`english-v4/`, the desktop app's models-v4) and its language packs: CC-BY-4.0,

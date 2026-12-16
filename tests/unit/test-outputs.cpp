@@ -6,6 +6,7 @@
 #include "outputs/arabic-shaping.h"
 #include "outputs/caption-feed.h"
 #include "outputs/caption-rows.h"
+#include "outputs/profanity.h"
 #include "outputs/srt.h"
 #include "outputs/rtl-rows.h"
 #include "outputs/stream-captions.h"
@@ -126,6 +127,35 @@ int main()
 			CHECK_EQ(rows_for_text_source("I said سلام", k), "I said سلام"); // more Latin letters
 			CHECK_EQ(rows_for_text_source("", k), "");
 		}
+	}
+	{ // the profanity filter: whole words and phrases, without case but with accents; marks and 's kept
+		const std::string list = "# a note\nfuck\nano\nblow job\nShit\n他妈的\n";
+		ProfanityFilter off(list, ProfanityMode::Off), mask(list, ProfanityMode::Mask),
+			hide(list, ProfanityMode::Hide), remove(list, ProfanityMode::Remove);
+		const std::string text = "What the Fuck? \"fuck's\" a blow job, shit! Año ano fuckin dofuck";
+		CHECK(!off.active() && off.apply(text) == text);
+		CHECK_EQ(mask.apply(text), "What the F***? \"f***'s\" a b*** j**, s***! Año a** fuckin dofuck");
+		CHECK_EQ(hide.apply(text), "What the ****? \"****'s\" a **** ***, ****! Año *** fuckin dofuck");
+		CHECK_EQ(remove.apply(text), "What the? a! Año fuckin dofuck");
+		CHECK_EQ(remove.apply("Fuck, it is ¿fuck? fine"), "it is? fine");
+		CHECK_EQ(mask.apply("Nothing here."), "Nothing here.");
+		// Chinese: found as runs of characters, in the passage (one word a character) and in a line
+		CHECK_EQ(mask.apply("我 说 他 妈 的 好"), "我 说 他 ** 好");
+		CHECK_EQ(mask.apply("我说他妈的好"), "我说他**好");
+		CHECK_EQ(hide.apply("我说他妈的好"), "我说***好");
+		CHECK_EQ(remove.apply("我说他妈的好"), "我说好");
+		// entries left out, and the lists that come with the plugin
+		CHECK_EQ(left_out_for("# note\nit pesce\nit porco\nen scat\n", "it"), "pesce\nporco\n");
+		ProfanityFilter it("pesce\ncazzo\n", ProfanityMode::Hide, "pesce\n");
+		CHECK_EQ(it.apply("un pesce, cazzo"), "un pesce, *****");
+		std::string en, left;
+		CHECK(read_file("data/profanity/en.txt", en, 1 << 20) &&
+		      read_file("data/profanity/left-out.txt", left, 1 << 20));
+		ProfanityFilter english(en, ProfanityMode::Mask, left_out_for(left, "en"));
+		CHECK_EQ(english.apply("Holy shit, that's a fucking great escort."),
+			 "Holy s***, that's a f****** great escort.");
+		CHECK(profanity_mode("mask") == ProfanityMode::Mask &&
+		      profanity_mode("remove") == ProfanityMode::Remove && profanity_mode("") == ProfanityMode::Off);
 	}
 	{ // the stream's caption track carries Latin letters only
 		for (const char *lang : {"en", "es", "fr", "de", "pt", "pl", "cs", "hr", "sk"})
