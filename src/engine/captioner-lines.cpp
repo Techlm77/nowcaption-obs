@@ -29,15 +29,33 @@ u32 Captioner::format(const u32 &input)
 {
 	u32 text = strip(input);
 	if (cased_)
-		return text;
+		return spell(text);
 	if (punct_ && !text.empty() && (is_lower(text) || is_upper(text))) {
 		std::string out;
 		if (punct_->add(to_utf8(lower(text)), out))
-			return rstrip_chars(from_utf8(out), U",;");
+			return spell(rstrip_chars(from_utf8(out), U",;"));
 		punct_ = nullptr; // keep captioning without punctuation rather than stop
 		punct_failed_ = true;
 	}
-	return tidy(text);
+	return spell(tidy(text));
+}
+
+u32 Captioner::spell(const u32 &text) const
+{
+	return fixes_ ? join(fixes_.spelled(split(text))) : text;
+}
+
+u32 Captioner::heard(const u32 &raw) const
+{
+	return fixes_ ? fixes_.heard(raw) : raw;
+}
+
+void Captioner::set_fixes(const WordFixes &fixes)
+{
+	fixes_ = fixes;
+	live_input_.reset(); // punctuate the live passage again, now with the new list
+	if (on_update_ && (has_words(partial_) || count() > settled_))
+		on_update_(caption_text());
 }
 
 void Captioner::commit_partial()
@@ -53,7 +71,7 @@ void Captioner::add_line(const u32 &raw)
 {
 	if (keep_raw_)
 		raw_.push_back(raw);
-	recent_.push_back({partial_since_ ? *partial_since_ : now(), raw});
+	recent_.push_back({partial_since_ ? *partial_since_ : now(), heard(raw)});
 	if (count() - settled_ > DISPLAY_LINES + LIVE_LINES)
 		settle_lines(LIVE_LINES); // nothing is showing captions: memory stays bounded all the same
 }
@@ -112,7 +130,7 @@ u32 Captioner::caption_text(bool growing)
 	for (size_t i = settled_ - first_; i < recent_.size(); i++)
 		for (auto &w : split(recent_[i].raw))
 			words.push_back(w);
-	for (auto &w : split(partial_))
+	for (auto &w : split(heard(strip(partial_))))
 		words.push_back(w);
 	Key key{context, words};
 	bool same = live_input_ && key == *live_input_;
@@ -177,14 +195,14 @@ std::optional<std::vector<u32>> Captioner::grown(const Key &key)
 		return std::nullopt;
 	std::vector<u32> out(live_.begin(), live_.end() - 1);
 	out.push_back(word + shown.substr(core.size()));
-	return out;
+	return fixes_ ? fixes_.spelled(out) : out; // it may have grown into a listed word
 }
 
 std::vector<std::pair<double, u32>> Captioner::pending_lines()
 {
 	std::vector<Line> pending(recent_.begin() + (long)(settled_ - first_), recent_.end());
 	if (has_words(partial_))
-		pending.push_back({partial_since_ ? *partial_since_ : now(), strip(partial_)});
+		pending.push_back({partial_since_ ? *partial_since_ : now(), heard(strip(partial_))});
 	std::vector<std::pair<double, u32>> out;
 	size_t offset = 0;
 	for (size_t i = 0; i < pending.size(); i++) {

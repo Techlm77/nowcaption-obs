@@ -49,6 +49,7 @@ target_sources(
     src/engine/steady.cpp
     src/engine/text.cpp
     src/engine/tokens.cpp
+    src/engine/word-fixes.cpp
     src/engine/words.cpp
     src/packs/catalogue.cpp
     src/packs/download.cpp
@@ -181,6 +182,7 @@ if(BUILD_TESTS)
     module
     text
     tokens-steady
+    words
     captioner
     json
     sha256

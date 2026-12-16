@@ -29,6 +29,15 @@ void CaptionWorker::set_language(const std::string &language)
 	language_ = language.empty() ? "en" : language;
 }
 
+void CaptionWorker::set_fixes(const nc::WordFixes &fixes)
+{
+	std::lock_guard<std::mutex> lock(m_);
+	if (fixes != fixes_) {
+		fixes_ = fixes;
+		fixes_changed_ = true;
+	}
+}
+
 void CaptionWorker::start()
 {
 	thread_ = std::thread(&CaptionWorker::run, this);
@@ -77,6 +86,7 @@ void CaptionWorker::load(const std::string &language)
 			}
 		},
 		[this](double start, const u32 &text) { sink_.on_line(start, to_utf8(text)); }, clock_);
+	captioner_->set_fixes(active_fixes_);
 	sink_.on_status(WorkerStatus::Ready, language);
 }
 
@@ -106,13 +116,21 @@ void CaptionWorker::run()
 	while (true) {
 		std::string language;
 		std::vector<std::function<void(Captioner *)>> posted;
+		bool fixes_changed = false;
 		{
 			std::lock_guard<std::mutex> lock(m_);
 			language = language_;
 			posted.swap(posted_);
+			if (fixes_changed_) {
+				active_fixes_ = fixes_;
+				fixes_changed = true;
+				fixes_changed_ = false;
+			}
 		}
 		if (language != loaded_language_ || (!captioner_ && models_.generation() != loaded_generation_))
 			load(language);
+		else if (fixes_changed && captioner_)
+			captioner_->set_fixes(active_fixes_);
 		for (auto &fn : posted)
 			fn(captioner_.get());
 

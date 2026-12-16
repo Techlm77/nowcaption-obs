@@ -7,7 +7,7 @@ every reset, and every punctuation call with its answer. The replay then gives t
 audio and a recogniser that answers from the recording: a faithful port makes the same calls in the same
 order and shows the same caption passages and lines, character for character.
 
-    PYTHON -I tests/replay_record.py SET_DIR LANGUAGE OUT.json [--pack FOLDER]
+    PYTHON -I tests/replay_record.py SET_DIR LANGUAGE OUT.json [--pack FOLDER] [--words WORDS.json]
 Writes OUT.json and OUT.pcm (the audio fed, 16-bit).
 """
 import json
@@ -37,12 +37,17 @@ def main():
         k = args.index('--pack')
         pack_folder = args[k + 1]
         del args[k:k + 2]
+    words_file = None
+    if '--words' in args:
+        k = args.index('--words')
+        words_file = args[k + 1]
+        del args[k:k + 2]
     set_dir, language, out_path = Path(args[0]), args[1], Path(args[2])
     base = Path(tempfile.mkdtemp(prefix='nc-obs-replay-'))
     for k in ('XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_CACHE_HOME', 'XDG_STATE_HOME'):
         os.environ[k] = str(base / k.lower())
     sys.path.insert(0, os.environ.get('NOWCAPTION_SRC', str(Path.home() / 'Documents/NowCaption-1.2.7/src')))
-    from nowcaption import engine
+    from nowcaption import engine, words
     from nowcaption.engine import captioner as captioner_module
 
     clock = {'t': 0.0}
@@ -107,7 +112,9 @@ def main():
             return out
 
     passages, lines = [], []
+    fixes = words.WordFixes(words.load_words(words_file)) if words_file else words.WordFixes()
     cap = engine.Captioner(Recorder(), Punct() if punct else None, on_update=passages.append, cased=cased,
+                           fixes=fixes,
                            store=engine.TranscriptStore(tempfile.mkdtemp(prefix='nc-store-', dir=base)))
     meta = json.loads((set_dir / 'items.json').read_text())
     pieces = [np.zeros(meta.get('lead', 0), np.int16)]
@@ -127,6 +134,7 @@ def main():
     lines = [[round(ts, 6), text] for ts, text in cap.timed_lines()]
     out_path.with_suffix('.pcm').write_bytes(audio.astype('<i2').tobytes())
     out_path.write_text(json.dumps({'language': language, 'cased': cased, 'rewrites': Recorder.rewrites,
+                                    'words': [list(f) for f in fixes.fixes],
                                     'punctuation': punct is not None, 'unstuck': cap.unstuck, 'log': log,
                                     'passages': passages, 'lines': lines}, ensure_ascii=False))
     print(f'{language}: {len(log)} calls, {len(passages)} updates, {len(lines)} lines, unstuck {cap.unstuck}')

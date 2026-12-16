@@ -8,7 +8,7 @@ blocks of 16-bit samples. The Captioner's clock (the start time of each line) is
 caption line can be put with the clip it was heard in. Writes JSON: every caption passage shown, every
 line (start time and text, as shown), the raw text, and the clips with their references.
 
-    PYTHON -I tests/reference.py SET_DIR LANGUAGE OUT.json [--pack FOLDER]
+    PYTHON -I tests/reference.py SET_DIR LANGUAGE OUT.json [--pack FOLDER] [--words WORDS.json]
 
 SET_DIR: a folder with items.json ({lead, items: [{id, ref, file, samples, gap}]}) and the clips as
 16 kHz mono 16-bit WAV files (NowCaption Web's test/lang_clips.py writes such sets).
@@ -38,12 +38,17 @@ def main():
         k = args.index('--pack')
         pack_folder = args[k + 1]
         del args[k:k + 2]
+    words_file = None
+    if '--words' in args:
+        k = args.index('--words')
+        words_file = args[k + 1]
+        del args[k:k + 2]
     set_dir, language, out_path = Path(args[0]), args[1], Path(args[2])
     base = Path(tempfile.mkdtemp(prefix='nc-obs-ref-'))
     for k in ('XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_CACHE_HOME', 'XDG_STATE_HOME'):
         os.environ[k] = str(base / k.lower())  # nothing touches the user's NowCaption settings or history
     sys.path.insert(0, os.environ.get('NOWCAPTION_SRC', str(Path.home() / 'Documents/NowCaption-1.2.7/src')))
-    from nowcaption import engine
+    from nowcaption import engine, words
     from nowcaption.engine import captioner as captioner_module
 
     clock = {'t': 0.0}
@@ -64,7 +69,8 @@ def main():
         rec, punct = engine.models.load_models()
         cased = False
     passages = []
-    cap = engine.Captioner(rec, punct, on_update=passages.append, keep_raw=True, cased=cased,
+    fixes = words.WordFixes(words.load_words(words_file)) if words_file else words.WordFixes()
+    cap = engine.Captioner(rec, punct, on_update=passages.append, keep_raw=True, cased=cased, fixes=fixes,
                            store=engine.TranscriptStore(tempfile.mkdtemp(prefix='nc-store-', dir=base)))
 
     meta = json.loads((set_dir / 'items.json').read_text())

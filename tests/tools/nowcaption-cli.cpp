@@ -1,13 +1,15 @@
 // NowCaption for OBS: the plugin's engine from the command line, for tests.
 //
-//   nowcaption-cli run SET_DIR OUT.json (--models DIR | --pack FOLDER)
+//   nowcaption-cli run SET_DIR OUT.json (--models DIR | --pack FOLDER) [--words WORDS.json]
 //       The clips of SET_DIR (items.json and 16 kHz WAV files, see tests/reference.py) as one continuous
 //       recording, fed in 40 ms blocks exactly as tests/reference.py feeds the desktop app's engine; writes
 //       the same JSON (every passage shown, every line, the raw text, the clips).
 //   nowcaption-cli replay RECORDING.json
-//       Replays tests/replay_record.py's recording of the desktop app's Captioner through the port.
-//   nowcaption-cli wav FILE.wav (--models DIR | --pack FOLDER)
+//       Replays tests/replay_record.py's recording of the desktop app's Captioner through the port (with the
+//       word list it was recorded with).
+//   nowcaption-cli wav FILE.wav (--models DIR | --pack FOLDER) [--words WORDS.json]
 //       Captions one WAV file (16 kHz mono 16-bit), printing each finished line.
+// WORDS.json: a word list in the desktop app's words.json form, {"fixes": [{"heard": ..., "write": ...}]}.
 //   nowcaption-cli install LANGUAGE MODELS_DIR [--base URL] [--catalogue FILE] [--allow-http]
 //       Downloads and installs a language (en, or a pack from the catalogue) as the plugin does.
 //   nowcaption-cli catalogue [BASE_URL]
@@ -82,6 +84,33 @@ struct Models {
 	std::string language;
 };
 
+// The desktop app's load_words(): {"fixes": [{"heard", "write"}]}, entries without a write left out.
+static std::vector<WordFixes::Fix> words_of(const Json *fixes)
+{
+	std::vector<WordFixes::Fix> out;
+	for (size_t i = 0; fixes && fixes->type == Json::Array && i < fixes->arr.size(); i++) {
+		const Json &f = fixes->arr[i];
+		if (f.type == Json::Object && has_words(from_utf8(f.string_or("write"))))
+			out.emplace_back(f.string_or("heard"), f.string_or("write"));
+	}
+	return out;
+}
+
+static bool load_words(int argc, char **argv, int from, WordFixes &out)
+{
+	for (int i = from; i + 1 < argc; i++)
+		if (!strcmp(argv[i], "--words")) {
+			std::string data, err;
+			Json j;
+			if (!read_file(argv[i + 1], data, 10000000) || !parse_json(data, j, &err)) {
+				fprintf(stderr, "cannot read the word list %s: %s\n", argv[i + 1], err.c_str());
+				return false;
+			}
+			out = WordFixes(words_of(j.get("fixes")));
+		}
+	return true;
+}
+
 static bool load_models(int argc, char **argv, int from, Models &m)
 {
 	std::string models, pack;
@@ -123,7 +152,8 @@ static int run(int argc, char **argv)
 		return 2;
 	std::string set_dir = argv[2], out_path = argv[3];
 	Models m;
-	if (!load_models(argc, argv, 4, m))
+	WordFixes words;
+	if (!load_models(argc, argv, 4, m) || !load_words(argc, argv, 4, words))
 		return 1;
 	std::string data, err;
 	Json meta;
@@ -165,6 +195,7 @@ static int run(int argc, char **argv)
 		m.rec.get(), m.punct.get(), m.cased, [&](const u32 &p) { passages.push_back(to_utf8(p)); },
 		[&](double ts, const u32 &text) { lines.emplace_back(ts, to_utf8(text)); }, [&] { return clock; },
 		true);
+	cap.set_fixes(words);
 	std::clock_t c0 = std::clock();
 	size_t fed = 0;
 	const size_t BLOCK = 640;
@@ -312,6 +343,12 @@ static int replay(int argc, char **argv)
 				passage_at.push_back(log.pos);
 			},
 			[&](double ts, const u32 &t) { lines.emplace_back(ts, to_utf8(t)); }, [&] { return clock; });
+		std::vector<WordFixes::Fix> words;
+		const Json *w = rec.get("words");
+		for (size_t i = 0; w && w->type == Json::Array && i < w->arr.size(); i++)
+			if (w->arr[i].type == Json::Array && w->arr[i].arr.size() == 2)
+				words.emplace_back(w->arr[i].arr[0].str, w->arr[i].arr[1].str);
+		cap.set_fixes(WordFixes(words));
 		size_t fed = 0;
 		for (size_t i = 0; i < audio.size(); i += 640) {
 			size_t n = std::min<size_t>(640, audio.size() - i);
@@ -372,7 +409,8 @@ static int wav(int argc, char **argv)
 	if (argc < 3)
 		return 2;
 	Models m;
-	if (!load_models(argc, argv, 3, m))
+	WordFixes words;
+	if (!load_models(argc, argv, 3, m) || !load_words(argc, argv, 3, words))
 		return 1;
 	std::vector<int16_t> audio;
 	if (!read_wav(argv[2], audio)) {
@@ -384,6 +422,7 @@ static int wav(int argc, char **argv)
 		m.rec.get(), m.punct.get(), m.cased, nullptr,
 		[&](double ts, const u32 &text) { printf("[%7.2f] %s\n", ts, to_utf8(text).c_str()); },
 		[&] { return clock; });
+	cap.set_fixes(words);
 	for (size_t i = 0; i < audio.size(); i += 640) {
 		clock = (double)i / 16000;
 		cap.feed(audio.data() + i, std::min<size_t>(640, audio.size() - i));
