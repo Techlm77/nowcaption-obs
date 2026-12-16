@@ -62,8 +62,10 @@ target_sources(
     src/packs/tar.cpp
     src/audio/caption-worker.cpp
     src/audio/input-buffer.cpp
+    src/outputs/arabic-shaping.cpp
     src/outputs/caption-feed.cpp
     src/outputs/caption-rows.cpp
+    src/outputs/rtl-rows.cpp
     src/outputs/srt.cpp
     src/style/bidi.cpp
     src/style/caption-style.cpp

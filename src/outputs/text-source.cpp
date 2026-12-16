@@ -1,6 +1,8 @@
 // NowCaption for OBS: captions written into an existing Text source (see text-source.h).
 #include "outputs/text-source.h"
 
+#include "outputs/rtl-rows.h"
+
 #include <cstring>
 
 TextSourceOutput::~TextSourceOutput()
@@ -51,8 +53,13 @@ void TextSourceOutput::tick(double now)
 	if (!s)
 		return;
 	if (is_text_source(s)) {
+		// right-to-left rows made ready for the kind of source (outputs/rtl-rows.h)
+		const char *id = obs_source_get_unversioned_id(s);
+		TextSourceKind kind = !strcmp(id, "text_ft2_source") ? TextSourceKind::FreeType2
+				      : !strcmp(id, "text_gdiplus")  ? TextSourceKind::GdiPlus
+								     : TextSourceKind::Other;
 		obs_data_t *d = obs_data_create();
-		obs_data_set_string(d, "text", text->c_str());
+		obs_data_set_string(d, "text", rows_for_text_source(*text, kind).c_str());
 		obs_source_update(s, d);
 		obs_data_release(d);
 	}

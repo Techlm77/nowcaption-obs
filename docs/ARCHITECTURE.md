@@ -86,6 +86,8 @@ flowchart TB
 | `src/outputs/caption-feed.*` | Captions shared from a filter to caption sources, by the audio source's UUID. |
 | `src/outputs/caption-rows.*` | The passage as a few rows of text with clearing and pacing (for the Text source and stream captions). |
 | `src/outputs/text-source.*` | Writes rows into a Text (GDI+ / FreeType 2) source by name. |
+| `src/outputs/rtl-rows.*` | Right-to-left rows made ready for the kind of Text source: FreeType 2 gets joined letters in the order they are seen; GDI+ gets each row between right-to-left marks. |
+| `src/outputs/arabic-shaping.*`, `arabic-forms.h` | Arabic-script letters in their joined forms (Unicode's presentation forms, from `tests/tools/arabic_forms.py`), for FreeType 2. |
 | `src/outputs/stream-captions.*` | Captions sent in the stream (OBS's caption track): one caption a second, Latin-script languages only. |
 | `src/outputs/srt.*` | Subtitle cues from final lines; the file beside the recording. |
 | `src/outputs/live.*` | OBS front-end events: streaming/recording/virtual camera on, the streaming output, recording start/stop. |
@@ -117,7 +119,7 @@ flowchart TB
 | `tests/unit/test-catalogue.cpp` | `packs/catalogue`, `manifest`, `names`, `models` |
 | `tests/unit/test-tar-install.cpp` | `packs/tar`, `packs/install`: good packs, path traversal, links, devices, wrong SHA-256/size, cut-off archives |
 | `tests/unit/test-caption-worker.cpp` | `audio/input-buffer`, `audio/caption-worker` with fake models |
-| `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `srt`, `caption-feed`, which languages stream captions carry |
+| `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `rtl-rows`, `arabic-shaping`, `srt`, `caption-feed`, which languages stream captions carry |
 | `tests/unit/test-style.cpp` | `style/word-tracker`, `layout`, `bidi`, `motion`, `caption-style` |
 | `tests/unit/test-render.cpp` | `style/render` (Qt offscreen): pixels of several styles, frame time; writes PNGs |
 | `tests/tools/replay_record.py` + `nowcaption-cli replay` | The port against the desktop app's Python Captioner, call for call, on real models |
@@ -150,6 +152,7 @@ The results of every check so far are in [TEST-RESULTS.md](TEST-RESULTS.md).
 | Persian words in the wrong order or against the wrong side | `style/bidi.cpp` (which passages read right to left, which words keep left to right), `style/render.cpp` (`sprite`) | `test-style`, `test-render` (its `persian-*.png`) |
 | The caption source shows nothing | `obs/source.cpp` (feed lookup, sample text), `outputs/caption-feed.cpp`, the filter's status (`ui/status-text.cpp`) | `test-outputs`, `obs-headless/run.sh` |
 | The Text source is not updated | `outputs/text-source.cpp`, `outputs/caption-rows.cpp` | `test-outputs`, `obs-headless/run.sh` |
+| Persian in a Text source: letters apart or back to front | `outputs/rtl-rows.cpp` (by the source's kind), `outputs/arabic-shaping.cpp` | `test-outputs`, `obs-headless/run.sh` with `TEXT_FONT` |
 | Stream captions don't show on a platform | `outputs/stream-captions.cpp` (Latin only, 1 a second), `outputs/live.cpp` (streaming output); the platform must show captions sent in the video | a test stream to the platform |
 | No .srt beside a recording | `outputs/srt.cpp`, `obs/filter.cpp` (`recording_stopped`), `outputs/live.cpp` | `test-outputs`, `obs-headless/run.sh` |
 | OBS crashes when adding the filter or source | `obs/filter.cpp`, `obs/source.cpp` (create/destroy), `audio/caption-worker.cpp` (thread start/stop), `obs/plugin-main.cpp` | `obs-headless/run.sh`, OBS's crash log |
