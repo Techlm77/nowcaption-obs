@@ -1,7 +1,8 @@
-# Test results (versions 0.1.0 and 0.1.1)
+# Test results (versions 0.1.0 to 0.1.2)
 
 How the plugin was checked before its releases, and how to run each check again. Persian, new in 0.1.1, has
-[its own section](#persian-written-right-to-left-011).
+[its own section](#persian-written-right-to-left-011), as do the word list, the profanity filter and the font fix
+of 0.1.2 ([below](#word-list-profanity-filter-and-fonts-012)).
 
 ## The engine against the desktop app
 
@@ -327,6 +328,46 @@ Segoe UI); the Persian pack writes no Latin words. (OBS itself was not run on Wi
 other kind of source. **Stream captions** are not sent in Persian; the filter shows its note, as for Chinese, Greek,
 Russian and Ukrainian: only the languages written in Latin letters are sent, by name (`test-outputs`).
 
+## Word list, profanity filter and fonts (0.1.2)
+
+**The word list** is the desktop app's (`engine/word-fixes`: its `WordFixes`, ported line by line), applied where
+the app's Captioner applies it; `test-words` has the app's word list tests. With a word list on both, the replay
+checks the port call for call (`tests/tools/run-comparison.sh` with `WORDS`, a list in the app's `words.json`
+form), against the desktop app's engine (1.2.16):
+
+| Clips | Word list | Replay | Same library: identical | Plugin vs app |
+|---|---|---|---|---|
+| The demo video's narration, 115 s | 5 entries: macOS, OBS Studio, OBS, and the product's name as it was heard twice | PASS: 7,876 calls, 368 updates, 20 lines | 1 / 1 | identical, every update |
+| LibriSpeech test-other, 60 clips | 9 entries on common words: phrases, spellings, one that contains the words it replaces | PASS: 71,798 calls, 3,284 updates, 171 lines | 60 / 60 | 0.04% WER apart, 57 / 60 identical |
+| The same 60 clips, no word list | none | PASS: 71,797 calls | 60 / 60 | 0.04%, 57 / 60 |
+
+With that list, the plugin's captions of the demo narration write "macOS" and "OBS Studio" where they had
+"Mac OS" and "Obstudio", "OBS" where they had "obs", and the product's name as one word in all four places.
+
+**The profanity filter** (`outputs/profanity`, `test-outputs`: each mode, accents, phrases, the marks around a
+word, Chinese runs, entries left out). Its lists are LDNOOBW's (CC-BY-4.0), unchanged, for 15 of the 21
+languages: Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Persian, Polish,
+Portuguese, Russian, Spanish and Swedish. Croatian, Greek, Romanian, Slovak and Ukrainian have none (LDNOOBW has
+no list for them), and nor does Chinese: matched inside running text, as Chinese has to be, the one- and
+two-character entries of LDNOOBW's Chinese list hide everyday words (奶 in 牛奶, milk; 性 in 性能, performance;
+娘的 in 姑娘的, the girl's). The lists were made to keep words out of search suggestions, so they also hold
+everyday words of speech (Italian fish, Portuguese to eat, Dutch turn, Finnish egg, Persian person as in nobody):
+`data/profanity/left-out.txt` names the 60 the filter leaves alone.
+
+**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with `WORD_LIST` and `PROFANITY=mask`, the demo
+narration, English): the `.srt` beside the recording reads "It works on Windows, macOS and Linux with OBS Studio",
+and a test entry that writes a listed swear word for "minute" shows it masked in the Text source's rows and the
+subtitle file ("about a s***"): the filter comes after the word list, in every output.
+
+**Fonts**: the caption source filled text with the odd-even rule, so a variable font (Fredoka, Nunito, Inter,
+Baloo 2) showed holes wherever the parts of a letter overlap. It is filled with the winding rule now
+(`style/render`, `text_path`; `test-render` checks overlapping outlines are filled). Against 0.1.1's renderer,
+5,400 frames (8 styles, 13 passages, words fading in, rows gliding): the ones that changed have a variable font
+(Adwaita Sans, which is Inter) or Persian, Arabic or Hebrew letters (thin seams where letters join are gone),
+and two more: 13 pixels where an underline crosses a letter, and 2 in bold; every other frame is as before.
+
+![Adwaita Sans (a variable font) in the caption source: 0.1.1 above, with holes; 0.1.2 below](images/variable-font-before-after.png)
+
 ## Not checked yet
 
 - **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the
@@ -338,3 +379,5 @@ Russian and Ukrainian: only the languages written in Latin letters are sent, by 
 - **Captions sent in the stream** have not been tried on a live platform.
 - **Persian in OBS on Windows and macOS**: the caption source's rows from the right were seen in OBS on Linux
   only.
+- **The word list and profanity filter in OBS on Windows and macOS**, and their settings in OBS's own window:
+  they were run in the headless OBS on Linux, set through the scene's settings.
