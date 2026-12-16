@@ -98,9 +98,10 @@ u32 WordFixes::heard(const u32 &input) const
 		std::vector<std::pair<size_t, size_t>> spans = find_all(raw, s.right);
 		u32 out;
 		size_t at = 0;
-		for (auto [a, b] : found) {
+		for (const auto &f : found) {
+			const size_t a = f.first, b = f.second; // not captured as structured bindings (C++20 only)
 			bool inside = std::any_of(spans.begin(), spans.end(),
-						  [&](const auto &r) { return r.first <= a && b <= r.second; });
+						  [a, b](const auto &r) { return r.first <= a && b <= r.second; });
 			out += raw.substr(at, a - at);
 			out += inside ? raw.substr(a, b - a) : s.write;
 			at = b;
@@ -151,7 +152,7 @@ WordFixes::Core WordFixes::core(const u32 &word)
 	while (end > start && in_set(EDGE_MARKS, word[end - 1]))
 		end--;
 	u32 c = word.substr(start, end - start);
-	for (const u32 s : {u32(U"'s"), u32(U"’s")}) {
+	for (const u32 &s : {u32(U"'s"), u32(U"’s")}) {
 		u32 l = lower(c);
 		if (c.size() > 2 && l.compare(l.size() - 2, 2, s) == 0)
 			return {word.substr(0, start), c.substr(0, c.size() - 2),
@@ -180,7 +181,7 @@ std::vector<WordFixes::Fix> parse_word_fixes(const std::string &text, int *bad)
 			continue;
 		size_t at = u32::npos, len = 0;
 		int arrows = 0;
-		for (const u32 arrow : {u32(U"->"), u32(U"→"), u32(U"=>")})
+		for (const u32 &arrow : {u32(U"->"), u32(U"→"), u32(U"=>")})
 			for (size_t p = line.find(arrow); p != u32::npos; p = line.find(arrow, p + arrow.size())) {
 				arrows++;
 				at = p;
