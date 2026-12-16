@@ -25,7 +25,9 @@ A NowCaption OBS-hez Windows, macOS és Linux rendszeren működik, OBS Studio 3
   mintaszöveget mutat, így élőben alakíthatja a megjelenését.
 - **Vagy egy szövegforrásba.** Van már kedvére formázott Szöveg (GDI+) vagy Szöveg (FreeType 2) forrása? A szűrő a
   feliratokat abba is beírhatja (adjon neki olyan betűtípust, amely tartalmazza a nyelv betűit: a kínaihoz ott kínai
-  betűtípus kell, míg a NowCaption feliratok forrás magától talál egyet).
+  betűtípus kell, míg a NowCaption feliratok forrás magától talál egyet). A perzsához és a többi jobbról balra írt
+  nyelvhez használja a NowCaption feliratok forrást: az OBS szövegforrásai a nekik előkészített szöveget kapják, de
+  ez a forrás rajzolja meg a legjobban.
 - **Feliratok a streamben.** A szűrő a feliratokat magában a streamben is elküldheti azoknak a
   platformoknak, ahol a nézők a lejátszóban bekapcsolhatják a feliratot (CC).
 - **Feliratfájlok.** Minden felvétel mellé `.srt` feliratfájl kerül, amelyet rögtön feltölthet a videóval együtt.

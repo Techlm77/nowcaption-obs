@@ -25,7 +25,9 @@ NowCaption za OBS radi na Windowsima, macOS-u i Linuxu, uz OBS Studio 31 ili nov
   uživo.
 - **Ili u izvor teksta.** Već imate izvor Tekst (GDI+) ili Tekst (FreeType 2) uređen baš kako vam se sviđa? Filter
   umjesto toga može upisivati titlove u njega (dajte mu font koji ima slova tog jezika: za kineski je tamo potreban
-  kineski font, dok izvor NowCaption titlovi sam pronalazi odgovarajući).
+  kineski font, dok izvor NowCaption titlovi sam pronalazi odgovarajući). Za perzijski i druge jezike koji se pišu
+  zdesna nalijevo koristite izvor NowCaption titlovi: OBS-ovi izvori teksta dobivaju tekst pripremljen za njih, ali
+  ovaj ga izvor najbolje iscrtava.
 - **Titlovi u samom streamu.** Filter može slati titlove i u samom streamu, za platforme na kojima
   gledatelji mogu uključiti titlove u svom reproduktoru (CC).
 - **Datoteke titlova.** Svaka snimka dobiva uz sebe datoteku titlova `.srt`, spremnu za prijenos zajedno s

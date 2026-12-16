@@ -26,6 +26,8 @@ NowCaption voor OBS werkt op Windows, macOS en Linux, met OBS Studio 31 of nieuw
 - **Of in een tekstbron.** Hebt u al een bron Tekst (GDI+) of Tekst (FreeType 2) die precies zo is opgemaakt als u
   wilt? Het filter kan de ondertiteling dan daarin schrijven (geef die bron een lettertype met de letters van de taal:
   Chinees heeft daar een Chinees lettertype nodig, terwijl de bron NowCaption-ondertiteling er zelf een vindt).
+  Gebruik voor Perzisch en andere talen die van rechts naar links worden geschreven de bron NowCaption-ondertiteling:
+  de tekstbronnen van OBS krijgen de tekst voor hen voorbereid, maar deze bron tekent hem het best.
 - **Ondertiteling in de stream.** Het kan de ondertiteling ook in de stream zelf meesturen, voor platforms
   waarop kijkers ondertiteling in hun speler kunnen inschakelen (CC).
 - **Ondertitelbestanden.** Elke opname krijgt er een `.srt`-ondertitelbestand naast, klaar om met de video te uploaden.

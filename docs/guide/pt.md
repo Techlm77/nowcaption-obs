@@ -27,7 +27,9 @@ O NowCaption para OBS funciona no Windows, macOS e Linux, com o OBS Studio 31 ou
   estilo ao vivo.
 - **Ou numa fonte de Texto.** Já tem uma fonte Texto (GDI+) ou Texto (FreeType 2) com o estilo de que você gosta? O
   filtro pode escrever as legendas nela (dê a ela um tipo de letra que tenha as letras do idioma: o chinês precisa de
-  um tipo de letra chinês ali, enquanto a fonte Legendas NowCaption encontra um sozinha).
+  um tipo de letra chinês ali, enquanto a fonte Legendas NowCaption encontra um sozinha). Para o persa e outros
+  idiomas escritos da direita para a esquerda, use a fonte Legendas NowCaption: as fontes de Texto do OBS recebem o
+  texto preparado para elas, mas é esta fonte que o desenha melhor.
 - **Legendas dentro da transmissão.** Ele também pode enviar as legendas na própria transmissão, para as
   plataformas que deixam os espectadores ativarem as legendas no player (CC).
 - **Arquivos de legendas.** Cada gravação ganha um arquivo de legendas `.srt` ao lado, pronto para enviar junto com o

@@ -26,7 +26,9 @@ NowCaption dla OBS działa w systemach Windows, macOS i Linux, z OBS Studio 31 l
   źródło pokazuje przykład, więc możesz dopracowywać styl na bieżąco.
 - **Albo do źródła Tekst.** Masz już źródło Tekst (GDI+) lub Tekst (FreeType 2) ze stylem, który ci odpowiada? Filtr
   może zamiast tego wpisywać do niego napisy (ustaw w nim czcionkę, która ma litery danego języka: chiński wymaga tam
-  chińskiej czcionki, a źródło Napisy NowCaption samo ją znajduje).
+  chińskiej czcionki, a źródło Napisy NowCaption samo ją znajduje). Do perskiego i innych języków pisanych od prawej
+  do lewej używaj źródła Napisy NowCaption: źródła Tekst w OBS dostają tekst przygotowany dla nich, ale najlepiej
+  rysuje go właśnie to źródło.
 - **Napisy w samym streamie.** Może też wysyłać napisy w samym streamie, dla platform, na których widzowie
   mogą włączyć napisy w odtwarzaczu (CC).
 - **Pliki napisów.** Każde nagranie dostaje obok siebie plik napisów `.srt`, gotowy do przesłania razem z filmem.

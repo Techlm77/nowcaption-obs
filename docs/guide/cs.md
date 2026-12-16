@@ -25,7 +25,9 @@ NowCaption pro OBS funguje ve Windows, macOS a Linuxu, s OBS Studiem 31 nebo nov
   mohli vzhled ladit naživo.
 - **Nebo do textového zdroje.** Máte už zdroj Text (GDI+) nebo Text (FreeType 2) upravený tak, jak se vám líbí? Filtr
   může titulky zapisovat místo toho do něj (nastavte mu písmo, které obsahuje písmena daného jazyka: čínština tam
-  potřebuje čínské písmo, zatímco zdroj Titulky NowCaption si ho najde sám).
+  potřebuje čínské písmo, zatímco zdroj Titulky NowCaption si ho najde sám). Pro perštinu a další jazyky psané zprava
+  doleva použijte zdroj Titulky NowCaption: textové zdroje OBS dostanou text pro ně upravený, ale nejlépe ho vykreslí
+  právě tento zdroj.
 - **Titulky přímo ve streamu.** Může také posílat titulky přímo ve streamu, pro platformy, kde si diváci
   mohou titulky zapnout v přehrávači (CC).
 - **Soubory titulků.** Každá nahrávka dostane vedle sebe soubor titulků `.srt`, připravený k nahrání spolu s videem.

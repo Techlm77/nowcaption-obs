@@ -25,7 +25,9 @@ NowCaption til OBS virker på Windows, macOS og Linux, med OBS Studio 31 eller n
   optager, viser den et eksempel, så du kan style den live.
 - **Eller i en tekstkilde.** Har du allerede en Tekst (GDI+)- eller Tekst (FreeType 2)-kilde, der er stylet, som du
   kan lide den? Filteret kan i stedet skrive underteksterne ind i den (giv den en skrifttype, der har sprogets
-  bogstaver: kinesisk kræver en kinesisk skrifttype der, mens NowCaption-undertekster-kilden selv finder en).
+  bogstaver: kinesisk kræver en kinesisk skrifttype der, mens NowCaption-undertekster-kilden selv finder en). Til
+  persisk og andre sprog, der skrives fra højre mod venstre, skal du bruge NowCaption-undertekster-kilden: OBS'
+  tekstkilder får teksten gjort klar til dem, men den kilde tegner den bedst.
 - **Undertekster i selve streamen.** Filteret kan også sende underteksterne med i selve streamen til
   platforme, hvor seerne kan slå undertekster til i deres afspiller (CC).
 - **Undertekstfiler.** Hver optagelse får en `.srt`-undertekstfil ved siden af sig, klar til at blive uploadet sammen

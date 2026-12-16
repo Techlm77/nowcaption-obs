@@ -25,7 +25,9 @@ NowCaption OBS:lle toimii Windowsissa, macOSissa ja Linuxissa, OBS Studion versi
   tallenna, lähde näyttää esimerkkitekstin, jotta voit muotoilla sen livenä.
 - **Tai tekstilähteeseen.** Onko sinulla jo mieleiseksesi muotoiltu Teksti (GDI+)- tai Teksti (FreeType 2) -lähde?
   Suodatin voi kirjoittaa tekstityksen siihen (anna sille kirjasin, jossa on kielen kirjaimet: kiina tarvitsee siinä
-  kiinalaisen kirjasimen, kun taas NowCaption-tekstitys-lähde löytää sellaisen itse).
+  kiinalaisen kirjasimen, kun taas NowCaption-tekstitys-lähde löytää sellaisen itse). Persialle ja muille oikealta
+  vasemmalle kirjoitettaville kielille käytä NowCaption-tekstitys-lähdettä: OBS:n tekstilähteet saavat tekstin
+  niille valmisteltuna, mutta tämä lähde piirtää sen parhaiten.
 - **Tekstitys striimin mukana.** Se voi myös lähettää tekstityksen itse striimissä alustoille, joilla
   katsojat voivat ottaa tekstityksen käyttöön soittimessaan (CC).
 - **Tekstitystiedostot.** Jokainen tallenne saa viereensä `.srt`-tekstitystiedoston, joka on valmis lähetettäväksi

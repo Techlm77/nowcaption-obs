@@ -27,6 +27,8 @@ NowCaption para OBS funciona en Windows, macOS y Linux, con OBS Studio 31 o post
 - **O en una fuente de texto.** ¿Ya tiene una fuente Texto (GDI+) o Texto (FreeType 2) con el estilo que le gusta? El
   filtro puede escribir los subtítulos en ella (asígnele un tipo de letra que tenga los caracteres del idioma: el
   chino necesita ahí un tipo de letra chino, mientras que la fuente Subtítulos NowCaption encuentra uno por sí sola).
+  Para el persa y otros idiomas que se escriben de derecha a izquierda, use la fuente Subtítulos NowCaption: las
+  fuentes de texto de OBS reciben el texto preparado para ellas, pero esta fuente es la que mejor lo dibuja.
 - **Subtítulos dentro del directo.** También puede enviar los subtítulos dentro de la propia transmisión,
   para las plataformas que permiten a los espectadores activar los subtítulos en su reproductor (CC).
 - **Archivos de subtítulos.** Cada grabación recibe al lado un archivo de subtítulos `.srt`, listo para subirlo con el

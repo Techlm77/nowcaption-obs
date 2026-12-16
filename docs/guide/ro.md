@@ -28,7 +28,9 @@ NowCaption pentru OBS funcționează pe Windows, macOS și Linux, cu OBS Studio 
   stiliza în timp real.
 - **Sau într-o sursă Text.** Aveți deja o sursă Text (GDI+) sau Text (FreeType 2) stilizată cum vă place? Filtrul
   poate scrie subtitrările în ea (dați-i un font care are literele limbii: chineza are nevoie acolo de un font
-  chinezesc, în timp ce sursa Subtitrări NowCaption își găsește singură unul).
+  chinezesc, în timp ce sursa Subtitrări NowCaption își găsește singură unul). Pentru persană și alte limbi
+  scrise de la dreapta la stânga, folosiți sursa Subtitrări NowCaption: sursele Text din OBS primesc textul
+  pregătit pentru ele, dar această sursă îl desenează cel mai bine.
 - **Subtitrări în stream.** Poate trimite subtitrările și în streamul propriu-zis, pentru platformele care
   le permit spectatorilor să activeze subtitrările în player (CC).
 - **Fișiere de subtitrări.** Fiecare înregistrare primește lângă ea un fișier de subtitrări `.srt`, gata de încărcat

@@ -30,7 +30,9 @@ NowCaption for OBS works on Windows, macOS and Linux, with OBS Studio 31 or newe
   have its own. While you are not streaming or recording it shows a sample, so you can style it live.
 - **Or into a Text source.** Already have a Text (GDI+) or Text (FreeType 2) source styled the way you like?
   The filter can write the captions into it instead (give it a font that has the language's letters: Chinese
-  needs a Chinese font there, while the NowCaption Captions source finds one itself).
+  needs a Chinese font there, while the NowCaption Captions source finds one itself). For Persian and other
+  languages written right to left, use the NowCaption Captions source: OBS's Text sources get the text
+  prepared for them, but the caption source draws it best.
 - **Captions inside the stream.** It can also send the captions in the stream itself, for platforms
   that let viewers turn captions on in their player (CC).
 - **Subtitle files.** Each recording gets a `.srt` subtitle file beside it, ready to upload with the video.

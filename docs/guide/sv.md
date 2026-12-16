@@ -25,7 +25,9 @@ NowCaption för OBS fungerar på Windows, macOS och Linux, med OBS Studio 31 ell
   ändra stilen live.
 - **Eller i en textkälla.** Har du redan en Text (GDI+)- eller Text (FreeType 2)-källa med den stil du gillar? Filtret
   kan skriva textningen i den i stället (ge den ett typsnitt som har språkets tecken: kinesiska behöver ett kinesiskt
-  typsnitt där, medan källan NowCaption-textning hittar ett själv).
+  typsnitt där, medan källan NowCaption-textning hittar ett själv). För persiska och andra språk som skrivs från höger
+  till vänster, använd källan NowCaption-textning: OBS textkällor får texten förberedd för dem, men den här källan
+  ritar den bäst.
 - **Textning i själva streamen.** Den kan också skicka textningen i själva streamen, för plattformar där
   tittarna kan slå på textning i sin spelare (CC).
 - **Undertextfiler.** Varje inspelning får en `.srt`-undertextfil bredvid sig, klar att ladda upp med videon.
