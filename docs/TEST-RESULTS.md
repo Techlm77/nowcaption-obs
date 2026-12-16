@@ -277,7 +277,9 @@ OBS's own virtual camera extension, which does not stop OBS. `screencapture` wor
 
 The Persian pack (`nowcaption-fa-v1`) through the same comparison with the desktop app's engine as the other languages
 (`tests/tools/run-comparison.sh`), on the pack's own held-out YouTube test clips (`tests/tools/jsonl_set.py`) and on 40
-FLEURS test sentences (`tests/tools/fleurs_set.py`, from FLEURS' unpacked test files).
+FLEURS test sentences (`tests/tools/fleurs_set.py`, from FLEURS' unpacked test files). The pack says it writes
+punctuation, so both show its words as written and put a late ، ؛ or ؟ back at the end of its line (as , ; ? are);
+the app's engine is the version that does so.
 
 | Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay | Same library: identical |
 |---|---|---|---|---|---|---|---|
@@ -298,22 +300,31 @@ identical, pixel for pixel, to 0.1.0's.
 
 ![Persian in the caption source: Latin words and a number in it, the last words still fading in](images/style-persian.png)
 
-**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with the pack, `TEXT_FONT="DejaVu Sans"`): 64 s of
-Persian speech (five of the YouTube test clips): the filter captioned in Persian (فارسی), the `.fa.srt` beside the
-recording has 8 cues, 19.1% WER against the references (115 words). The NowCaption Captions source shows each row
-from the right. The Text (FreeType 2) source, though its font has Persian letters, shows each letter on its own and
-each word back to front: OBS's FreeType 2 text source does not join letters or lay text out right to left.
+**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with the pack): 64 s of Persian speech (five of the
+YouTube test clips): the filter captioned in Persian (فارسی), the `.fa.srt` beside the recording has 8 cues, 19.1%
+WER against the references (115 words). The NowCaption Captions source shows each row from the right.
+
+**OBS's Text (FreeType 2) source** draws each character as it is, left to right, and joins nothing (OBS's own
+text source; a known issue): with the text as written, it showed each Persian letter on its own and each word back
+to front. Now it gets the letters already joined, in the forms Unicode's Arabic presentation forms give them (the
+same as arabic-reshaper gives, `test-outputs`), and each row in the order it is seen, its words placed as the
+caption source places them (`outputs/rtl-rows`). In OBS (`TEXT_FONT="DejaVu Sans"`, and again with `"Noto Naskh
+Arabic"`), it reads from the right like the caption source; its rows stay against the left edge, as the source has
+no alignment of its own.
 
 ![Persian in OBS on Linux: the Text (FreeType 2) source above, the NowCaption Captions source below](images/obs-headless-persian.png)
 
-**Text (GDI+) on Windows**: the filter's rows drawn in the Windows 11 test VM by GDI+ as OBS's Text (GDI+) source
-draws them (its string format, Arial, with and without an outline). Persian letters are joined and a row of
-Persian words reads right to left, against the left edge unless the source is set to align right; a comma at a
-row's end is drawn at its right end, and a row with Latin words in it is laid out in the wrong order. (OBS itself
-was not run on Windows for this version.)
+**OBS's Text (GDI+) source on Windows**: the filter's rows drawn in the Windows 11 test VM by GDI+ as OBS's
+source draws them (its string format, Arial, with and without an outline). GDI+ joins the letters and reads a row
+of Persian words from the right, against the left edge unless the source is set to align right; but a mark at a
+row's start or end went to the wrong side ("۱۴۰۳،" with its comma on the right), and a row with Latin words in it
+came out in the wrong order. Each row now starts and ends with a right-to-left mark (U+200F), which puts the marks
+where they belong and is drawn as nothing; a mark at the start alone changed nothing. Only a right-to-left
+embedding (U+202B) would also order Latin words, but GDI+ draws it as a thin box in Arial and Tahoma (not in
+Segoe UI); the Persian pack writes no Latin words. (OBS itself was not run on Windows for this version.)
 
-**Subtitle files and the Text source** get the words in reading order, as written, with nothing added
-(`test-outputs`). **Stream captions** are not sent in Persian; the filter shows its note, as for Chinese, Greek,
+**Subtitle files** get the words in reading order, as written, with nothing added (`test-outputs`), as does any
+other kind of source. **Stream captions** are not sent in Persian; the filter shows its note, as for Chinese, Greek,
 Russian and Ukrainian: only the languages written in Latin letters are sent, by name (`test-outputs`).
 
 ## Not checked yet
