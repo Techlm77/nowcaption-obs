@@ -1,6 +1,6 @@
 // NowCaption for OBS: the profanity filter. Words from a list for the caption language are masked ("f***": the
 // first letter kept), hidden ("****") or removed, as the user chose; it is off unless they turn it on. Words
-// are matched whole (and a phrase of several words, word for word), after the word list, without case but with
+// are matched whole (and a phrase of several words, word for word), after the word fixes, without case but with
 // accents: "año" is not "ano". The marks around a word and an 's stay. A language written without spaces
 // (Chinese) has its entries found as runs of characters inside the text. Applied to the passage and to each
 // line, so every output shows the same: the caption source, a Text source, stream captions and subtitle files.

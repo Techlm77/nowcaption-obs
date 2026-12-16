@@ -1,6 +1,6 @@
-// Tests of engine/word-fixes, the word list, ported from the desktop app's tests/engine/test_words.py
+// Tests of engine/word-fixes, word fixes, ported from the desktop app's tests/engine/test_words.py
 // (WordFixTests, CaptionerWordTests and the Chinese fix): fixes for words the model mishears and the user's
-// spelling, alone and in the Captioner; and the word list as the filter's settings keep it.
+// spelling, alone and in the Captioner; and word fixes as the filter's settings keep them.
 #include "check.h"
 #include "engine/captioner.h"
 #include "engine/word-fixes.h"
@@ -191,16 +191,16 @@ int main()
 		run.quiet(12);
 		CHECK(ends_with(run.transcript(), "I bought an in video card."));
 	}
-	{ // the word list as a filter keeps it: one fix a line; a line that cannot be read is left out and counted
+	{ // word fixes as a filter keeps them: one a line; a line that cannot be read is left out and counted
 		int bad = -1;
-		auto fixes = parse_word_list("obstudio -> OBS Studio\n  NVIDIA  \n\nmac os → macOS\nkde=>KDE\n"
-					     "-> spelled\nnothing ->\na -> b -> c\n",
-					     &bad);
+		auto fixes = parse_word_fixes("obstudio -> OBS Studio\n  NVIDIA  \n\nmac os → macOS\nkde=>KDE\n"
+					      "-> spelled\nnothing ->\na -> b -> c\n",
+					      &bad);
 		CHECK(bad == 2 && fixes.size() == 5);
 		CHECK(fixes[0] == WordFixes::Fix("obstudio", "OBS Studio") && fixes[1] == WordFixes::Fix("", "NVIDIA"));
 		CHECK(fixes[2] == WordFixes::Fix("mac os", "macOS") && fixes[3] == WordFixes::Fix("kde", "KDE"));
 		CHECK(fixes[4] == WordFixes::Fix("", "spelled"));
-		CHECK(parse_word_list("", &bad).empty() && bad == 0);
+		CHECK(parse_word_fixes("", &bad).empty() && bad == 0);
 	}
 	return check_report("words");
 }

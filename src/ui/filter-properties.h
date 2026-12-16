@@ -1,4 +1,4 @@
-// NowCaption for OBS: the NowCaption filter's settings: the language (with its download), the word list and the
+// NowCaption for OBS: the NowCaption filter's settings: the language (with its download), word fixes and the
 // profanity filter, where else the captions go (a Text source, the stream, subtitle files), and the credits.
 #pragma once
 
@@ -15,7 +15,7 @@ struct FilterSettings {
 	double clear_after_s = 10; // the Text source and stream captions: no new words for this long: clear
 	bool stream_captions = false;
 	bool subtitle_files = true;
-	std::string word_list;         // one fix a line (engine/word-fixes.h parse_word_list)
+	std::string word_fixes;        // one fix a line (engine/word-fixes.h parse_word_fixes)
 	std::string profanity = "off"; // "off", "mask", "hide" or "remove" (outputs/profanity.h)
 };
 

@@ -41,7 +41,7 @@ public:
 	~CaptionWorker();
 
 	void set_language(const std::string &language);
-	void set_fixes(const nc::WordFixes &fixes); // the user's word list, for this language and the next
+	void set_fixes(const nc::WordFixes &fixes); // the user's word fixes, for this language and the next
 	void start();
 	void stop(); // waits for the thread; the last lines are made final first
 	// Run fn on the worker's thread, with its Captioner (nullptr while there is none).
@@ -70,7 +70,7 @@ private:
 	// the worker's thread only
 	LoadedModels loaded_;
 	std::unique_ptr<nc::Captioner> captioner_;
-	nc::WordFixes active_fixes_; // the word list a new Captioner starts with
+	nc::WordFixes active_fixes_; // the word fixes a new Captioner starts with
 	std::string loaded_language_;
 	uint64_t loaded_generation_ = (uint64_t)-1;
 	std::unique_ptr<Resampler> resampler_;

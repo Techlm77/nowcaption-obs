@@ -1,7 +1,7 @@
 // NowCaption for OBS: the NowCaption audio filter, as OBS sees it. It joins the parts: OBS's audio thread puts
 // the sound into an InputBuffer (and passes it on unchanged); a CaptionWorker captions it on its own thread;
 // what it hears goes to the outputs: the CaptionFeed that caption sources show, a Text source, the stream's
-// own captions and a subtitle file beside each recording. The user's word list is the Captioner's; the profanity
+// own captions and a subtitle file beside each recording. The user's word fixes are the Captioner's; the profanity
 // filter, if it is on, is applied here, to the passage and the lines, so every output shows the same.
 #include "obs/plugin.h"
 
@@ -91,7 +91,7 @@ public:
 			}
 		}
 		worker_.set_language(s.language);
-		worker_.set_fixes(nc::WordFixes(nc::parse_word_list(s.word_list)));
+		worker_.set_fixes(nc::WordFixes(nc::parse_word_fixes(s.word_fixes)));
 	}
 
 	void audio(const struct obs_audio_data *a)

@@ -32,8 +32,9 @@ NowCaption za OBS radi na Windowsima, macOS-u i Linuxu, uz OBS Studio 31 ili nov
   gledatelji mogu uključiti titlove u svom reproduktoru (CC).
 - **Datoteke titlova.** Svaka snimka dobiva uz sebe datoteku titlova `.srt`, spremnu za prijenos zajedno s
   videozapisom.
-- **Popis riječi i filtar psovki.** Odredite kako se pišu imena koja piše pogrešno, na primjer obstudio →
-  OBS Studio, a po želji psovke prikrijte, sakrijte ili uklonite.
+- **Ispravci riječi i filtar psovki.** Ispravite imena i riječi koje govorni model pogrešno čuje, na
+  primjer obstudio → OBS Studio, ili odredite kako se riječ piše, kao OBS; a po želji psovke prikrijte,
+  sakrijte ili uklonite.
 - **21 jezik.** Engleski te kineski (普通话), hrvatski, češki (Čeština), danski (Dansk), nizozemski (Nederlands), finski
   (Suomi), francuski (Français), njemački (Deutsch), grčki (Ελληνικά), mađarski (Magyar), talijanski (Italiano),
   perzijski (فارسی), poljski (Polski), portugalski (Português), rumunjski (Română), ruski (Русский), slovački

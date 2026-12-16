@@ -6,7 +6,7 @@
 #   tests/run-comparison.sh BUILD_DIR SETS_DIR OUT_DIR SET:LANGUAGE[:PACK_FOLDER] ...
 # Environment: PYTHON (with the app's requirements, sherpa-onnx 2.0.1), NOWCAPTION_MODELS (the app's English
 # models), NOWCAPTION_SRC (the app's src), EN_MODELS (english-v4/ and english-punctuation/ for the plugin),
-# WORDS (optional: a word list in the app's words.json form, used by both).
+# WORDS (optional: word fixes in the app's words.json form, used by both).
 set -u
 build=$1 sets=$2 out=$3
 shift 3

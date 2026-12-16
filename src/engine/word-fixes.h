@@ -1,4 +1,4 @@
-// NowCaption for OBS: the word list: words the speech model mishears, and how to write them (the desktop app's
+// NowCaption for OBS: word fixes: words the speech model mishears, and how to write them (the desktop app's
 // words.py WordFixes, ported line by line). Each fix is (heard, write). heard is what the model writes instead,
 // such as "obstudio" for "OBS Studio" (it was never taught some names); every time it says that, write is shown
 // instead. Without heard, the fix only spells write the user's way (casing, such as "NVIDIA") wherever the model
@@ -49,8 +49,9 @@ private:
 	std::vector<std::pair<std::vector<u32>, std::vector<u32>>> spell_; // lower-case words -> their spelling
 };
 
-// The word list as a filter's settings keep it: one fix a line, "heard -> written" (or →, =>), or just "written"
-// for a spelling. bad: how many lines could not be read (an arrow with nothing on one side, two arrows).
-std::vector<WordFixes::Fix> parse_word_list(const std::string &text, int *bad = nullptr);
+// Word fixes as a filter's settings keep them (and NowCaption Web imports them): one fix a line, "heard -> written"
+// (or →, =>), or just "written" for a spelling. bad: how many lines could not be read (nothing after the arrow, two
+// arrows).
+std::vector<WordFixes::Fix> parse_word_fixes(const std::string &text, int *bad = nullptr);
 
 } // namespace nc

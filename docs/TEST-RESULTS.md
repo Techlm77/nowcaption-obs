@@ -1,8 +1,8 @@
 # Test results (versions 0.1.0 to 0.1.2)
 
 How the plugin was checked before its releases, and how to run each check again. Persian, new in 0.1.1, has
-[its own section](#persian-written-right-to-left-011), as do the word list, the profanity filter and the font fix
-of 0.1.2 ([below](#word-list-profanity-filter-and-fonts-012)).
+[its own section](#persian-written-right-to-left-011), as do word fixes, the profanity filter and the font fix of
+0.1.2 ([below](#word-fixes-profanity-filter-and-fonts-012)).
 
 ## The engine against the desktop app
 
@@ -328,20 +328,20 @@ Segoe UI); the Persian pack writes no Latin words. (OBS itself was not run on Wi
 other kind of source. **Stream captions** are not sent in Persian; the filter shows its note, as for Chinese, Greek,
 Russian and Ukrainian: only the languages written in Latin letters are sent, by name (`test-outputs`).
 
-## Word list, profanity filter and fonts (0.1.2)
+## Word fixes, profanity filter and fonts (0.1.2)
 
-**The word list** is the desktop app's (`engine/word-fixes`: its `WordFixes`, ported line by line), applied where
-the app's Captioner applies it; `test-words` has the app's word list tests. With a word list on both, the replay
-checks the port call for call (`tests/tools/run-comparison.sh` with `WORDS`, a list in the app's `words.json`
+**Word fixes** are the desktop app's (`engine/word-fixes`: its `WordFixes`, ported line by line), applied where the
+app's Captioner applies them; `test-words` has the app's word fixes tests. With word fixes on both, the replay
+checks the port call for call (`tests/tools/run-comparison.sh` with `WORDS`, fixes in the app's `words.json`
 form), against the desktop app's engine (1.2.16):
 
-| Clips | Word list | Replay | Same library: identical | Plugin vs app |
+| Clips | Word fixes | Replay | Same library: identical | Plugin vs app |
 |---|---|---|---|---|
 | The demo video's narration, 115 s | 5 entries: macOS, OBS Studio, OBS, and the product's name as it was heard twice | PASS: 7,876 calls, 368 updates, 20 lines | 1 / 1 | identical, every update |
 | LibriSpeech test-other, 60 clips | 9 entries on common words: phrases, spellings, one that contains the words it replaces | PASS: 71,798 calls, 3,284 updates, 171 lines | 60 / 60 | 0.04% WER apart, 57 / 60 identical |
-| The same 60 clips, no word list | none | PASS: 71,797 calls | 60 / 60 | 0.04%, 57 / 60 |
+| The same 60 clips, no word fixes | none | PASS: 71,797 calls | 60 / 60 | 0.04%, 57 / 60 |
 
-With that list, the plugin's captions of the demo narration write "macOS" and "OBS Studio" where they had
+With those fixes, the plugin's captions of the demo narration write "macOS" and "OBS Studio" where they had
 "Mac OS" and "Obstudio", "OBS" where they had "obs", and the product's name as one word in all four places.
 
 **The profanity filter** (`outputs/profanity`, `test-outputs`: each mode, accents, phrases, the marks around a
@@ -354,10 +354,10 @@ two-character entries of LDNOOBW's Chinese list hide everyday words (奶 in 牛�
 everyday words of speech (Italian fish, Portuguese to eat, Dutch turn, Finnish egg, Persian person as in nobody):
 `data/profanity/left-out.txt` names the 60 the filter leaves alone.
 
-**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with `WORD_LIST` and `PROFANITY=mask`, the demo
+**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with `WORD_FIXES` and `PROFANITY=mask`, the demo
 narration, English): the `.srt` beside the recording reads "It works on Windows, macOS and Linux with OBS Studio",
-and a test entry that writes a listed swear word for "minute" shows it masked in the Text source's rows and the
-subtitle file ("about a s***"): the filter comes after the word list, in every output.
+and a test fix that writes a listed swear word for "minute" shows it masked in the Text source's rows and the
+subtitle file ("about a s***"): the filter comes after word fixes, in every output.
 
 **Fonts**: the caption source filled text with the odd-even rule, so a variable font (Fredoka, Nunito, Inter,
 Baloo 2) showed holes wherever the parts of a letter overlap. It is filled with the winding rule now
@@ -379,5 +379,5 @@ and two more: 13 pixels where an underline crosses a letter, and 2 in bold; ever
 - **Captions sent in the stream** have not been tried on a live platform.
 - **Persian in OBS on Windows and macOS**: the caption source's rows from the right were seen in OBS on Linux
   only.
-- **The word list and profanity filter in OBS on Windows and macOS**, and their settings in OBS's own window:
+- **Word fixes and the profanity filter in OBS on Windows and macOS**, and their settings in OBS's own window:
   they were run in the headless OBS on Linux, set through the scene's settings.

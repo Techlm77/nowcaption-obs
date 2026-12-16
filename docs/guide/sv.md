@@ -31,8 +31,9 @@ NowCaption för OBS fungerar på Windows, macOS och Linux, med OBS Studio 31 ell
 - **Textning i själva streamen.** Den kan också skicka textningen i själva streamen, för plattformar där
   tittarna kan slå på textning i sin spelare (CC).
 - **Undertextfiler.** Varje inspelning får en `.srt`-undertextfil bredvid sig, klar att ladda upp med videon.
-- **Ordlista och svordomsfilter.** Ange hur namn som skrivs fel ska skrivas, till exempel obstudio →
-  OBS Studio, och om du vill kan svordomar maskeras, döljas eller tas bort.
+- **Ordrättelser och svordomsfilter.** Rätta namn och ord som talmodellen hör fel, till exempel
+  obstudio → OBS Studio, eller bestäm hur ett ord stavas, som OBS; och om du vill kan svordomar
+  maskeras, döljas eller tas bort.
 - **21 språk.** Engelska, samt kinesiska (普通话), kroatiska (Hrvatski), tjeckiska (Čeština), danska (Dansk),
   nederländska (Nederlands), finska (Suomi), franska (Français), tyska (Deutsch), grekiska (Ελληνικά), ungerska
   (Magyar), italienska (Italiano), persiska (فارسی), polska (Polski), portugisiska (Português), rumänska (Română),

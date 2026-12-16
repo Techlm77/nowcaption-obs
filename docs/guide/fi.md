@@ -32,8 +32,9 @@ NowCaption OBS:lle toimii Windowsissa, macOSissa ja Linuxissa, OBS Studion versi
   katsojat voivat ottaa tekstityksen käyttöön soittimessaan (CC).
 - **Tekstitystiedostot.** Jokainen tallenne saa viereensä `.srt`-tekstitystiedoston, joka on valmis lähetettäväksi
   palveluun videon mukana.
-- **Sanalista ja kirosanasuodatin.** Kerro, miten väärin kirjoitetut nimet kirjoitetaan, esimerkiksi obstudio →
-  OBS Studio, ja halutessasi kirosanat peitetään, piilotetaan tai poistetaan.
+- **Sanakorjaukset ja kirosanasuodatin.** Korjaa nimet ja sanat, jotka puhemalli kuulee väärin, esimerkiksi
+  obstudio → OBS Studio, tai määrää, miten sana kirjoitetaan, kuten OBS; ja halutessasi kirosanat peitetään,
+  piilotetaan tai poistetaan.
 - **21 kieltä.** Englanti sekä kiina (普通话), kroatia (Hrvatski), tšekki (Čeština), tanska (Dansk), hollanti
   (Nederlands), suomi, ranska (Français), saksa (Deutsch), kreikka (Ελληνικά), unkari (Magyar), italia (Italiano),
   persia (فارسی), puola (Polski), portugali (Português), romania (Română), venäjä (Русский), slovakki (Slovenčina),

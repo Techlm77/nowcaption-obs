@@ -32,8 +32,9 @@ NowCaption til OBS virker på Windows, macOS og Linux, med OBS Studio 31 eller n
   platforme, hvor seerne kan slå undertekster til i deres afspiller (CC).
 - **Undertekstfiler.** Hver optagelse får en `.srt`-undertekstfil ved siden af sig, klar til at blive uploadet sammen
   med videoen.
-- **Ordliste og bandeordsfilter.** Fortæl den, hvordan navne, den skriver forkert, skal skrives, f.eks. obstudio →
-  OBS Studio, og hvis du vil, kan bandeord maskeres, skjules eller fjernes.
+- **Ordrettelser og bandeordsfilter.** Ret navne og ord, som talemodellen hører forkert, f.eks. obstudio →
+  OBS Studio, eller bestem, hvordan et ord staves, f.eks. OBS; og hvis du vil, kan bandeord maskeres, skjules
+  eller fjernes.
 - **21 sprog.** Engelsk samt kinesisk (普通话), kroatisk (Hrvatski), tjekkisk (Čeština), dansk, nederlandsk
   (Nederlands), finsk (Suomi), fransk (Français), tysk (Deutsch), græsk (Ελληνικά), ungarsk (Magyar), italiensk
   (Italiano), persisk (فارسی), polsk (Polski), portugisisk (Português), rumænsk (Română), russisk (Русский),

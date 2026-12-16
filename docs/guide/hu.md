@@ -31,8 +31,9 @@ A NowCaption OBS-hez Windows, macOS és Linux rendszeren működik, OBS Studio 3
 - **Feliratok a streamben.** A szűrő a feliratokat magában a streamben is elküldheti azoknak a
   platformoknak, ahol a nézők a lejátszóban bekapcsolhatják a feliratot (CC).
 - **Feliratfájlok.** Minden felvétel mellé `.srt` feliratfájl kerül, amelyet rögtön feltölthet a videóval együtt.
-- **Szólista és trágárságszűrő.** Megadhatja, hogyan írja a rosszul írt neveket, például obstudio → OBS Studio,
-  és ha szeretné, a trágár szavakat kitakarja, elrejti vagy eltávolítja.
+- **Szójavítások és trágárságszűrő.** Javítsa a beszédmodell által rosszul hallott neveket és szavakat, például
+  obstudio → OBS Studio, vagy adja meg egy szó írásmódját, például OBS; és ha szeretné, a trágár szavakat
+  kitakarja, elrejti vagy eltávolítja.
 - **21 nyelv.** Angol, valamint kínai (普通话), horvát (Hrvatski), cseh (Čeština), dán (Dansk), holland (Nederlands),
   finn (Suomi), francia (Français), német (Deutsch), görög (Ελληνικά), magyar, olasz (Italiano), perzsa (فارسی),
   lengyel (Polski), portugál (Português), román (Română), orosz (Русский), szlovák (Slovenčina), spanyol (Español),

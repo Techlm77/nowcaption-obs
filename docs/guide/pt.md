@@ -34,8 +34,9 @@ O NowCaption para OBS funciona no Windows, macOS e Linux, com o OBS Studio 31 ou
   plataformas que deixam os espectadores ativarem as legendas no player (CC).
 - **Arquivos de legendas.** Cada gravação ganha um arquivo de legendas `.srt` ao lado, pronto para enviar junto com o
   vídeo.
-- **Lista de palavras e filtro de palavrões.** Diga como escrever os nomes que ele escreve errado, por exemplo
-  obstudio → OBS Studio, e, se quiser, mascare, oculte ou remova palavrões.
+- **Correções de palavras e filtro de palavrões.** Corrija nomes e palavras que o modelo de voz entende
+  errado, por exemplo obstudio → OBS Studio, ou defina como uma palavra é escrita, como OBS; e, se quiser,
+  mascare, oculte ou remova palavrões.
 - **21 idiomas.** Inglês e também chinês (普通话), croata (Hrvatski), tcheco (Čeština), dinamarquês (Dansk), holandês
   (Nederlands), finlandês (Suomi), francês (Français), alemão (Deutsch), grego (Ελληνικά), húngaro (Magyar), italiano
   (Italiano), persa (فارسی), polonês (Polski), português (Português), romeno (Română), russo (Русский), eslovaco

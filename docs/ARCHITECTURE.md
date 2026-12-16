@@ -63,7 +63,7 @@ flowchart TB
 | `src/util/files.*` | Read and atomically replace files by UTF-8 path. |
 | `src/util/json.*` | A small strict JSON reader (catalogue, manifests, test clip lists). |
 | `src/engine/text.*` | Python's string rules the port needs (split, strip, isalnum, case) on UTF-32 text, so character offsets match the desktop app. |
-| `src/engine/word-fixes.*` | The user's word list (the app's `WordFixes`): what the model mishears, fixed before punctuation; the user's spelling after it; the list as the filter keeps it. |
+| `src/engine/word-fixes.*` | The user's word fixes (the app's `WordFixes`): what the model mishears, fixed before punctuation; the user's spelling after it; the fixes as the filter keeps them. |
 | `src/engine/words.*` | Chinese as one word per character (`spaced`) and back (`unspaced`): the desktop app's `words.py`. |
 | `src/engine/tokens.*` | The recogniser's text from its tokens, dropping a word repeated on one frame (`tokens.py`). |
 | `src/engine/steady.*` | Beam-search text held steady once shown for 0.5 s (`steady.py`). |
@@ -107,7 +107,7 @@ flowchart TB
 | `src/obs/source.cpp` | The caption source: reads its feed each frame, draws, uploads the texture. |
 | `data/languages.json` | The catalogue that comes with the plugin (a copy of the app's). |
 | `data/locale/en-US.ini` | Every string the user sees. |
-| `data/profanity/` | The profanity filter's word lists (LDNOOBW, CC-BY-4.0) and the entries it leaves out. |
+| `data/profanity/` | The profanity filter's lists (LDNOOBW, CC-BY-4.0) and the entries it leaves out. |
 | `cmake/common/sherpa-onnx.cmake` | Downloads sherpa-onnx 2.0.1's prebuilt static libraries, ONNX Runtime included (pinned SHA-256), for each OS; they are linked into the plugin (`SHERPA_ONNX_STATIC=OFF`: the shared ones beside it). `CMakeLists.txt` keeps their symbols inside the plugin. |
 | `third_party/sherpa-onnx/` | sherpa-onnx's C API header and licence. |
 
@@ -116,7 +116,7 @@ flowchart TB
 | Test | Covers |
 |---|---|
 | `tests/unit/test-text.cpp` | `engine/text`, `engine/words` |
-| `tests/unit/test-words.cpp` | `engine/word-fixes`, and the word list in the Captioner (the app's word list tests) |
+| `tests/unit/test-words.cpp` | `engine/word-fixes`, and word fixes in the Captioner (the app's word fixes tests) |
 | `tests/unit/test-tokens-steady.cpp` | `engine/tokens`, `engine/steady` |
 | `tests/unit/test-captioner.cpp` | `engine/captioner*` with a scripted recogniser (line ends, silence restart, late marks, overlap fix) |
 | `tests/unit/test-json.cpp`, `test-sha256.cpp` | `util/json`, `packs/sha256` |

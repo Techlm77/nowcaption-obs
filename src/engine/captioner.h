@@ -14,7 +14,7 @@
 //   - a beam search (Chinese) can change words it has already given: its text is held steady (SteadyText);
 //   - two people talking at once: when the model is left following the voice that stopped, a fresh stream
 //     decodes the last 3 s again and takes over (unstick: the overlap fix).
-//   - the user's word list (engine/word-fixes.h): what the model mishears is fixed in its words before
+//   - the user's word fixes (engine/word-fixes.h): what the model mishears is fixed in its words before
 //     punctuation, and the spelling in the punctuated words.
 // Sound labels of the desktop app are not part of this port.
 // Not thread-safe: one thread owns a Captioner.
@@ -76,7 +76,7 @@ public:
 	int unstuck() const { return unstuck_; }
 	bool punctuation_failed() const { return punct_failed_; }
 	bool has_partial() const { return has_words(partial_); }
-	// A new word list. Its spelling applies to the lines still live and the words being spoken; what it says the
+	// New word fixes. Their spelling applies to the lines still live and the words being spoken; what they say the
 	// model mishears, to words heard from now on.
 	void set_fixes(const WordFixes &fixes);
 	const WordFixes &fixes() const { return fixes_; }
@@ -89,8 +89,8 @@ private:
 	using Key = std::pair<std::vector<u32>, std::vector<u32>>;
 
 	u32 format(const u32 &text);
-	u32 spell(const u32 &text) const; // punctuated text with the word list's spelling
-	u32 heard(const u32 &raw) const;  // the model's words with the word list's fixes for what it mishears
+	u32 spell(const u32 &text) const; // punctuated text with the word fixes' spelling
+	u32 heard(const u32 &raw) const;  // the model's words with the fixes for what it mishears
 	void restart_after_silence();
 	void commit_partial();
 	void add_line(const u32 &raw);

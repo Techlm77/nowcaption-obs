@@ -1,4 +1,4 @@
-// NowCaption for OBS: the word list (see word-fixes.h).
+// NowCaption for OBS: word fixes (see word-fixes.h).
 #include "engine/word-fixes.h"
 
 #include "engine/words.h"
@@ -170,7 +170,7 @@ static std::vector<u32> lines_of(const u32 &text)
 	return lines;
 }
 
-std::vector<WordFixes::Fix> parse_word_list(const std::string &text, int *bad)
+std::vector<WordFixes::Fix> parse_word_fixes(const std::string &text, int *bad)
 {
 	std::vector<WordFixes::Fix> out;
 	int wrong = 0;

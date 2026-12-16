@@ -35,8 +35,9 @@ NowCaption pour OBS fonctionne sous Windows, macOS et Linux, avec OBS Studio 31 
   plateformes qui permettent aux spectateurs d'activer les sous-titres dans leur lecteur (CC).
 - **Des fichiers de sous-titres.** Chaque enregistrement reçoit à côté de lui un fichier de sous-titres `.srt`, prêt à
   être mis en ligne avec la vidéo.
-- **Liste de mots et filtre de grossièretés.** Indiquez comment écrire les noms qu'il écrit mal, par exemple obstudio
-  → OBS Studio, et, si vous le souhaitez, masquez, cachez ou supprimez les grossièretés.
+- **Corrections de mots et filtre de grossièretés.** Corrigez les noms et mots que le modèle vocal entend mal, par
+  exemple obstudio → OBS Studio, ou fixez l'orthographe d'un mot, comme OBS ; et, si vous le souhaitez, masquez,
+  cachez ou supprimez les grossièretés.
 - **21 langues.** L'anglais, ainsi que le chinois (普通话), le croate (Hrvatski), le tchèque (Čeština), le danois (Dansk),
   le néerlandais (Nederlands), le finnois (Suomi), le français, l'allemand (Deutsch), le grec (Ελληνικά), le hongrois
   (Magyar), l'italien (Italiano), le persan (فارسی), le polonais (Polski), le portugais (Português), le roumain

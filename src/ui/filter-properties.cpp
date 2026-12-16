@@ -23,7 +23,7 @@ const char *S_TEXT_UPPER = "text_upper";
 const char *S_CLEAR = "text_clear_s";
 const char *S_STREAM = "stream_captions";
 const char *S_SRT = "write_srt";
-const char *S_WORDS = "word_list";
+const char *S_WORDS = "word_fixes";
 const char *S_PROFANITY = "profanity";
 
 // Whether the plugin has a list of words for the profanity filter in this language.
@@ -167,14 +167,14 @@ void add_text_group(obs_properties_t *props)
 	obs_properties_add_group(props, "text_group", obs_module_text("TextGroup"), OBS_GROUP_NORMAL, g);
 }
 
-// A note when lines of the word list cannot be read (they are left out).
+// A note when lines of the word fixes cannot be read (they are left out).
 bool words_changed(void *, obs_properties_t *props, obs_property_t *, obs_data_t *settings)
 {
 	int bad = 0;
-	nc::parse_word_list(obs_data_get_string(settings, S_WORDS), &bad);
+	nc::parse_word_fixes(obs_data_get_string(settings, S_WORDS), &bad);
 	obs_property_t *note = obs_properties_get(props, "words_bad");
 	char buf[512];
-	snprintf(buf, sizeof(buf), obs_module_text("WordList.Bad"), bad);
+	snprintf(buf, sizeof(buf), obs_module_text("WordFixes.Bad"), bad);
 	obs_property_set_description(note, buf);
 	obs_property_set_visible(note, bad > 0);
 	return true;
@@ -189,9 +189,9 @@ bool profanity_changed(void *, obs_properties_t *props, obs_property_t *, obs_da
 void add_words_group(obs_properties_t *props)
 {
 	obs_properties_t *g = obs_properties_create();
-	obs_property_t *words = obs_properties_add_text(g, S_WORDS, obs_module_text("WordList"), OBS_TEXT_MULTILINE);
+	obs_property_t *words = obs_properties_add_text(g, S_WORDS, obs_module_text("WordFixes"), OBS_TEXT_MULTILINE);
 	obs_property_set_modified_callback2(words, words_changed, nullptr);
-	obs_properties_add_text(g, "words_help", obs_module_text("WordList.Help"), OBS_TEXT_INFO);
+	obs_properties_add_text(g, "words_help", obs_module_text("WordFixes.Help"), OBS_TEXT_INFO);
 	obs_property_t *bad = obs_properties_add_text(g, "words_bad", "", OBS_TEXT_INFO);
 	obs_property_text_set_info_type(bad, OBS_TEXT_INFO_WARNING);
 	obs_property_set_visible(bad, false);
@@ -206,7 +206,7 @@ void add_words_group(obs_properties_t *props)
 	obs_property_t *none =
 		obs_properties_add_text(g, "profanity_none", obs_module_text("Profanity.NoList"), OBS_TEXT_INFO);
 	obs_property_set_visible(none, false);
-	obs_properties_add_group(props, "words_group", obs_module_text("WordsGroup"), OBS_GROUP_NORMAL, g);
+	obs_properties_add_group(props, "words_group", obs_module_text("WordFixesGroup"), OBS_GROUP_NORMAL, g);
 }
 
 void add_outputs_group(obs_properties_t *props)
@@ -234,7 +234,7 @@ FilterSettings read_filter_settings(obs_data_t *d)
 	s.clear_after_s = (double)obs_data_get_int(d, S_CLEAR);
 	s.stream_captions = obs_data_get_bool(d, S_STREAM);
 	s.subtitle_files = obs_data_get_bool(d, S_SRT);
-	s.word_list = obs_data_get_string(d, S_WORDS);
+	s.word_fixes = obs_data_get_string(d, S_WORDS);
 	s.profanity = obs_data_get_string(d, S_PROFANITY);
 	return s;
 }

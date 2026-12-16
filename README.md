@@ -36,8 +36,9 @@ NowCaption for OBS works on Windows, macOS and Linux, with OBS Studio 31 or newe
 - **Captions inside the stream.** It can also send the captions in the stream itself, for platforms
   that let viewers turn captions on in their player (CC).
 - **Subtitle files.** Each recording gets a `.srt` subtitle file beside it, ready to upload with the video.
-- **Word list and profanity filter.** Tell it how to write names it gets wrong, such as obstudio →
-  OBS Studio, and if you want, mask, hide or remove swear words.
+- **Word fixes and profanity filter.** Fix names and words the speech model mishears, such as
+  obstudio → OBS Studio, or set how a word is spelled, such as OBS; and if you want, mask, hide or
+  remove swear words.
 - **21 languages.** English, and Chinese (普通话), Croatian (Hrvatski), Czech (Čeština), Danish (Dansk), Dutch
   (Nederlands), Finnish (Suomi), French (Français), German (Deutsch), Greek (Ελληνικά), Hungarian (Magyar),
   Italian (Italiano), Persian (فارسی), Polish (Polski), Portuguese (Português), Romanian (Română), Russian

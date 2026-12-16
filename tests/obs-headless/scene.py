@@ -6,7 +6,7 @@ filter on it writing into a Text (FreeType 2) source, and a NowCaption Captions 
 
 OTHER_FILTER.json: another plugin's audio filter ({"id": ..., "settings": ...}) put on the speech before NowCaption's,
 so both work on the same sound (tests/obs-clash). $TEXT_FONT: the Text source's font (default Sans Serif, on Windows
-Arial), such as one with the language's letters. $WORD_LIST and $PROFANITY: the filter's word list (one fix a line)
+Arial), such as one with the language's letters. $WORD_FIXES and $PROFANITY: the filter's word fixes (one a line)
 and profanity filter ("mask", "hide", "remove").
 
 A grey background is behind them, so the caption source's dark box shows in screenshots.
@@ -36,7 +36,7 @@ def scene(wav, language='en', text='ft2', other_filter=None, text_font=None):
     """The collection; text: 'ft2' for Text (FreeType 2), 'gdiplus' for Windows' Text (GDI+)."""
     nowcaption = {'name': 'NowCaption', 'uuid': FILTER, 'id': 'nowcaption_filter', 'versioned_id': 'nowcaption_filter',
                   'settings': {'language': language, 'text_source': 'Captions Text', 'text_lines': 2, 'text_chars': 48,
-                               'text_clear_s': 0, 'write_srt': True, 'word_list': os.environ.get('WORD_LIST', ''),
+                               'text_clear_s': 0, 'write_srt': True, 'word_fixes': os.environ.get('WORD_FIXES', ''),
                                'profanity': os.environ.get('PROFANITY', 'off')}, 'enabled': True}
     collection = {
         'name': 'Test', 'current_scene': 'Scene', 'current_program_scene': 'Scene',

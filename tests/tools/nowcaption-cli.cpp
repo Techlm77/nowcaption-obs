@@ -6,10 +6,10 @@
 //       the same JSON (every passage shown, every line, the raw text, the clips).
 //   nowcaption-cli replay RECORDING.json
 //       Replays tests/replay_record.py's recording of the desktop app's Captioner through the port (with the
-//       word list it was recorded with).
+//       word fixes it was recorded with).
 //   nowcaption-cli wav FILE.wav (--models DIR | --pack FOLDER) [--words WORDS.json]
 //       Captions one WAV file (16 kHz mono 16-bit), printing each finished line.
-// WORDS.json: a word list in the desktop app's words.json form, {"fixes": [{"heard": ..., "write": ...}]}.
+// WORDS.json: word fixes in the desktop app's words.json form, {"fixes": [{"heard": ..., "write": ...}]}.
 //   nowcaption-cli install LANGUAGE MODELS_DIR [--base URL] [--catalogue FILE] [--allow-http]
 //       Downloads and installs a language (en, or a pack from the catalogue) as the plugin does.
 //   nowcaption-cli catalogue [BASE_URL]
@@ -103,7 +103,7 @@ static bool load_words(int argc, char **argv, int from, WordFixes &out)
 			std::string data, err;
 			Json j;
 			if (!read_file(argv[i + 1], data, 10000000) || !parse_json(data, j, &err)) {
-				fprintf(stderr, "cannot read the word list %s: %s\n", argv[i + 1], err.c_str());
+				fprintf(stderr, "cannot read the word fixes %s: %s\n", argv[i + 1], err.c_str());
 				return false;
 			}
 			out = WordFixes(words_of(j.get("fixes")));

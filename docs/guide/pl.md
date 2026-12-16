@@ -32,8 +32,9 @@ NowCaption dla OBS działa w systemach Windows, macOS i Linux, z OBS Studio 31 l
 - **Napisy w samym streamie.** Może też wysyłać napisy w samym streamie, dla platform, na których widzowie
   mogą włączyć napisy w odtwarzaczu (CC).
 - **Pliki napisów.** Każde nagranie dostaje obok siebie plik napisów `.srt`, gotowy do przesłania razem z filmem.
-- **Lista słów i filtr wulgaryzmów.** Wskaż, jak pisać nazwy, które zapisuje źle, na przykład obstudio →
-  OBS Studio, a jeśli chcesz, wulgaryzmy zostaną zamaskowane, ukryte lub usunięte.
+- **Poprawki słów i filtr wulgaryzmów.** Popraw nazwy i słowa, które model mowy słyszy źle, na przykład
+  obstudio → OBS Studio, albo ustal pisownię słowa, np. OBS; a jeśli chcesz, wulgaryzmy zostaną
+  zamaskowane, ukryte lub usunięte.
 - **21 języków.** Angielski oraz chiński (普通话), chorwacki (Hrvatski), czeski (Čeština), duński (Dansk), niderlandzki
   (Nederlands), fiński (Suomi), francuski (Français), niemiecki (Deutsch), grecki (Ελληνικά), węgierski (Magyar),
   włoski (Italiano), perski (فارسی), polski (Polski), portugalski (Português), rumuński (Română), rosyjski
