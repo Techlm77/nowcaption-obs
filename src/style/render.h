@@ -11,11 +11,17 @@
 
 #include <QFont>
 #include <QImage>
+#include <QPainterPath>
 
 #include <cstdint>
 #include <string>
 #include <unordered_map>
 #include <vector>
+
+// Text as a path, its outlines filled wherever they overlap: variable fonts (Fredoka, Nunito, Inter and others)
+// draw a letter from parts that overlap, and joined letters (Persian) overlap their neighbours, which the default
+// odd-even fill would leave as holes.
+QPainterPath text_path(const QFont &font, const QString &text);
 
 class CaptionRenderer {
 public:

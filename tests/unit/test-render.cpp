@@ -7,6 +7,7 @@
 
 #include <QDir>
 #include <QFontDatabase>
+#include <QPainter>
 #include <QPainterPath>
 #include <QGuiApplication>
 
@@ -163,6 +164,29 @@ int main(int argc, char **argv)
 	r.set_style(bold);
 	r.render(words(mixed), 23, 10.0, 1.0, img);
 	img.save(out + "/persian-outline-shadow.png");
+
+	// overlapping outlines are filled, not left as holes: glyphs pushed into each other stand in for a variable
+	// font's overlapping parts (and Persian letters joining their neighbours)
+	{
+		QFont f = r.font();
+		f.setPixelSize(80);
+		f.setLetterSpacing(QFont::AbsoluteSpacing, -30);
+		QPainterPath winding = text_path(f, "OOO"), odd_even = winding;
+		odd_even.setFillRule(Qt::OddEvenFill);
+		CHECK(winding.fillRule() == Qt::WindingFill);
+		auto filled = [](const QPainterPath &path) {
+			QImage im(400, 140, QImage::Format_ARGB32_Premultiplied);
+			im.fill(Qt::transparent);
+			QPainter p(&im);
+			p.translate(10, 110);
+			p.fillPath(path, Qt::white);
+			p.end();
+			return count_pixels(im, [](QRgb px) { return qAlpha(px) > 128; });
+		};
+		int w = filled(winding), o = filled(odd_even);
+		CHECK(w > o + 50);
+		printf("overlapping outlines: %d pixels filled (odd-even fill: %d)\n", w, o);
+	}
 
 	// how long a frame takes, with the heaviest style (outline, blurred shadow)
 	r.set_style(bold);

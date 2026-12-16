@@ -17,6 +17,14 @@ static QColor qcolour(const Rgba &c, double opacity = 1.0)
 	return QColor(c.r, c.g, c.b, (int)std::lround(c.a * std::clamp(opacity, 0.0, 1.0)));
 }
 
+QPainterPath text_path(const QFont &font, const QString &text)
+{
+	QPainterPath path;
+	path.addText(0, 0, font, text);
+	path.setFillRule(Qt::WindingFill);
+	return path;
+}
+
 void CaptionRenderer::set_style(const CaptionStyle &style)
 {
 	style_ = style;
@@ -110,8 +118,7 @@ const CaptionRenderer::Sprite &CaptionRenderer::sprite(const std::string &word, 
 		return it->second;
 	if (sprites_.size() > 400) // the words on screen are far fewer
 		sprites_.clear();
-	QPainterPath fill, outline;
-	fill.addText(0, 0, font_, QString::fromStdString(text));
+	QPainterPath fill = text_path(font_, QString::fromStdString(text)), outline;
 	if (style_.underline) {
 		QFontMetricsF fm(font_);
 		fill.addRect(0, fm.underlinePos(), width, std::max(1.0, fm.lineWidth()));
