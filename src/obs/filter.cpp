@@ -1,26 +1,50 @@
 // NowCaption for OBS: the NowCaption audio filter, as OBS sees it. It joins the parts: OBS's audio thread puts
 // the sound into an InputBuffer (and passes it on unchanged); a CaptionWorker captions it on its own thread;
 // what it hears goes to the outputs: the CaptionFeed that caption sources show, a Text source, the stream's
-// own captions and a subtitle file beside each recording.
+// own captions and a subtitle file beside each recording. The user's word list is the Captioner's; the profanity
+// filter, if it is on, is applied here, to the passage and the lines, so every output shows the same.
 #include "obs/plugin.h"
 
 #include "audio/caption-worker.h"
 #include "outputs/caption-feed.h"
 #include "outputs/live.h"
+#include "outputs/profanity.h"
 #include "outputs/srt.h"
 #include "outputs/stream-captions.h"
 #include "outputs/text-source.h"
 #include "packs/languages.h"
+#include "packs/names.h"
 #include "ui/filter-properties.h"
 #include "ui/status-text.h"
 #include "util/files.h"
 
 #include <algorithm>
 #include <atomic>
+#include <functional>
 #include <memory>
 #include <mutex>
 
 namespace {
+
+bool read_module_file(const std::string &name, std::string &out)
+{
+	char *path = obs_module_file(name.c_str());
+	bool ok = path && nc::read_file(path, out, 1 << 20);
+	bfree(path);
+	return ok;
+}
+
+// The profanity filter for a language, or nullptr when it is off or the language has no list.
+std::shared_ptr<const ProfanityFilter> make_profanity(const std::string &language, ProfanityMode mode)
+{
+	std::string list, left_out;
+	if (mode == ProfanityMode::Off || !nc::valid_language(language) ||
+	    !read_module_file("profanity/" + language + ".txt", list))
+		return nullptr;
+	read_module_file("profanity/left-out.txt", left_out);
+	auto filter = std::make_shared<ProfanityFilter>(list, mode, left_out_for(left_out, language));
+	return filter->active() ? filter : nullptr;
+}
 
 class Filter : public CaptionSink, public live::RecordingListener {
 public:
@@ -48,12 +72,26 @@ public:
 	void update(obs_data_t *data)
 	{
 		FilterSettings s = read_filter_settings(data);
+		bool new_profanity;
+		{
+			std::lock_guard<std::mutex> lock(m_);
+			new_profanity = s.language != settings_.language || s.profanity != settings_.profanity ||
+					!profanity_made_;
+		}
+		std::shared_ptr<const ProfanityFilter> profanity;
+		if (new_profanity)
+			profanity = make_profanity(s.language, profanity_mode(s.profanity));
 		{
 			std::lock_guard<std::mutex> lock(m_);
 			settings_ = s;
 			settings_changed_ = true;
+			if (new_profanity) {
+				profanity_ = profanity;
+				profanity_made_ = profanity_changed_ = true;
+			}
 		}
 		worker_.set_language(s.language);
+		worker_.set_fixes(nc::WordFixes(nc::parse_word_list(s.word_list)));
 	}
 
 	void audio(const struct obs_audio_data *a)
@@ -77,12 +115,14 @@ public:
 	// CaptionSink: on the worker's thread
 	void on_passage(const std::string &passage, double now) override
 	{
-		feed_->set_passage(passage, now);
-		text_.passage(passage, now);
-		stream_.passage(passage, now);
+		passage_ = passage;
+		std::string shown = profanity()(passage);
+		feed_->set_passage(shown, now);
+		text_.passage(shown, now);
+		stream_.passage(shown, now);
 	}
 
-	void on_line(double start, const std::string &text) override { srt_.line(start, text); }
+	void on_line(double start, const std::string &text) override { srt_.line(start, profanity()(text)); }
 
 	void on_status(WorkerStatus status, const std::string &language) override
 	{
@@ -104,13 +144,17 @@ public:
 		if (now - last_publish_ > 0.5)
 			publish();
 		FilterSettings s;
-		bool changed;
+		bool changed, profanity_changed;
 		{
 			std::lock_guard<std::mutex> lock(m_);
 			s = settings_;
 			changed = settings_changed_;
 			settings_changed_ = false;
+			profanity_changed = profanity_changed_;
+			profanity_changed_ = false;
 		}
+		if (profanity_changed && !passage_.empty())
+			on_passage(passage_, now); // the words on screen, filtered the new way
 		if (changed) {
 			CaptionRows::Options o;
 			o.rows = s.text_rows;
@@ -143,8 +187,9 @@ public:
 		worker_.post([this, lines, path, started, at](nc::Captioner *c) {
 			if (c) {
 				c->caption_text();
+				auto filtered = profanity();
 				for (auto &p : c->pending_lines())
-					lines->push_back({p.first, nc::to_utf8(p.second)});
+					lines->push_back({p.first, filtered(nc::to_utf8(p.second))});
 			}
 			std::string language;
 			{
@@ -162,6 +207,19 @@ public:
 	}
 
 private:
+	// The text as the profanity filter leaves it (any thread).
+	std::function<std::string(const std::string &)> profanity()
+	{
+		std::shared_ptr<const ProfanityFilter> p;
+		{
+			std::lock_guard<std::mutex> lock(m_);
+			p = profanity_;
+		}
+		return [p](const std::string &text) {
+			return p ? p->apply(text) : text;
+		};
+	}
+
 	// The feed is published under the audio source's UUID, which caption sources look for.
 	void publish()
 	{
@@ -188,8 +246,11 @@ private:
 	std::mutex m_;
 	FilterSettings settings_;
 	bool settings_changed_ = true;
+	std::shared_ptr<const ProfanityFilter> profanity_;
+	bool profanity_made_ = false, profanity_changed_ = false;
 	std::string status_, language_;
 	// the worker's thread only
+	std::string passage_; // as the Captioner gave it, before the profanity filter
 	TextSourceOutput text_;
 	StreamCaptionsOutput stream_;
 	SrtCollector srt_;

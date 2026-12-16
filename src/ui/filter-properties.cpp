@@ -1,6 +1,7 @@
 // NowCaption for OBS: the NowCaption filter's settings (see filter-properties.h).
 #include "ui/filter-properties.h"
 
+#include "engine/word-fixes.h"
 #include "outputs/stream-captions.h"
 #include "outputs/text-source.h"
 #include "packs/install.h"
@@ -22,6 +23,25 @@ const char *S_TEXT_UPPER = "text_upper";
 const char *S_CLEAR = "text_clear_s";
 const char *S_STREAM = "stream_captions";
 const char *S_SRT = "write_srt";
+const char *S_WORDS = "word_list";
+const char *S_PROFANITY = "profanity";
+
+// Whether the plugin has a list of words for the profanity filter in this language.
+bool has_profanity_list(const std::string &language)
+{
+	char *path = obs_module_file(("profanity/" + language + ".txt").c_str());
+	bool found = path != nullptr;
+	bfree(path);
+	return found;
+}
+
+// The note under the profanity filter: this language has no list, so nothing is filtered.
+void show_profanity_note(obs_properties_t *props, obs_data_t *settings)
+{
+	std::string lang = obs_data_get_string(settings, S_LANGUAGE), mode = obs_data_get_string(settings, S_PROFANITY);
+	obs_property_set_visible(obs_properties_get(props, "profanity_none"),
+				 mode != "off" && !mode.empty() && !has_profanity_list(lang.empty() ? "en" : lang));
+}
 
 struct Context {
 	obs_weak_source_t *filter;
@@ -80,6 +100,7 @@ bool language_changed(void *data, obs_properties_t *props, obs_property_t *, obs
 	obs_property_set_visible(dl, state.kind == LanguageState::NotDownloaded || state.kind == LanguageState::Failed);
 	obs_property_set_visible(obs_properties_get(props, "cancel"), busy);
 	obs_property_set_visible(obs_properties_get(props, "cea_note"), !StreamCaptionsOutput::can_carry(lang));
+	show_profanity_note(props, settings);
 	return true;
 }
 
@@ -146,6 +167,48 @@ void add_text_group(obs_properties_t *props)
 	obs_properties_add_group(props, "text_group", obs_module_text("TextGroup"), OBS_GROUP_NORMAL, g);
 }
 
+// A note when lines of the word list cannot be read (they are left out).
+bool words_changed(void *, obs_properties_t *props, obs_property_t *, obs_data_t *settings)
+{
+	int bad = 0;
+	nc::parse_word_list(obs_data_get_string(settings, S_WORDS), &bad);
+	obs_property_t *note = obs_properties_get(props, "words_bad");
+	char buf[512];
+	snprintf(buf, sizeof(buf), obs_module_text("WordList.Bad"), bad);
+	obs_property_set_description(note, buf);
+	obs_property_set_visible(note, bad > 0);
+	return true;
+}
+
+bool profanity_changed(void *, obs_properties_t *props, obs_property_t *, obs_data_t *settings)
+{
+	show_profanity_note(props, settings);
+	return true;
+}
+
+void add_words_group(obs_properties_t *props)
+{
+	obs_properties_t *g = obs_properties_create();
+	obs_property_t *words = obs_properties_add_text(g, S_WORDS, obs_module_text("WordList"), OBS_TEXT_MULTILINE);
+	obs_property_set_modified_callback2(words, words_changed, nullptr);
+	obs_properties_add_text(g, "words_help", obs_module_text("WordList.Help"), OBS_TEXT_INFO);
+	obs_property_t *bad = obs_properties_add_text(g, "words_bad", "", OBS_TEXT_INFO);
+	obs_property_text_set_info_type(bad, OBS_TEXT_INFO_WARNING);
+	obs_property_set_visible(bad, false);
+	obs_property_t *mode = obs_properties_add_list(g, S_PROFANITY, obs_module_text("Profanity"),
+						       OBS_COMBO_TYPE_LIST, OBS_COMBO_FORMAT_STRING);
+	obs_property_list_add_string(mode, obs_module_text("Profanity.Off"), "off");
+	obs_property_list_add_string(mode, obs_module_text("Profanity.Mask"), "mask");
+	obs_property_list_add_string(mode, obs_module_text("Profanity.Hide"), "hide");
+	obs_property_list_add_string(mode, obs_module_text("Profanity.Remove"), "remove");
+	obs_property_set_modified_callback2(mode, profanity_changed, nullptr);
+	obs_properties_add_text(g, "profanity_help", obs_module_text("Profanity.Help"), OBS_TEXT_INFO);
+	obs_property_t *none =
+		obs_properties_add_text(g, "profanity_none", obs_module_text("Profanity.NoList"), OBS_TEXT_INFO);
+	obs_property_set_visible(none, false);
+	obs_properties_add_group(props, "words_group", obs_module_text("WordsGroup"), OBS_GROUP_NORMAL, g);
+}
+
 void add_outputs_group(obs_properties_t *props)
 {
 	obs_properties_t *g = obs_properties_create();
@@ -171,6 +234,8 @@ FilterSettings read_filter_settings(obs_data_t *d)
 	s.clear_after_s = (double)obs_data_get_int(d, S_CLEAR);
 	s.stream_captions = obs_data_get_bool(d, S_STREAM);
 	s.subtitle_files = obs_data_get_bool(d, S_SRT);
+	s.word_list = obs_data_get_string(d, S_WORDS);
+	s.profanity = obs_data_get_string(d, S_PROFANITY);
 	return s;
 }
 
@@ -184,6 +249,8 @@ void filter_defaults(obs_data_t *d)
 	obs_data_set_default_int(d, S_CLEAR, 10);
 	obs_data_set_default_bool(d, S_STREAM, false);
 	obs_data_set_default_bool(d, S_SRT, true);
+	obs_data_set_default_string(d, S_WORDS, "");
+	obs_data_set_default_string(d, S_PROFANITY, "off");
 }
 
 obs_properties_t *filter_properties(obs_source_t *filter, std::function<std::string()> status)
@@ -196,6 +263,7 @@ obs_properties_t *filter_properties(obs_source_t *filter, std::function<std::str
 		delete ctx;
 	});
 	add_language_list(props, c);
+	add_words_group(props);
 	add_text_group(props);
 	add_outputs_group(props);
 	obs_properties_add_text(props, "sources_help", obs_module_text("Filter.SourcesHelp"), OBS_TEXT_INFO);
