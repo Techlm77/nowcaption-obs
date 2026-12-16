@@ -31,6 +31,8 @@ NowCaption pre OBS funguje vo Windows, macOS a Linuxe, s OBS Studio 31 alebo nov
 - **Titulky priamo v streame.** Môže tiež posielať titulky priamo v streame pre platformy, ktoré divákom
   umožňujú zapnúť si titulky v prehrávači (CC).
 - **Súbory titulkov.** Každá nahrávka dostane vedľa seba súbor titulkov `.srt`, pripravený na nahranie spolu s videom.
+- **Zoznam slov a filter vulgarizmov.** Určte, ako písať mená, ktoré píše nesprávne, napríklad obstudio → OBS Studio,
+  a ak chcete, vulgarizmy sa zamaskujú, skryjú alebo odstránia.
 - **21 jazykov.** Angličtina a ďalej čínština (普通话), chorvátčina (Hrvatski), čeština (Čeština), dánčina (Dansk),
   holandčina (Nederlands), fínčina (Suomi), francúzština (Français), nemčina (Deutsch), gréčtina (Ελληνικά),
   maďarčina (Magyar), taliančina (Italiano), perzština (فارسی), poľština (Polski), portugalčina (Português),

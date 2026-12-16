@@ -35,6 +35,8 @@ NowCaption pentru OBS funcționează pe Windows, macOS și Linux, cu OBS Studio 
   le permit spectatorilor să activeze subtitrările în player (CC).
 - **Fișiere de subtitrări.** Fiecare înregistrare primește lângă ea un fișier de subtitrări `.srt`, gata de încărcat
   împreună cu videoclipul.
+- **Listă de cuvinte și filtru de vulgarități.** Spuneți-i cum să scrie numele pe care le scrie greșit, de exemplu
+  obstudio → OBS Studio, și, dacă doriți, vulgaritățile sunt mascate, ascunse sau eliminate.
 - **21 de limbi.** Engleză, plus chineză (普通话), croată (Hrvatski), cehă (Čeština), daneză (Dansk), neerlandeză
   (Nederlands), finlandeză (Suomi), franceză (Français), germană (Deutsch), greacă (Ελληνικά), maghiară (Magyar),
   italiană (Italiano), persană (فارسی), poloneză (Polski), portugheză (Português), română (Română), rusă (Русский),

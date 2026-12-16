@@ -33,6 +33,8 @@ NowCaption para OBS funciona en Windows, macOS y Linux, con OBS Studio 31 o post
   para las plataformas que permiten a los espectadores activar los subtítulos en su reproductor (CC).
 - **Archivos de subtítulos.** Cada grabación recibe al lado un archivo de subtítulos `.srt`, listo para subirlo con el
   vídeo.
+- **Lista de palabras y filtro de palabrotas.** Indíquele cómo escribir los nombres que escribe mal, por ejemplo
+  obstudio → OBS Studio, y, si quiere, enmascare, oculte o quite las palabrotas.
 - **21 idiomas.** Inglés y, además, chino (普通话), croata (Hrvatski), checo (Čeština), danés (Dansk), neerlandés
   (Nederlands), finés (Suomi), francés (Français), alemán (Deutsch), griego (Ελληνικά), húngaro (Magyar), italiano
   (Italiano), persa (فارسی), polaco (Polski), portugués (Português), rumano (Română), ruso (Русский), eslovaco

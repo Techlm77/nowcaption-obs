@@ -63,6 +63,7 @@ flowchart TB
 | `src/util/files.*` | Read and atomically replace files by UTF-8 path. |
 | `src/util/json.*` | A small strict JSON reader (catalogue, manifests, test clip lists). |
 | `src/engine/text.*` | Python's string rules the port needs (split, strip, isalnum, case) on UTF-32 text, so character offsets match the desktop app. |
+| `src/engine/word-fixes.*` | The user's word list (the app's `WordFixes`): what the model mishears, fixed before punctuation; the user's spelling after it; the list as the filter keeps it. |
 | `src/engine/words.*` | Chinese as one word per character (`spaced`) and back (`unspaced`): the desktop app's `words.py`. |
 | `src/engine/tokens.*` | The recogniser's text from its tokens, dropping a word repeated on one frame (`tokens.py`). |
 | `src/engine/steady.*` | Beam-search text held steady once shown for 0.5 s (`steady.py`). |
@@ -89,6 +90,7 @@ flowchart TB
 | `src/outputs/rtl-rows.*` | Right-to-left rows made ready for the kind of Text source: FreeType 2 gets joined letters in the order they are seen; GDI+ gets each row between right-to-left marks. |
 | `src/outputs/arabic-shaping.*`, `arabic-forms.h` | Arabic-script letters in their joined forms (Unicode's presentation forms, from `tests/tools/arabic_forms.py`), for FreeType 2. |
 | `src/outputs/stream-captions.*` | Captions sent in the stream (OBS's caption track): one caption a second, Latin-script languages only. |
+| `src/outputs/profanity.*` | The profanity filter: whole words (Chinese: runs of characters) from `data/profanity/<language>.txt`, masked, hidden or removed. |
 | `src/outputs/srt.*` | Subtitle cues from final lines; the file beside the recording. |
 | `src/outputs/live.*` | OBS front-end events: streaming/recording/virtual camera on, the streaming output, recording start/stop. |
 | `src/style/caption-style.*` | The style settings and their defaults (the desktop app's look). |
@@ -105,6 +107,7 @@ flowchart TB
 | `src/obs/source.cpp` | The caption source: reads its feed each frame, draws, uploads the texture. |
 | `data/languages.json` | The catalogue that comes with the plugin (a copy of the app's). |
 | `data/locale/en-US.ini` | Every string the user sees. |
+| `data/profanity/` | The profanity filter's word lists (LDNOOBW, CC-BY-4.0) and the entries it leaves out. |
 | `cmake/common/sherpa-onnx.cmake` | Downloads sherpa-onnx 2.0.1's prebuilt static libraries, ONNX Runtime included (pinned SHA-256), for each OS; they are linked into the plugin (`SHERPA_ONNX_STATIC=OFF`: the shared ones beside it). `CMakeLists.txt` keeps their symbols inside the plugin. |
 | `third_party/sherpa-onnx/` | sherpa-onnx's C API header and licence. |
 
@@ -113,13 +116,14 @@ flowchart TB
 | Test | Covers |
 |---|---|
 | `tests/unit/test-text.cpp` | `engine/text`, `engine/words` |
+| `tests/unit/test-words.cpp` | `engine/word-fixes`, and the word list in the Captioner (the app's word list tests) |
 | `tests/unit/test-tokens-steady.cpp` | `engine/tokens`, `engine/steady` |
 | `tests/unit/test-captioner.cpp` | `engine/captioner*` with a scripted recogniser (line ends, silence restart, late marks, overlap fix) |
 | `tests/unit/test-json.cpp`, `test-sha256.cpp` | `util/json`, `packs/sha256` |
 | `tests/unit/test-catalogue.cpp` | `packs/catalogue`, `manifest`, `names`, `models` |
 | `tests/unit/test-tar-install.cpp` | `packs/tar`, `packs/install`: good packs, path traversal, links, devices, wrong SHA-256/size, cut-off archives |
 | `tests/unit/test-caption-worker.cpp` | `audio/input-buffer`, `audio/caption-worker` with fake models |
-| `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `rtl-rows`, `arabic-shaping`, `srt`, `caption-feed`, which languages stream captions carry |
+| `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `rtl-rows`, `arabic-shaping`, `profanity`, `srt`, `caption-feed`, which languages stream captions carry |
 | `tests/unit/test-style.cpp` | `style/word-tracker`, `layout`, `bidi`, `motion`, `caption-style` |
 | `tests/unit/test-render.cpp` | `style/render` (Qt offscreen): pixels of several styles, frame time; writes PNGs |
 | `tests/tools/replay_record.py` + `nowcaption-cli replay` | The port against the desktop app's Python Captioner, call for call, on real models |

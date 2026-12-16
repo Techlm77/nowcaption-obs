@@ -31,6 +31,8 @@ NowCaption voor OBS werkt op Windows, macOS en Linux, met OBS Studio 31 of nieuw
 - **Ondertiteling in de stream.** Het kan de ondertiteling ook in de stream zelf meesturen, voor platforms
   waarop kijkers ondertiteling in hun speler kunnen inschakelen (CC).
 - **Ondertitelbestanden.** Elke opname krijgt er een `.srt`-ondertitelbestand naast, klaar om met de video te uploaden.
+- **Woordenlijst en scheldwoordenfilter.** Geef aan hoe namen die verkeerd geschreven worden moeten worden geschreven,
+  bijvoorbeeld obstudio → OBS Studio, en laat scheldwoorden desgewenst maskeren, verbergen of weglaten.
 - **21 talen.** Engels, en Chinees (普通话), Kroatisch (Hrvatski), Tsjechisch (Čeština), Deens (Dansk), Nederlands,
   Fins (Suomi), Frans (Français), Duits (Deutsch), Grieks (Ελληνικά), Hongaars (Magyar), Italiaans (Italiano),
   Perzisch (فارسی), Pools (Polski), Portugees (Português), Roemeens (Română), Russisch (Русский), Slowaaks
