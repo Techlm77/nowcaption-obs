@@ -1,8 +1,9 @@
-# Test results (versions 0.1.0 to 0.1.2)
+# Test results (versions 0.1.0 to 0.1.3)
 
 How the plugin was checked before its releases, and how to run each check again. Persian, new in 0.1.1, has
 [its own section](#persian-written-right-to-left-011), as do word fixes, the profanity filter and the font fix of
-0.1.2 ([below](#word-fixes-profanity-filter-and-fonts-012)).
+0.1.2 ([below](#word-fixes-profanity-filter-and-fonts-012)), and Japanese, new in 0.1.3
+([below](#japanese-013)).
 
 ## The engine against the desktop app
 
@@ -368,6 +369,53 @@ and two more: 13 pixels where an underline crosses a letter, and 2 in bold; ever
 
 ![Adwaita Sans (a variable font) in the caption source: 0.1.1 above, with holes; 0.1.2 below](images/variable-font-before-after.png)
 
+## Japanese (0.1.3)
+
+The Japanese pack (`nowcaption-ja-v1`, from catalogue format 4, `languages-4.json`) through the same comparison with
+the desktop app's engine (1.2.17) as the other languages (`tests/tools/run-comparison.sh`), on the pack's own held-out
+YouTube test clips (`tests/tools/jsonl_set.py`) and on 40 FLEURS test sentences (`tests/tools/fleurs_set.py`). Japanese
+is scored by characters as the pack's own results are (`tests/tools/japanese_text.py`: NFKC, digits as kanji numerals,
+only kanji, kana and Latin letters counted; the same as the pack's form on all 840 references tried). The clips are
+played as one recording, so the rates differ a little from the pack's own (YouTube 6.55%, FLEURS 16.94%).
+
+| Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay | Same library: identical |
+|---|---|---|---|---|---|---|---|
+| YouTube, 400 clips (64 min) | CER | 6.62% | 6.67% | 0.80% | 332 / 400 | PASS | 400 / 400 |
+| FLEURS, 40 clips | CER | 15.67% | 15.81% | 1.62% | 25 / 40 | PASS | 40 / 40 |
+
+The replay made the app's 300,308 (YouTube) and 41,489 (FLEURS) calls in the same order and showed every caption
+update and line identically; on the Python package's own library every clip, update and line was identical (the
+same one overlap fix on YouTube). CPU: 8 to 9% of one core, one thread, as for Chinese (the PC was busy with other work).
+
+**Japanese text** is handled as Chinese is, by its characters (`engine/words`: kanji and kana, the prolonged-sound
+mark ー, and 々 and 〆, which run on too): one word each inside the engine, the marks 、 。 ？ ！ kept with the
+character before them, no spaces in what people read, and a Latin word with a space either side, as in Chinese
+(`test-text`, `test-style`, `test-words`: word fixes inside running text and the Captioner with a pack that writes
+its own marks). A Text source's rows break anywhere. Japanese has no profanity list; the filter finds a list's
+entries inside running Japanese as it does Chinese (`test-outputs`). **Stream captions** are not sent in Japanese,
+as for every language not written in Latin letters.
+
+**Fonts.** The caption source filled each character its font lacks from a Simplified Chinese font, so kanji that
+Japanese and Chinese draw differently (今, 直, 角, 骨, 化) came out in their Chinese shapes. It now follows the
+language of the captions it shows (the feed's language): for Japanese, the system's Japanese fonts come first (Linux:
+Noto Sans CJK JP, Source Han Sans JP, Noto Sans JP, IPAGothic, TakaoGothic, VL Gothic; Windows: Yu Gothic UI, Yu
+Gothic, Meiryo, MS Gothic; macOS: Hiragino Sans, Hiragino Kaku Gothic ProN), then the Simplified Chinese ones; every
+other language keeps the same list as before. `test-render` checks the kanji's outlines are the Japanese font's and
+not the Chinese one's.
+
+![Japanese in the caption source: the Simplified Chinese fallback font of 0.1.2 above, the Japanese one below](images/style-japanese-before-after.png)
+
+**Downloading:** `tests/tools/test-download.sh` with the real Japanese pack (121 MB) and `languages-4.json`: it
+installs, and a redirect to plain http, a cut-off, a damaged and a missing download are refused with the reason,
+leaving nothing behind.
+
+**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with the pack, `TEXT_FONT="Noto Sans CJK JP"`): 93 s
+of Japanese speech (three FLEURS sentences and two of the YouTube test clips): the filter captioned in Japanese
+(日本語), the `.ja.srt` beside the recording has 9 cues, 11.1% CER against the references (423 characters). The
+NowCaption Captions source and the Text (FreeType 2) source both show the captions.
+
+![Japanese in OBS on Linux: the Text (FreeType 2) source above, the NowCaption Captions source below](images/obs-headless-japanese.png)
+
 ## Not checked yet
 
 - **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the
@@ -379,5 +427,7 @@ and two more: 13 pixels where an underline crosses a letter, and 2 in bold; ever
 - **Captions sent in the stream** have not been tried on a live platform.
 - **Persian in OBS on Windows and macOS**: the caption source's rows from the right were seen in OBS on Linux
   only.
+- **Japanese in OBS on Windows and macOS**: the Japanese fonts there are the ones those systems come with, chosen by
+  name; only Linux was run.
 - **Word fixes and the profanity filter in OBS on Windows and macOS**, and their settings in OBS's own window:
   they were run in the headless OBS on Linux, set through the scene's settings.
