@@ -2,6 +2,7 @@
 // (style/layout), right-to-left rows (style/bidi), motion (style/motion) and colours (style/caption-style).
 #include "check.h"
 #include "engine/text.h"
+#include "engine/words.h"
 #include "style/bidi.h"
 #include "style/caption-style.h"
 #include "style/layout.h"
@@ -53,6 +54,15 @@ int main()
 		zh.update("我 们 看 YouTube", 1.0);
 		CHECK(zh.words()[1].joins && !zh.words()[3].joins); // Chinese runs on; Latin after it has a space
 		CHECK_EQ(wrap_chars(zh.words(), 40, 2, false), "我们看 YouTube");
+		WordTracker ja; // Japanese runs on as Chinese does, 々 and the marks too; rows break anywhere
+		ja.update(nc::to_utf8(nc::spaced(nc::from_utf8("人々は、コーヒーを飲みますか？"))), 1.0);
+		CHECK(ja.words().size() == 13 && ja.words()[1].text == "々" && ja.words()[1].joins);
+		bool all_join = true;
+		for (size_t i = 1; i < ja.words().size(); i++)
+			all_join = all_join && ja.words()[i].joins;
+		CHECK(all_join);
+		CHECK_EQ(wrap_chars(ja.words(), 40, 2, false), "人々は、コーヒーを飲みますか？");
+		CHECK_EQ(wrap_chars(ja.words(), 8, 2, false), "人々は、コーヒー\nを飲みますか？");
 	}
 	{ // rows of at most a width, measured in characters here
 		WordTracker w;

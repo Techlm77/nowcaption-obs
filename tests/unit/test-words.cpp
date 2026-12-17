@@ -149,6 +149,36 @@ int main()
 		std::vector<u32> w = f.spelled(units(from_utf8("nowcaption，好")));
 		CHECK(w.size() == 2 && to_utf8(w[0]) == "NowCaption，" && to_utf8(w[1]) == "好");
 	}
+	{ // a Japanese fix is found inside running text too, kana and kanji alike
+		WordFixes f({{"てんき", "天気"}, {"", "NowCaption"}});
+		CHECK_EQ(to_utf8(unspaced(f.heard(spaced(from_utf8("今日はいいてんきですね。"))))),
+			 "今日はいい天気ですね。");
+		std::vector<u32> w = f.spelled(units(from_utf8("nowcaptionを使う。")));
+		CHECK(w.size() == 4 && to_utf8(w[0]) == "NowCaption" && to_utf8(w[3]) == "う。");
+	}
+	{ // Japanese in the Captioner, as its pack writes it (kanji and kana, its own marks, no punctuation model):
+		// shown without spaces, a fix applied, the lines made final kept as written
+		std::vector<std::string> updates, lines;
+		ScriptRecognizer rec(
+			{"今日は", "、", "いいてんき", "ですね", "。", "人々が", "コーヒーを", "飲む", "？"});
+		Captioner cap(
+			&rec, nullptr, true, [&](const u32 &t) { updates.push_back(to_utf8(t)); },
+			[&](double, const u32 &t) { lines.push_back(to_utf8(t)); });
+		cap.set_fixes(WordFixes({{"てんき", "天気"}}));
+		std::vector<int16_t> sound(1600, 1000), quiet(1600, 0);
+		for (int i = 0; i < 9; i++)
+			cap.feed(sound.data(), sound.size());
+		CHECK(!updates.empty());
+		CHECK_EQ(updates.empty() ? "" : to_utf8(unspaced(from_utf8(updates.back()))),
+			 "今日は、いい天気ですね。人々がコーヒーを飲む？");
+		for (int i = 0; i < 12; i++)
+			cap.feed(quiet.data(), quiet.size());
+		cap.finish();
+		std::string all;
+		for (auto &l : lines)
+			all += l;
+		CHECK_EQ(all, "今日は、いい天気ですね。人々がコーヒーを飲む？");
+	}
 	{ // the demo video's captions: "Mac, OS" and "Obstudio" (and OBS in lower case) written right
 		std::vector<WordFixes::Fix> demo = {{"mac os", "macOS"}, {"obstudio", "OBS Studio"}, {"", "OBS"}};
 		WordFixes f(demo);

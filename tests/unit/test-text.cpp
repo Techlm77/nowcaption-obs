@@ -41,5 +41,19 @@ int main()
 	CHECK_EQ(u8(gap(U("好"), U("吗"))), "");
 	CHECK_EQ(u8(gap(U("看"), U("YouTube"))), " ");
 	CHECK(units(U("我们 ok")).size() == 3);
+	// Japanese as Chinese: kanji and kana are one word each inside, the marks 、。？！ stay with the character before
+	// them, and the text people read has no spaces again
+	CHECK(is_cjk(U'の') && is_cjk(U'カ') && is_cjk(U'ー') && is_cjk(U'・') && is_cjk(U'漢'));
+	CHECK_EQ(u8(spaced(U("今日は、いい天気ですね。"))), "今 日 は、 い い 天 気 で す ね。");
+	CHECK_EQ(u8(unspaced(U("今 日 は、 い い 天 気 で す ね。"))), "今日は、いい天気ですね。");
+	CHECK_EQ(u8(spaced(U("コーヒー？本当！"))), "コ ー ヒ ー？ 本 当！");
+	CHECK_EQ(u8(unspaced(spaced(U("「コーヒー」を飲みますか？はい！")))), "「コーヒー」を飲みますか？はい！");
+	// 々 and 〆 (repeat the kanji before, close) are no kanji or kana themselves, but still run on
+	CHECK_EQ(u8(unspaced(spaced(U("人々が時々来る。〆切は明日")))), "人々が時々来る。〆切は明日");
+	CHECK_EQ(u8(gap(U("人"), U("々"))), "");
+	CHECK_EQ(u8(gap(U("々"), U("が"))), "");
+	// a Latin word in Japanese is a word of its own, with a space either side, as in Chinese
+	CHECK_EQ(u8(spaced(U("YouTubeを見る"))), "YouTube を 見 る");
+	CHECK_EQ(u8(unspaced(U("YouTube を 見 る"))), "YouTube を見る");
 	return check_report("text");
 }

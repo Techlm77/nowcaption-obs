@@ -144,6 +144,10 @@ int main()
 		CHECK_EQ(mask.apply("我说他妈的好"), "我说他**好");
 		CHECK_EQ(hide.apply("我说他妈的好"), "我说***好");
 		CHECK_EQ(remove.apply("我说他妈的好"), "我说好");
+		// kana and kanji are found the same way (Japanese has no list yet: this one is only for the test)
+		ProfanityFilter kana("くそ\n", ProfanityMode::Mask);
+		CHECK_EQ(kana.apply("これはくそだ。"), "これはく*だ。");
+		CHECK_EQ(kana.apply("こ れ は く そ だ。"), "こ れ は く * だ。");
 		// entries left out, and the lists that come with the plugin
 		CHECK_EQ(left_out_for("# note\nit pesce\nit porco\nen scat\n", "it"), "pesce\nporco\n");
 		ProfanityFilter it("pesce\ncazzo\n", ProfanityMode::Hide, "pesce\n");
