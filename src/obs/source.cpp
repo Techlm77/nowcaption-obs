@@ -5,6 +5,7 @@
 // sample in its style (or what the filter needs, such as a language to download), so it can be styled live.
 #include "obs/plugin.h"
 
+#include "engine/words.h"
 #include "outputs/caption-feed.h"
 #include "outputs/live.h"
 #include "style/render.h"
@@ -83,7 +84,9 @@ void CaptionSource::tick()
 	auto feed = feeds::find(settings_.audio_source);
 	CaptionSnapshot snap = feed ? feed->snapshot() : CaptionSnapshot();
 	if (feed && !snap.language.empty() && snap.language != renderer_.language()) {
-		renderer_.set_language(snap.language); // Japanese captions take a Japanese font
+		renderer_.set_language(snap.language);          // Japanese captions take a Japanese font
+		if (words_.set_tight(nc::tight(snap.language))) // and run Latin words on ("10月1日")
+			words_version_++;
 		redraw_ = true;
 	}
 	if (feed && snap.version != feed_version_) {

@@ -3,6 +3,7 @@
 
 #include "engine/text.h"
 #include "engine/words.h"
+#include "style/layout.h"
 
 #include <algorithm>
 
@@ -90,7 +91,7 @@ bool WordTracker::update(const std::string &passage, double now)
 	for (size_t i = 0; i < parts.size(); i++) {
 		next[i].text = to_utf8(parts[i]);
 		next[i].bare = bare_of(parts[i]);
-		next[i].joins = i > 0 && gap(parts[i - 1], parts[i]).empty();
+		next[i].joins = i > 0 && gap(parts[i - 1], parts[i], tight_).empty();
 		new_bare.push_back(next[i].bare);
 	}
 	std::vector<int> map = align(old_bare, new_bare);
@@ -116,6 +117,20 @@ bool WordTracker::update(const std::string &passage, double now)
 	return changed;
 }
 
+bool WordTracker::set_tight(bool tight)
+{
+	if (tight == tight_)
+		return false;
+	tight_ = tight;
+	bool changed = false;
+	for (size_t i = 1; i < words_.size(); i++) {
+		bool joins = gap(from_utf8(words_[i - 1].text), from_utf8(words_[i].text), tight_).empty();
+		changed = changed || joins != words_[i].joins;
+		words_[i].joins = joins;
+	}
+	return changed;
+}
+
 void WordTracker::hide_all()
 {
 	for (auto &w : words_)
@@ -137,24 +152,24 @@ std::string upper_utf8(const std::string &s)
 
 std::string wrap_chars(const std::vector<ShownWord> &words, int max_chars, int rows, bool uppercase)
 {
-	std::vector<u32> lines;
-	u32 line;
-	bool first = true;
+	std::vector<u32> texts;
+	std::vector<RowItem> items;
 	for (auto &w : words) {
 		if (w.hidden)
 			continue;
-		u32 t = from_utf8(uppercase ? upper_utf8(w.text) : w.text);
-		u32 sep = (first || w.joins) ? U"" : U" ";
-		if (!line.empty() && (int)(line.size() + sep.size() + t.size()) > max_chars) {
-			lines.push_back(line);
-			line.clear();
-			sep.clear();
-		}
-		line += sep + t;
-		first = false;
+		texts.push_back(from_utf8(uppercase ? upper_utf8(w.text) : w.text));
+		items.push_back({(double)texts.back().size(), w.joins && !items.empty(), may_start_row(w)});
 	}
-	if (!line.empty())
+	std::vector<u32> lines;
+	for (auto &r : break_rows(items, 1, max_chars)) {
+		u32 line;
+		for (size_t k = r.first; k < r.second; k++) {
+			if (k > r.first && !items[k].joins)
+				line += U' ';
+			line += texts[k];
+		}
 		lines.push_back(line);
+	}
 	size_t from = lines.size() > (size_t)rows ? lines.size() - (size_t)rows : 0;
 	std::string out;
 	for (size_t i = from; i < lines.size(); i++) {

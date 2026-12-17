@@ -70,14 +70,15 @@ static size_t line_cut(const u32 &text)
 }
 
 Captioner::Captioner(Recognizer *rec, Punctuation *punct, bool cased, UpdateFn on_update, LineFn on_line, ClockFn clock,
-		     bool keep_raw)
+		     bool keep_raw, bool tight)
 	: rec_(rec),
 	  punct_(punct),
 	  cased_(cased),
 	  on_update_(std::move(on_update)),
 	  on_line_(std::move(on_line)),
 	  clock_(std::move(clock)),
-	  keep_raw_(keep_raw)
+	  keep_raw_(keep_raw),
+	  tight_(tight)
 {
 	stream_ = rec_->create_stream();
 	if (rec_->rewrites())

@@ -14,6 +14,7 @@ public:
 		int rows = 2;
 		int columns = 42; // characters a row
 		bool uppercase = false;
+		bool tight = false;          // no space around a Latin word (Japanese, engine/words.h tight())
 		double clear_after_s = 10;   // no new words for this long: show nothing (0: never)
 		double min_interval_s = 0.1; // at most one change this often
 	};

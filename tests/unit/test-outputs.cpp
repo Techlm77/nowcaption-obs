@@ -33,6 +33,18 @@ static std::string shaped(const char *word)
 
 int main()
 {
+	{ // a Text source's rows for Japanese: Latin words run on (tight), a small kana or ー never starts a row
+		CaptionRows rows;
+		CaptionRows::Options o;
+		o.rows = 3;
+		o.columns = 8;
+		o.min_interval_s = 0;
+		o.tight = true;
+		rows.set_options(o);
+		rows.passage("10 月 1 日 に T シ ャ ツ を 買 っ た。", 0.0);
+		auto t = rows.due(0.0);
+		CHECK(t && *t == "10月1日にT\nシャツを買った。"); // not "...Tシ" and a row starting with ャ
+	}
 	{
 		CaptionRows rows;
 		CaptionRows::Options o;

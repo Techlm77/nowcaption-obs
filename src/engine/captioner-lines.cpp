@@ -82,7 +82,7 @@ void Captioner::settle_lines(size_t live)
 		Line line = recent_[settled_ - first_];
 		u32 text = settle(line);
 		if (on_line_)
-			on_line_(line.ts, unspaced(text));
+			on_line_(line.ts, unspaced(text, tight_));
 		shown_.push_back(text);
 		settled_++;
 		live_input_.reset();
@@ -207,7 +207,7 @@ std::vector<std::pair<double, u32>> Captioner::pending_lines()
 	size_t offset = 0;
 	for (size_t i = 0; i < pending.size(); i++) {
 		size_t end = i + 1 == pending.size() ? live_.size() : offset + word_count(pending[i].raw);
-		out.emplace_back(pending[i].ts, unspaced(join(live_, offset, end)));
+		out.emplace_back(pending[i].ts, unspaced(join(live_, offset, end), tight_));
 		offset = end;
 	}
 	return out;
@@ -217,7 +217,7 @@ u32 Captioner::raw_text() const
 {
 	std::vector<u32> all(raw_);
 	all.push_back(strip(partial_));
-	return unspaced(strip(join(all)));
+	return unspaced(strip(join(all)), tight_);
 }
 
 } // namespace nc

@@ -113,9 +113,11 @@ def main():
 
     passages, lines = [], []
     fixes = words.WordFixes(words.load_words(words_file)) if words_file else words.WordFixes()
+    # Japanese runs Latin words on (words.tight, the app's worker passes it; older apps have neither)
+    tight = {'tight': bool(pack_folder) and words.tight(language)} if hasattr(words, 'tight') else {}
     cap = engine.Captioner(Recorder(), Punct() if punct else None, on_update=passages.append, cased=cased,
                            fixes=fixes,
-                           store=engine.TranscriptStore(tempfile.mkdtemp(prefix='nc-store-', dir=base)))
+                           store=engine.TranscriptStore(tempfile.mkdtemp(prefix='nc-store-', dir=base)), **tight)
     meta = json.loads((set_dir / 'items.json').read_text())
     pieces = [np.zeros(meta.get('lead', 0), np.int16)]
     for it in meta['items']:
@@ -133,7 +135,8 @@ def main():
     cap.finish()
     lines = [[round(ts, 6), text] for ts, text in cap.timed_lines()]
     out_path.with_suffix('.pcm').write_bytes(audio.astype('<i2').tobytes())
-    out_path.write_text(json.dumps({'language': language, 'cased': cased, 'rewrites': Recorder.rewrites,
+    out_path.write_text(json.dumps({'language': language, 'cased': cased, 'tight': tight.get('tight', False),
+                                    'rewrites': Recorder.rewrites,
                                     'words': [list(f) for f in fixes.fixes],
                                     'punctuation': punct is not None, 'unstuck': cap.unstuck, 'log': log,
                                     'passages': passages, 'lines': lines}, ensure_ascii=False))

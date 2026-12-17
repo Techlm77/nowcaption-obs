@@ -63,6 +63,35 @@ int main()
 		CHECK(all_join);
 		CHECK_EQ(wrap_chars(ja.words(), 40, 2, false), "人々は、コーヒーを飲みますか？");
 		CHECK_EQ(wrap_chars(ja.words(), 8, 2, false), "人々は、コーヒー\nを飲みますか？");
+		// Japanese runs Latin words on (tight); set_tight changes which words join
+		WordTracker latin;
+		latin.update(nc::to_utf8(nc::spaced(nc::from_utf8("10月1日にYouTubeの動画"))), 1.0);
+		CHECK_EQ(wrap_chars(latin.words(), 40, 2, false), "10 月 1 日に YouTube の動画");
+		CHECK(latin.set_tight(true) && !latin.set_tight(true));
+		CHECK_EQ(wrap_chars(latin.words(), 40, 2, false), "10月1日にYouTubeの動画");
+		latin.update(nc::to_utf8(nc::spaced(nc::from_utf8("10月1日にYouTubeの動画をWindows 11で"))), 2.0);
+		CHECK_EQ(wrap_chars(latin.words(), 40, 2, false), "10月1日にYouTubeの動画をWindows 11で");
+		CHECK(latin.set_tight(false));
+		CHECK_EQ(wrap_chars(latin.words(), 40, 2, false), "10 月 1 日に YouTube の動画を Windows 11 で");
+		// a small kana or ー never starts a row: the row breaks before the character in front of it
+		auto ja_rows = [](const char *text, int width) {
+			WordTracker t;
+			t.update(nc::to_utf8(nc::spaced(nc::from_utf8(text))), 1.0);
+			return wrap_chars(t.words(), width, 3, false);
+		};
+		CHECK_EQ(ja_rows("あいうえコーヒー", 5), "あいうえ\nコーヒー");
+		CHECK_EQ(ja_rows("あいうえおきゃく", 6), "あいうえお\nきゃく");
+		CHECK_EQ(ja_rows("あいうジャー", 5), "あいう\nジャー"); // ャ and ー: both go with ジ
+		CHECK_EQ(ja_rows("あいうえおコ", 5), "あいうえお\nコ"); // any other character may start a row
+		CHECK_EQ(ja_rows("ジャ", 1), "ジ\nャ");                 // no row left before it: broken all the same
+	}
+	{ // the caption source's rows: a small kana or ー never starts one either; other rows as before
+		auto rows = rows_of(nc::to_utf8(nc::spaced(nc::from_utf8("あいうえコーヒーを飲む"))), 5);
+		CHECK(rows.size() == 3 && rows[0].key == "あいうえ" && rows[1].key == "コーヒーを" &&
+		      rows[2].key == "飲む");
+		CHECK(rows[1].words[0].x == 0 && rows[1].width == 5);
+		auto chinese = rows_of(nc::to_utf8(nc::spaced(nc::from_utf8("我们一起看直播"))), 5);
+		CHECK(chinese.size() == 2 && chinese[0].key == "我们一起看" && chinese[1].key == "直播");
 	}
 	{ // rows of at most a width, measured in characters here
 		WordTracker w;

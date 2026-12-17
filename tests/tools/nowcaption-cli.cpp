@@ -17,6 +17,7 @@
 //   nowcaption-cli packs MODELS_DIR
 //       Lists the installed languages.
 #include "engine/captioner.h"
+#include "engine/words.h"
 #include "packs/catalogue.h"
 #include "packs/download.h"
 #include "packs/install.h"
@@ -193,8 +194,8 @@ static int run(int argc, char **argv)
 	std::vector<std::pair<double, std::string>> lines;
 	Captioner cap(
 		m.rec.get(), m.punct.get(), m.cased, [&](const u32 &p) { passages.push_back(to_utf8(p)); },
-		[&](double ts, const u32 &text) { lines.emplace_back(ts, to_utf8(text)); }, [&] { return clock; },
-		true);
+		[&](double ts, const u32 &text) { lines.emplace_back(ts, to_utf8(text)); }, [&] { return clock; }, true,
+		tight(m.language));
 	cap.set_fixes(words);
 	std::clock_t c0 = std::clock();
 	size_t fed = 0;
@@ -342,7 +343,8 @@ static int replay(int argc, char **argv)
 				passages.push_back(to_utf8(t));
 				passage_at.push_back(log.pos);
 			},
-			[&](double ts, const u32 &t) { lines.emplace_back(ts, to_utf8(t)); }, [&] { return clock; });
+			[&](double ts, const u32 &t) { lines.emplace_back(ts, to_utf8(t)); }, [&] { return clock; },
+			false, rec.get("tight") ? rec.get("tight")->b : tight(rec.string_or("language")));
 		std::vector<WordFixes::Fix> words;
 		const Json *w = rec.get("words");
 		for (size_t i = 0; w && w->type == Json::Array && i < w->arr.size(); i++)
@@ -421,7 +423,7 @@ static int wav(int argc, char **argv)
 	Captioner cap(
 		m.rec.get(), m.punct.get(), m.cased, nullptr,
 		[&](double ts, const u32 &text) { printf("[%7.2f] %s\n", ts, to_utf8(text).c_str()); },
-		[&] { return clock; });
+		[&] { return clock; }, false, tight(m.language));
 	cap.set_fixes(words);
 	for (size_t i = 0; i < audio.size(); i += 640) {
 		clock = (double)i / 16000;

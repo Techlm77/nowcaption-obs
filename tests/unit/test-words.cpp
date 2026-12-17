@@ -179,6 +179,29 @@ int main()
 			all += l;
 		CHECK_EQ(all, "今日は、いい天気ですね。人々がコーヒーを飲む？");
 	}
+	{ // Japanese lines run Latin words and digits on with the characters around them (tight), as people write it;
+		// without tight (Chinese), a space either side
+		for (bool tight : {true, false}) {
+			std::vector<std::string> updates, lines;
+			ScriptRecognizer rec({"10月1日に", "Tシャツを", "YouTubeで", "買った", "。"});
+			Captioner cap(
+				&rec, nullptr, true, [&](const u32 &t) { updates.push_back(to_utf8(t)); },
+				[&](double, const u32 &t) { lines.push_back(to_utf8(t)); }, nullptr, true, tight);
+			std::vector<int16_t> sound(1600, 1000), quiet(1600, 0);
+			for (int i = 0; i < 5; i++)
+				cap.feed(sound.data(), sound.size());
+			for (int i = 0; i < 12; i++)
+				cap.feed(quiet.data(), quiet.size());
+			cap.finish();
+			std::string all;
+			for (auto &l : lines)
+				all += l;
+			CHECK_EQ(all, tight ? "10月1日にTシャツをYouTubeで買った。"
+					    : "10 月 1 日に T シャツを YouTube で買った。");
+			CHECK_EQ(to_utf8(cap.raw_text()), tight ? "10月1日にTシャツをYouTubeで買った。"
+								: "10 月 1 日に T シャツを YouTube で買った。");
+		}
+	}
 	{ // the demo video's captions: "Mac, OS" and "Obstudio" (and OBS in lower case) written right
 		std::vector<WordFixes::Fix> demo = {{"mac os", "macOS"}, {"obstudio", "OBS Studio"}, {"", "OBS"}};
 		WordFixes f(demo);

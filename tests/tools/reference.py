@@ -70,8 +70,10 @@ def main():
         cased = False
     passages = []
     fixes = words.WordFixes(words.load_words(words_file)) if words_file else words.WordFixes()
+    # Japanese runs Latin words on (words.tight, the app's worker passes it; older apps have neither)
+    tight = {'tight': bool(pack_folder) and words.tight(language)} if hasattr(words, 'tight') else {}
     cap = engine.Captioner(rec, punct, on_update=passages.append, keep_raw=True, cased=cased, fixes=fixes,
-                           store=engine.TranscriptStore(tempfile.mkdtemp(prefix='nc-store-', dir=base)))
+                           store=engine.TranscriptStore(tempfile.mkdtemp(prefix='nc-store-', dir=base)), **tight)
 
     meta = json.loads((set_dir / 'items.json').read_text())
     pieces, clips, at = [np.zeros(meta.get('lead', 0), np.int16)], [], meta.get('lead', 0)

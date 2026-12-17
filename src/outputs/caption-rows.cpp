@@ -14,6 +14,7 @@ std::optional<std::string> CaptionRows::due(double now)
 {
 	if (now - last_sent_ < options_.min_interval_s)
 		return std::nullopt;
+	words_.set_tight(options_.tight);
 	if (dirty_) {
 		words_.update(passage_, changed_);
 		dirty_ = false;

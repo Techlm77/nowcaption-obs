@@ -55,5 +55,24 @@ int main()
 	// a Latin word in Japanese is a word of its own, with a space either side, as in Chinese
 	CHECK_EQ(u8(spaced(U("YouTubeを見る"))), "YouTube を 見 る");
 	CHECK_EQ(u8(unspaced(U("YouTube を 見 る"))), "YouTube を見る");
+	// ...but Japanese itself runs Latin letters and digits on with its characters (tight); Chinese keeps its space,
+	// and two Latin words keep theirs
+	CHECK(tight("ja") && !tight("zh") && !tight("en") && !tight(""));
+	CHECK_EQ(u8(gap(U("10"), U("月"), true)), "");
+	CHECK_EQ(u8(gap(U("月"), U("1"), true)), "");
+	CHECK_EQ(u8(gap(U("看"), U("YouTube"), false)), " ");
+	CHECK_EQ(u8(gap(U("Windows"), U("11"), true)), " ");
+	for (const char *ja : {"10月1日にTシャツを買った。", "OKです", "YouTubeの動画", "Windows 11を使う。", "人々",
+			       "「コーヒー」をiPhoneで"}) {
+		CHECK_EQ(u8(unspaced(spaced(U(ja)), true)), ja);
+		CHECK(units(joined(units(U(ja)), true)) == units(U(ja))); // the same words back
+	}
+	CHECK_EQ(u8(unspaced(spaced(U("10月1日にTシャツ")))), "10 月 1 日に T シャツ"); // not tight: as Chinese
+	CHECK_EQ(u8(unspaced(U("看 YouTube 视 频\n好 吗"), false)), "看 YouTube 视频\n好吗");
+	// a small kana or ー never starts a Japanese row
+	for (char32_t c : std::u32string_view(U"ぁっゃゅょァッャュョヵヶーㇰㇿ"))
+		CHECK(non_starter(c));
+	for (char32_t c : std::u32string_view(U"あカ日、。Aa"))
+		CHECK(!non_starter(c));
 	return check_report("text");
 }

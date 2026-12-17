@@ -6,6 +6,7 @@
 #include "obs/plugin.h"
 
 #include "audio/caption-worker.h"
+#include "engine/words.h"
 #include "outputs/caption-feed.h"
 #include "outputs/live.h"
 #include "outputs/profanity.h"
@@ -160,6 +161,7 @@ public:
 			o.rows = s.text_rows;
 			o.columns = s.text_columns;
 			o.uppercase = s.text_uppercase;
+			o.tight = nc::tight(s.language);
 			o.clear_after_s = s.clear_after_s;
 			text_.configure(s.text_source, o);
 			stream_.configure(s.stream_captions, s.language, s.clear_after_s);

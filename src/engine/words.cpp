@@ -45,7 +45,12 @@ static bool latin(char32_t c)
 	return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }
 
-u32 gap(const u32 &a, const u32 &b)
+bool tight(const std::string &language)
+{
+	return language == "ja";
+}
+
+u32 gap(const u32 &a, const u32 &b, bool tight)
 {
 	if (a.empty() || b.empty())
 		return U" ";
@@ -53,23 +58,28 @@ u32 gap(const u32 &a, const u32 &b)
 	if (!boundary(x, y))
 		return U" ";
 	if ((is_cjk(x) && latin(y)) || (latin(x) && is_cjk(y)))
-		return U" ";
+		return tight ? U"" : U" ";
 	return U"";
 }
 
-u32 joined(const std::vector<u32> &words)
+u32 joined(const std::vector<u32> &words, bool tight)
 {
 	if (words.empty())
 		return U"";
 	u32 out = words[0];
 	for (size_t i = 1; i < words.size(); i++) {
-		out += gap(words[i - 1], words[i]);
+		out += gap(words[i - 1], words[i], tight);
 		out += words[i];
 	}
 	return out;
 }
 
-u32 unspaced(const u32 &text)
+bool non_starter(char32_t c)
+{
+	return in_set(U"ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶー", c) || (c >= 0x31F0 && c <= 0x31FF);
+}
+
+u32 unspaced(const u32 &text, bool tight)
 {
 	if (!has_cjk(text))
 		return text;
@@ -78,7 +88,7 @@ u32 unspaced(const u32 &text)
 	while (true) {
 		size_t nl = text.find(U'\n', start);
 		u32 line = text.substr(start, nl == u32::npos ? u32::npos : nl - start);
-		out += joined(split(line));
+		out += joined(split(line), tight);
 		if (nl == u32::npos)
 			break;
 		out.push_back(U'\n');

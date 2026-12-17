@@ -1,6 +1,8 @@
 // NowCaption for OBS: the thread a NowCaption filter captions on (see caption-worker.h).
 #include "audio/caption-worker.h"
 
+#include "engine/words.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -85,7 +87,8 @@ void CaptionWorker::load(const std::string &language)
 				sink_.on_passage(p, clock_());
 			}
 		},
-		[this](double start, const u32 &text) { sink_.on_line(start, to_utf8(text)); }, clock_);
+		[this](double start, const u32 &text) { sink_.on_line(start, to_utf8(text)); }, clock_, false,
+		tight(language)); // Japanese: lines with no space around a Latin word
 	captioner_->set_fixes(active_fixes_);
 	sink_.on_status(WorkerStatus::Ready, language);
 }

@@ -61,9 +61,10 @@ public:
 	using ClockFn = std::function<double()>;                           // seconds, for line times
 
 	// punctuation: nullptr for sentence case only. cased: the model writes its own capitals and
-	// punctuation (a language pack's). keep_raw: keep the raw text, for raw_text().
+	// punctuation (a language pack's). keep_raw: keep the raw text, for raw_text(). tight: its language runs Latin
+	// words on with its own characters (Japanese, words.h tight()): lines and raw text have no space around them.
 	Captioner(Recognizer *rec, Punctuation *punct, bool cased, UpdateFn on_update = nullptr,
-		  LineFn on_line = nullptr, ClockFn clock = nullptr, bool keep_raw = false);
+		  LineFn on_line = nullptr, ClockFn clock = nullptr, bool keep_raw = false, bool tight = false);
 
 	void feed(const int16_t *pcm, size_t n); // 16 kHz mono
 	void flush();
@@ -124,6 +125,7 @@ private:
 	std::optional<Key> live_input_;
 	bool live_exact_ = true;
 	bool keep_raw_;
+	bool tight_;
 	std::vector<u32> raw_;
 	std::unique_ptr<Stream> stream_;
 	bool primed_ = false;
