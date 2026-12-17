@@ -82,6 +82,10 @@ void CaptionSource::tick()
 	double now = now_seconds();
 	auto feed = feeds::find(settings_.audio_source);
 	CaptionSnapshot snap = feed ? feed->snapshot() : CaptionSnapshot();
+	if (feed && !snap.language.empty() && snap.language != renderer_.language()) {
+		renderer_.set_language(snap.language); // Japanese captions take a Japanese font
+		redraw_ = true;
+	}
 	if (feed && snap.version != feed_version_) {
 		if (words_.update(snap.passage, now)) {
 			words_version_++;

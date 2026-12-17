@@ -22,4 +22,13 @@ const char *default_font_family();
 // Japanese or Traditional Chinese one for some and another for the next (seen on Windows 11).
 std::vector<std::string> chinese_font_families();
 
+// The system's own Japanese fonts, in the order to try: Japanese and Chinese share most of their characters (kanji),
+// but draw many of them differently, so Japanese captions take them from a Japanese font.
+std::vector<std::string> japanese_font_families();
+
+// The fonts to try, in order, for the characters the chosen font lacks, in captions of a language ("ja", "zh"...):
+// Japanese fonts first for Japanese, then the Simplified Chinese ones (for every language, as before, and for a
+// Japanese caption on a system without a Japanese font).
+std::vector<std::string> fallback_font_families(const std::string &language);
+
 } // namespace platform

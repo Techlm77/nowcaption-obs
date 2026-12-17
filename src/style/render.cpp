@@ -30,9 +30,10 @@ void CaptionRenderer::set_style(const CaptionStyle &style)
 	style_ = style;
 	QString family =
 		QString::fromStdString(style.font_family.empty() ? platform::default_font_family() : style.font_family);
-	// the chosen font first, then a Simplified Chinese one for the characters it lacks (see platform.h)
+	// the chosen font first, then for the characters it lacks a Japanese font (Japanese captions) or a Simplified
+	// Chinese one (see platform.h)
 	QStringList families{family};
-	for (const std::string &f : platform::chinese_font_families())
+	for (const std::string &f : platform::fallback_font_families(language_))
 		families << QString::fromStdString(f);
 	font_ = QFont();
 	font_.setFamilies(families);
@@ -52,6 +53,16 @@ void CaptionRenderer::set_style(const CaptionStyle &style)
 	sprites_.clear();
 	laid_version_ = (uint64_t)-1; // lay the rows out again with the new font
 	glide_.reset();
+}
+
+void CaptionRenderer::set_language(const std::string &language)
+{
+	if (language == language_)
+		return;
+	bool fonts_change = platform::fallback_font_families(language) != platform::fallback_font_families(language_);
+	language_ = language;
+	if (fonts_change)
+		set_style(style_);
 }
 
 int CaptionRenderer::margin() const

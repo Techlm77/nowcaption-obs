@@ -2,6 +2,7 @@
 #include "platform/platform.h"
 
 #include <cstring>
+#include <utility>
 
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
@@ -78,6 +79,27 @@ std::vector<std::string> chinese_font_families()
 #else
 	return {"Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", "WenQuanYi Micro Hei", "Droid Sans Fallback"};
 #endif
+}
+
+std::vector<std::string> japanese_font_families()
+{
+#if defined(_WIN32)
+	return {"Yu Gothic UI", "Yu Gothic", "Meiryo", "MS Gothic"};
+#elif defined(__APPLE__)
+	return {"Hiragino Sans", "Hiragino Kaku Gothic ProN"};
+#else
+	return {"Noto Sans CJK JP", "Source Han Sans JP", "Noto Sans JP", "IPAGothic", "TakaoGothic", "VL Gothic"};
+#endif
+}
+
+std::vector<std::string> fallback_font_families(const std::string &language)
+{
+	std::vector<std::string> out;
+	if (language == "ja")
+		out = japanese_font_families();
+	for (std::string &f : chinese_font_families())
+		out.push_back(std::move(f));
+	return out;
 }
 
 } // namespace platform

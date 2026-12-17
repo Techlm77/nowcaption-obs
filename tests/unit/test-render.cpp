@@ -3,6 +3,7 @@
 #include "check.h"
 #include "style/render.h"
 
+#include "engine/words.h"
 #include "platform/platform.h"
 
 #include <QDir>
@@ -95,6 +96,43 @@ int main(int argc, char **argv)
 	} else {
 		printf("(no %s here: the Chinese fallback font is not compared)\n", sc.c_str());
 	}
+	// Japanese: a Japanese font for what the chosen font lacks, so the kanji Chinese shares take their Japanese
+	// shapes; then the Simplified Chinese fonts, as for every other language
+	r.set_language("ja");
+	QStringList families = r.font().families();
+	CHECK(families.size() > 2 && families[1].toStdString() == platform::japanese_font_families()[0]);
+	CHECK(families.back().toStdString() == platform::chinese_font_families().back());
+	// as the filter gives a passage: a word for each character
+	std::string passage =
+		nc::to_utf8(nc::spaced(nc::from_utf8("今日は、いい天気ですね。人々がコーヒーを飲みに行きます！")));
+	r.render(words(passage.c_str()), 4, 10.0, 1.0, img);
+	img.save(out + "/japanese.png");
+	CHECK(count_pixels(img, [](QRgb p) { return qRed(p) > 240 && qAlpha(p) > 240; }) > 200);
+	std::string jp = platform::japanese_font_families()[0];
+	if (QFontDatabase::hasFamily(QString::fromStdString(jp))) {
+		QString ja = QString::fromUtf8("直角の骨を今日は化けるコーヒー、人々");
+		QFont direct(QString::fromStdString(jp)), chinese(QString::fromStdString(sc));
+		direct.setPixelSize(r.font().pixelSize());
+		chinese.setPixelSize(r.font().pixelSize());
+		QPainterPath fallback, chosen, zh_shapes;
+		fallback.addText(0, 0, r.font(), ja);
+		chosen.addText(0, 0, direct, ja);
+		zh_shapes.addText(0, 0, chinese, ja);
+		CHECK(fallback == chosen); // every character's outline is the Japanese font's
+		// and not the Chinese font's: 直, 角, 骨, 今 and 化 are drawn differently there
+		if (QFontDatabase::hasFamily(QString::fromStdString(sc)))
+			CHECK(fallback != zh_shapes);
+	} else {
+		printf("(no %s here: the Japanese fallback font is not compared)\n", jp.c_str());
+	}
+	r.set_language("zh"); // back: the Simplified Chinese fonts first
+	CHECK(r.font().families()[1].toStdString() == platform::chinese_font_families()[0]);
+	r.set_language("en");
+	CHECK(r.font().families()[1].toStdString() == platform::chinese_font_families()[0]);
+	CHECK(platform::fallback_font_families("es") == platform::chinese_font_families());
+	CHECK(platform::fallback_font_families("ja").size() ==
+	      platform::japanese_font_families().size() + platform::chinese_font_families().size());
+
 	bool moving = r.render(words("fading in", 10.0), 3, 10.06, 1.0, img);
 	CHECK(moving); // still fading
 	CHECK(!r.render(words("fading in", 10.0), 3, 11.0, 1.0, img));

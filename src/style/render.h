@@ -27,6 +27,10 @@ class CaptionRenderer {
 public:
 	void set_style(const CaptionStyle &style);
 	const CaptionStyle &style() const { return style_; }
+	// The captions' language ("ja", "zh"...): it picks the fonts for characters the chosen font lacks (Japanese
+	// ones for Japanese, see platform.h). Nothing changes while it stays the same.
+	void set_language(const std::string &language);
+	const std::string &language() const { return language_; }
 	const QFont &font() const { return font_; }
 
 	// Draw the words as of now into out (opacity: the whole caption's, for fading in and out). version: grows
@@ -47,6 +51,7 @@ private:
 	int margin() const;
 
 	CaptionStyle style_;
+	std::string language_;
 	QFont font_;
 	double ascent_ = 0, line_height_ = 0, pitch_ = 0, space_ = 0;
 	std::unordered_map<std::string, double> widths_;
