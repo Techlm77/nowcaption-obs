@@ -7,13 +7,18 @@ each against the clips' references, and how far the two are from each other.
 PY.json from tests/reference.py, CPP.json from `nowcaption-cli run`, on the same set. Each caption line goes
 with the clip it started in (line times are the audio clock). Words are compared lowercased without
 punctuation (the 1.2.5 check kit's form, nowcaption-beam-eval/scripts/score.py); Chinese by characters,
-without punctuation. Prints: word (or character) error rate of each against the references, the error rate
+without punctuation; Japanese (references with kana) by characters as its pack's results count them
+(japanese_text.py). Prints: word (or character) error rate of each against the references, the error rate
 of the C++ captions against the Python ones, how many lines and caption updates are identical.
 """
 import json
 import re
 import sys
 import unicodedata
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from japanese_text import is_japanese, units as japanese_units  # noqa: E402
 
 CJK = re.compile('[぀-ヿ㐀-䶿一-鿿豈-﫿\U00020000-\U0003134f]')
 
@@ -24,6 +29,8 @@ def words(text):
 
 
 def units(text, zh):
+    if zh == 'ja':
+        return japanese_units(text)
     if not zh:
         return words(text)
     out = []
@@ -57,6 +64,8 @@ def per_clip(res):
 def main():
     py, cpp = (json.load(open(p, encoding='utf-8')) for p in sys.argv[1:3])
     zh = any(CJK.search(c['ref']) for c in py['clips'][:5])
+    if any(is_japanese(c['ref']) for c in py['clips'][:5]):
+        zh = 'ja'
     refs = [c['ref'] for c in py['clips']]
     assert refs == [c['ref'] for c in cpp['clips']], 'not the same clips'
     hyp_py, hyp_cpp = per_clip(py), per_clip(cpp)

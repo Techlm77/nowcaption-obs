@@ -4,13 +4,16 @@ subtitle file beside the recording has the speech's words (word error rate again
 recording and screenshots exist. Prints a summary; exits non-zero if something is missing.
 
     python3 -I check.py OUT_DIR REFS.json [LANGUAGE]
-Chinese is scored by characters.
+Chinese and Japanese are scored by characters (Japanese as its pack's results count them: tools/japanese_text.py).
 """
 import json
 import re
 import sys
 import unicodedata
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
+from japanese_text import units as japanese_units  # noqa: E402
 
 
 CJK = re.compile('[぀-ヿ㐀-䶿一-鿿豈-﫿]')
@@ -37,7 +40,9 @@ def edits(ref, hyp):
 def main():
     out, refs = Path(sys.argv[1]), json.loads(Path(sys.argv[2]).read_text())
     language = sys.argv[3] if len(sys.argv) > 3 else 'en'
-    names = {'en': 'English', 'zh': 'Chinese', 'es': 'Spanish', 'de': 'German', 'fr': 'French', 'fa': 'Persian'}
+    names = {'en': 'English', 'zh': 'Chinese', 'es': 'Spanish', 'de': 'German', 'fr': 'French', 'fa': 'Persian',
+             'ja': 'Japanese'}
+    count = japanese_units if language == 'ja' else words
     log = (out / 'obs-log.txt').read_text(errors='replace') if (out / 'obs-log.txt').exists() else ''
     ok = True
 
@@ -57,10 +62,10 @@ def main():
     if srts:
         srt = srts[0].read_text()
         cues = [c for c in srt.strip().split('\n\n') if c.strip()]
-        hyp = words(' '.join(' '.join(c.split('\n')[2:]) for c in cues))
-        ref = words(' '.join(refs))
+        hyp = count(' '.join(' '.join(c.split('\n')[2:]) for c in cues))
+        ref = count(' '.join(refs))
         wer = 100 * edits(ref, hyp) / max(1, len(ref))
-        unit = 'character' if language == 'zh' else 'word'
+        unit = 'character' if language in ('zh', 'ja') else 'word'
         print(f'     {len(cues)} cues; {unit} error rate against the references {wer:.1f}% ({len(ref)} {unit}s)')
         check(wer < 25, 'the subtitles have the speech\'s words')
     check((out / 'recording.mkv').exists(), 'the recording')
