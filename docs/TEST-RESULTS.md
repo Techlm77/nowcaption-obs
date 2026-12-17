@@ -1,9 +1,9 @@
-# Test results (versions 0.1.0 to 0.1.3)
+# Test results (versions 0.1.0 to 0.1.4)
 
 How the plugin was checked before its releases, and how to run each check again. Persian, new in 0.1.1, has
 [its own section](#persian-written-right-to-left-011), as do word fixes, the profanity filter and the font fix of
 0.1.2 ([below](#word-fixes-profanity-filter-and-fonts-012)), and Japanese, new in 0.1.3
-([below](#japanese-013)).
+([below](#japanese-013)), with its spacing and line breaks of 0.1.4 ([below](#japanese-spacing-and-line-breaks-014)).
 
 ## The engine against the desktop app
 
@@ -415,6 +415,28 @@ of Japanese speech (three FLEURS sentences and two of the YouTube test clips): t
 NowCaption Captions source and the Text (FreeType 2) source both show the captions.
 
 ![Japanese in OBS on Linux: the Text (FreeType 2) source above, the NowCaption Captions source below](images/obs-headless-japanese.png)
+
+## Japanese spacing and line breaks (0.1.4)
+
+Japanese is written with no space between its characters and Latin letters or digits ("10月1日", "Tシャツ", "OKです",
+"YouTubeの動画"), where Chinese keeps one ("看 YouTube 视频"); two Latin words keep theirs. As the desktop app does
+it (`words.py`, `tight`), the plugin's lines, subtitle files, caption source and Text source rows now do the same for
+Japanese (`test-text`, `test-words`, `test-style`, `test-outputs`), and a row never starts with a small kana or ー
+(`test-style`, `test-outputs`): it breaks before the character in front of it, as the app's rows and NowCaption
+Web's strict line breaking do.
+
+Against the app's engine with the same change, on the same clips as for 0.1.3 (the replay takes the setting from the
+app's recording):
+
+| Clips | Measure | Desktop app | Plugin | Replay | Same library: identical |
+|---|---|---|---|---|---|
+| YouTube, 400 clips (64 min) | CER | 6.62% | 6.67% | PASS: 300,308 calls, 18,412 updates, 552 lines | 400 / 400 |
+| FLEURS, 40 clips | CER | 15.67% | 15.81% | PASS: 41,489 calls, 1,794 updates, 48 lines | 40 / 40 |
+
+The error rates are as in 0.1.3 (spaces count for nothing); 138 of the lines made final run a Latin word or a number
+on with Japanese characters, and none has a space there. Every other language's rows are laid out as before: the
+rows of the caption source and of a Text source now share one function (`style/layout` `break_rows`), which breaks
+exactly where the two did unless a row would start with a small kana or ー.
 
 ## Not checked yet
 
