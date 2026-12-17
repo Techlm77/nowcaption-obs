@@ -34,9 +34,9 @@ NowCaption pro OBS funguje ve Windows, macOS a Linuxu, s OBS Studiem 31 nebo nov
 - **Opravy slov a filtr vulgarismů.** Opravte jména a slova, která model řeči slyší špatně, například
   obstudio → OBS Studio, nebo určete, jak se slovo píše, například OBS; a pokud chcete, vulgarismy
   maskujte, skryjte nebo odstraňte.
-- **21 jazyků.** Angličtina a dále čínština (普通话), chorvatština (Hrvatski), čeština, dánština (Dansk), nizozemština
-  (Nederlands), finština (Suomi), francouzština (Français), němčina (Deutsch), řečtina (Ελληνικά), maďarština
-  (Magyar), italština (Italiano), perština (فارسی), polština (Polski), portugalština (Português), rumunština
+- **22 jazyků.** Angličtina a dále čínština (普通话), chorvatština (Hrvatski), čeština, dánština (Dansk), nizozemština
+  (Nederlands), finština (Suomi), francouzština (Français), němčina (Deutsch), řečtina (Ελληνικά), maďarština (Magyar),
+  italština (Italiano), japonština (日本語), perština (فارسی), polština (Polski), portugalština (Português), rumunština
   (Română), ruština (Русский), slovenština (Slovenčina), španělština (Español), švédština (Svenska) a ukrajinština
   (Українська). Každý jazyk se stáhne jednou, když si ho vyberete (asi 120 MB; čínština 166 MB), a zůstane ve vašem
   počítači.

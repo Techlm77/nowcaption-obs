@@ -59,19 +59,19 @@ flowchart TB
 
 | Path | What it does |
 |---|---|
-| `src/platform/platform.{h,cpp}` | Everything that differs by OS: opening files by UTF-8 path, short (8.3) paths for sherpa-onnx on Windows, the default font. The only `#ifdef _WIN32` / `__APPLE__` code. |
+| `src/platform/platform.{h,cpp}` | Everything that differs by OS: opening files by UTF-8 path, short (8.3) paths for sherpa-onnx on Windows, the default font, the fonts for characters it lacks (Japanese ones for Japanese, then Simplified Chinese). The only `#ifdef _WIN32` / `__APPLE__` code. |
 | `src/util/files.*` | Read and atomically replace files by UTF-8 path. |
 | `src/util/json.*` | A small strict JSON reader (catalogue, manifests, test clip lists). |
 | `src/engine/text.*` | Python's string rules the port needs (split, strip, isalnum, case) on UTF-32 text, so character offsets match the desktop app. |
 | `src/engine/word-fixes.*` | The user's word fixes (the app's `WordFixes`): what the model mishears, fixed before punctuation; the user's spelling after it; the fixes as the filter keeps them. |
-| `src/engine/words.*` | Chinese as one word per character (`spaced`) and back (`unspaced`): the desktop app's `words.py`. |
+| `src/engine/words.*` | Chinese and Japanese as one word per character (`spaced`) and back (`unspaced`): the desktop app's `words.py`. |
 | `src/engine/tokens.*` | The recogniser's text from its tokens, dropping a word repeated on one frame (`tokens.py`). |
 | `src/engine/steady.*` | Beam-search text held steady once shown for 0.5 s (`steady.py`). |
 | `src/engine/recognizer.h`, `sherpa.cpp` | The speech model and punctuation model behind small interfaces; `sherpa.cpp` is the only file that calls sherpa-onnx. |
 | `src/engine/captioner.{h,cpp}` | Audio → lines: warm-up, decoding, line ends at pauses, restart after digital silence (`captioner.py`). |
 | `src/engine/captioner-lines.cpp` | Lines → the caption passage: punctuation of the live lines, frozen older lines, growing words. |
 | `src/engine/captioner-watch.cpp` | The overlap fix (`unstick`): a fresh stream when the model stops hearing a voice. |
-| `src/packs/catalogue.*` | The list of downloadable languages (`languages-3.json`), checked as the app checks it. |
+| `src/packs/catalogue.*` | The list of downloadable languages (`languages-4.json`), checked as the app checks it. |
 | `src/packs/manifest.*` | A pack's `manifest.json`, installed packs, which are complete. |
 | `src/packs/names.*` | Shared checks: plain file names, pack ids, SHA-256 strings. |
 | `src/packs/models.*` | Each language's model files and decoding (English files and their SHA-256s, Chinese beam search and hot words). |
@@ -98,7 +98,7 @@ flowchart TB
 | `src/style/layout.*` | Rows of at most a width, from a measuring function. |
 | `src/style/bidi.*`, `bidi-table.h` | A passage written right to left (Persian): each row placed from the right, Latin words kept in their order (the app's rule); each character's direction from Unicode's data (`tests/tools/bidi_table.py`). |
 | `src/style/motion.*` | Easing, word fade, rows gliding up (the app's timings). |
-| `src/style/render.*`, `blur.*` | Qt drawing: box, words as cached sprites with outline and blurred shadow. |
+| `src/style/render.*`, `blur.*` | Qt drawing: box, words as cached sprites with outline and blurred shadow; the fonts for the captions' language (`set_language`). |
 | `src/ui/filter-properties.*` | The filter's settings in OBS (language, download, Text source, stream captions, subtitles). |
 | `src/ui/source-properties.*` | The caption source's settings (captions from, font, colours, outline, shadow, box, layout, motion). |
 | `src/ui/status-text.*` | States in the user's words (from `data/locale/en-US.ini`). |
@@ -144,7 +144,8 @@ The results of every check so far are in [TEST-RESULTS.md](TEST-RESULTS.md).
 |---|---|---|
 | Wrong or missing words | `engine/captioner*.cpp`, `engine/tokens.cpp`, `packs/models.cpp` (decoding settings); compare with the desktop app | `nowcaption-cli wav FILE.wav`, `run-comparison.sh`, `test-captioner` |
 | Punctuation or capitals odd (English) | `engine/captioner-lines.cpp` (`format`, `punctuated`, `grown`) | `replay_record.py` + `nowcaption-cli replay` |
-| Chinese text jumps or has spaces | `engine/steady.cpp`, `engine/words.cpp` | `test-tokens-steady`, `test-text`, zh replay |
+| Chinese or Japanese text jumps or has spaces | `engine/steady.cpp`, `engine/words.cpp` | `test-tokens-steady`, `test-text`, zh and ja replays |
+| Japanese kanji look Chinese, or characters come from mixed fonts | `platform/platform.cpp` (`japanese_font_families`, `fallback_font_families`), `style/render.cpp` (`set_language`), `obs/source.cpp` (the feed's language) | `test-render` (its `japanese.png`) |
 | Captions stop after two people talk at once | `engine/captioner-watch.cpp` | `test-captioner`, the `overlap-en` replay |
 | Captions lag or come in bursts | `audio/caption-worker.cpp` (blocks, silence), `audio/input-buffer.cpp` (skipped sound warning in the OBS log) | `test-caption-worker` |
 | Last words never appear when a video ends | `audio/caption-worker.cpp` (silence fed after `QUIET_AFTER_S`) | `test-caption-worker` |

@@ -35,8 +35,8 @@ NowCaption OBS:lle toimii Windowsissa, macOSissa ja Linuxissa, OBS Studion versi
 - **Sanakorjaukset ja kirosanasuodatin.** Korjaa nimet ja sanat, jotka puhemalli kuulee väärin, esimerkiksi
   obstudio → OBS Studio, tai määrää, miten sana kirjoitetaan, kuten OBS; ja halutessasi kirosanat peitetään,
   piilotetaan tai poistetaan.
-- **21 kieltä.** Englanti sekä kiina (普通话), kroatia (Hrvatski), tšekki (Čeština), tanska (Dansk), hollanti
-  (Nederlands), suomi, ranska (Français), saksa (Deutsch), kreikka (Ελληνικά), unkari (Magyar), italia (Italiano),
+- **22 kieltä.** Englanti sekä kiina (普通话), kroatia (Hrvatski), tšekki (Čeština), tanska (Dansk), hollanti (Nederlands),
+  suomi, ranska (Français), saksa (Deutsch), kreikka (Ελληνικά), unkari (Magyar), italia (Italiano), japani (日本語),
   persia (فارسی), puola (Polski), portugali (Português), romania (Română), venäjä (Русский), slovakki (Slovenčina),
   espanja (Español), ruotsi (Svenska) ja ukraina (Українська). Jokainen kieli ladataan kerran, kun valitset sen (noin
   120 MB; kiina 166 MB), ja se säilyy tietokoneellasi.
