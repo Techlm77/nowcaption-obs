@@ -30,33 +30,48 @@ static std::string manifest(const std::string &id, const std::string &extra = ""
 int main()
 {
 	// The default caption language follows OBS's own language when NowCaption has it.
-	const std::vector<std::string> offered{"en", "es", "zh", "pt", "de", "fa"};
+	const std::vector<std::string> offered{"en", "es", "zh", "pt", "de", "fa", "ja"};
 	CHECK(speech_language_for("es-ES", offered) == "es");
 	CHECK(speech_language_for("zh-CN", offered) == "zh");
 	CHECK(speech_language_for("zh-TW", offered) == "zh");
 	CHECK(speech_language_for("pt-BR", offered) == "pt");
 	CHECK(speech_language_for("de_DE", offered) == "de");
 	CHECK(speech_language_for("en-GB", offered) == "en");
-	CHECK(speech_language_for("ja-JP", offered) == "en"); // not offered yet
+	CHECK(speech_language_for("ja-JP", offered) == "ja");
+	CHECK(speech_language_for("ko-KR", offered) == "en"); // not offered yet
 	CHECK(speech_language_for("", offered) == "en");
 	CHECK(speech_language_for("x1-YY", offered) == "en");
 	CHECK(speech_language_for("ES-es", offered) == "es");
 	CHECK(speech_language_for("fa-IR", offered) == "fa");
 
-	// the catalogue that comes with the plugin (format 3, with the languages written right to left): English is
-	// built in, these 20 are packs
+	// the catalogue that comes with the plugin (format 4: with the languages written right to left, and Japanese):
+	// English is built in, these 21 are packs
 	std::string data, err;
 	CHECK(read_file("data/languages.json", data, 1 << 20));
 	Catalogue c;
 	CHECK(parse_catalogue(data, c, &err));
-	CHECK(c.offers.size() == 20);
+	CHECK(c.offers.size() == 21);
 	CHECK(c.offers.count("zh") && c.offers["zh"].id == "nowcaption-zh-v3");
 	CHECK(c.offers.count("fa") && c.offers["fa"].id == "nowcaption-fa-v1");
 	CHECK_EQ(language_title(c.offers["fa"].name, c.offers["fa"].native), "Persian (فارسی)");
+	CHECK(c.offers.count("ja") && c.offers["ja"].id == "nowcaption-ja-v1" && c.offers["ja"].cer_youtube > 0);
+	CHECK_EQ(language_title(c.offers["ja"].name, c.offers["ja"].native), "Japanese (日本語)");
 	CHECK_EQ(language_title("Chinese (Mandarin)", "普通话"), "Chinese (普通话)");
 	CHECK_EQ(language_title("French", "Français"), "French (Français)");
-	CHECK(parse_catalogue("{\"catalogue\": 2, \"packs\": []}", c, &err));  // an older format
-	CHECK(!parse_catalogue("{\"catalogue\": 4, \"packs\": []}", c, &err)); // a newer one
+	for (int older = 1; older <= 3; older++) // older formats are still read
+		CHECK(parse_catalogue("{\"catalogue\": " + std::to_string(older) + ", \"packs\": []}", c, &err));
+	CHECK(!parse_catalogue("{\"catalogue\": 5, \"packs\": []}", c, &err)); // a newer one
+	// a format 3 list (what 0.1.1 and 0.1.2 read) has everything but Japanese, and is read as before
+	std::string three = data;
+	size_t ja = three.find("  {\n   \"id\": \"nowcaption-ja-v1\"");
+	CHECK(ja != std::string::npos);
+	if (ja != std::string::npos) {
+		three.erase(ja, three.find("  {", ja + 3) - ja);
+		const std::string four = "\"catalogue\": 4";
+		three.replace(three.find(four), four.size(), "\"catalogue\": 3");
+		CHECK(parse_catalogue(three, c, &err));
+		CHECK(c.offers.size() == 20 && !c.offers.count("ja") && c.offers.count("fa"));
+	}
 	CHECK(!parse_catalogue("[]", c, &err));
 	// a bad entry is left out, the others kept: never a file name with a path in it
 	std::string bad = "{\"catalogue\": 2, \"packs\": [{\"id\": \"nowcaption-xx-v1\", \"language\": \"xx\","
@@ -84,6 +99,12 @@ int main()
 
 	// how each language decodes (the desktop app's models.py)
 	CHECK(beam_paths("zh") == 2 && beam_paths("en") == 1 && beam_paths("es") == 1);
+	CHECK(beam_paths("ja") == 1); // Japanese: greedy, no word list
+	CHECK(parse_manifest(manifest("nowcaption-ja-v1"), "nowcaption-ja-v1", p, &err) && p.hotwords.empty());
+	p.folder = "/x/nowcaption-ja-v1";
+	p.language = "ja";
+	ModelFiles ja_model = pack_model(p);
+	CHECK(ja_model.paths == 1 && ja_model.hotwords.empty());
 	p.folder = "/x/nowcaption-zh-v1";
 	p.language = "zh";
 	p.hotwords = "hotwords.txt";

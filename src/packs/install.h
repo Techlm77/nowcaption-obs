@@ -22,7 +22,7 @@
 namespace nc {
 
 extern const char *PACKS_BASE_URL; // the NowCaption app's language-packs release
-extern const char *CATALOGUE_FILE; // languages-3.json: see packs/catalogue.cpp
+extern const char *CATALOGUE_FILE; // languages-4.json: see packs/catalogue.cpp
 
 struct InstallCallbacks {
 	std::function<void(const char *stage, double fraction)> progress; // stage: "download" or "install"
