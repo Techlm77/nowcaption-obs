@@ -17,7 +17,15 @@ set(CPACK_PACKAGE_VERSION "${CMAKE_PROJECT_VERSION}")
 set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}-${CMAKE_C_LIBRARY_ARCHITECTURE}")
 
 set(CPACK_GENERATOR "DEB")
-set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+# The dependencies are written out, not worked out by dpkg-shlibdeps on the build machine (Ubuntu 24.04): its names
+# exist only there. Ubuntu 26.04 ships Qt's GUI library as libqt6gui6 (24.04: libqt6gui6t64), and Debian and Ubuntu
+# renamed libraries around the 64-bit time_t change, so each library lists both names. This is what dpkg-shlibdeps
+# found for the plugin on 24.04, with the other names added; the in-OBS test on Ubuntu 26.04 checks it installs.
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS OFF)
+set(
+  CPACK_DEBIAN_PACKAGE_DEPENDS
+  "libc6 (>= 2.38), libcurl4t64 (>= 7.16.2) | libcurl4 (>= 7.16.2), libgcc-s1 (>= 4.0), libqt6core6t64 (>= 6.4.0) | libqt6core6 (>= 6.4.0), libqt6gui6t64 (>= 6.1.2) | libqt6gui6 (>= 6.1.2), libstdc++6 (>= 12), obs-studio, zlib1g (>= 1:1.1.4)"
+)
 # With SHERPA_ONNX_STATIC off, sherpa-onnx's libraries are the plugin's own, in a folder of its own (see CMakeLists.txt)
 set(
   CPACK_DEBIAN_PACKAGE_SHLIBDEPS_PRIVATE_DIRS

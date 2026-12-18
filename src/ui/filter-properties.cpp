@@ -168,16 +168,27 @@ void add_text_group(obs_properties_t *props)
 }
 
 // A note when lines of the word fixes cannot be read (they are left out).
-bool words_changed(void *, obs_properties_t *props, obs_property_t *, obs_data_t *settings)
+// The note under Word fixes when some lines can't be read. It is set when the settings open, and is kept up to
+// date while typing without redrawing the settings: OBS redraws them when a modified callback returns true, and a
+// redraw puts the text cursor back at the start of the box, so every key typed after it landed at the start
+// (typing "OB -> OBS" gave "SBO >- BO"). So the note's new state shows the next time the settings open.
+void show_words_note(obs_properties_t *props, const char *words)
 {
 	int bad = 0;
-	nc::parse_word_fixes(obs_data_get_string(settings, S_WORDS), &bad);
+	nc::parse_word_fixes(words ? words : "", &bad);
 	obs_property_t *note = obs_properties_get(props, "words_bad");
+	if (!note)
+		return;
 	char buf[512];
 	snprintf(buf, sizeof(buf), obs_module_text("WordFixes.Bad"), bad);
 	obs_property_set_description(note, buf);
 	obs_property_set_visible(note, bad > 0);
-	return true;
+}
+
+bool words_changed(void *, obs_properties_t *props, obs_property_t *, obs_data_t *settings)
+{
+	show_words_note(props, obs_data_get_string(settings, S_WORDS));
+	return false; // never redraw while typing (see show_words_note)
 }
 
 bool profanity_changed(void *, obs_properties_t *props, obs_property_t *, obs_data_t *settings)
@@ -264,6 +275,12 @@ obs_properties_t *filter_properties(obs_source_t *filter, std::function<std::str
 	});
 	add_language_list(props, c);
 	add_words_group(props);
+	if (obs_source_t *f = obs_weak_source_get_source(c->filter)) {
+		obs_data_t *settings = obs_source_get_settings(f);
+		show_words_note(props, obs_data_get_string(settings, S_WORDS));
+		obs_data_release(settings);
+		obs_source_release(f);
+	}
 	add_text_group(props);
 	add_outputs_group(props);
 	obs_properties_add_text(props, "sources_help", obs_module_text("Filter.SourcesHelp"), OBS_TEXT_INFO);

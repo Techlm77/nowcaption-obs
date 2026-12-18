@@ -169,6 +169,9 @@ jobs:
           echo "5056f517efafcf720047fb3848e5c04398ddbd9caea548f5e2024ed32c97689a  obs.deb" | sha256sum -c
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ./obs.deb xvfb xauth
+      - name: The .deb's dependencies can be installed on Ubuntu 26.04
+        run: |
+          sudo apt-get install --simulate ./package/nowcaption-obs-*-x86_64-linux-gnu.deb
       - name: Install NowCaption for OBS (the user-folder package)
         run: |
           ls -la package
