@@ -149,6 +149,12 @@ int main()
 		std::vector<u32> w = f.spelled(units(from_utf8("nowcaption，好")));
 		CHECK(w.size() == 2 && to_utf8(w[0]) == "NowCaption，" && to_utf8(w[1]) == "好");
 	}
+	{ // a Latin word a language pack writes in capitals is fixed too, also run on with Japanese
+		WordFixes f({{"OB", "OBS"}, {"ナウキャプション", "NowCaption"}});
+		CHECK_EQ(to_utf8(unspaced(f.heard(spaced(from_utf8("ナウキャプションっていうOBのプラグイン"))), true)),
+			 "nowcaptionっていうobsのプラグイン");
+		CHECK_EQ(heard(f, "the OB plugin"), "the obs plugin");
+	}
 	{ // a Japanese fix is found inside running text too, kana and kanji alike
 		WordFixes f({{"てんき", "天気"}, {"", "NowCaption"}});
 		CHECK_EQ(to_utf8(unspaced(f.heard(spaced(from_utf8("今日はいいてんきですね。"))))),

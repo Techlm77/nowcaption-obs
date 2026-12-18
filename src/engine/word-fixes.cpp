@@ -92,10 +92,14 @@ u32 WordFixes::heard(const u32 &input) const
 {
 	u32 raw = input;
 	for (const Swap &s : swaps_) {
-		std::vector<std::pair<size_t, size_t>> found = find_all(raw, s.heard);
+		// Matched without case: the English model writes lower case, but a language pack writes Latin words as
+		// they are ("OB" in Japanese), and the fix's heard words are kept in lower case. lower() keeps one
+		// character per character, so places found in it are the same places in raw.
+		const u32 low = lower(raw);
+		std::vector<std::pair<size_t, size_t>> found = find_all(low, s.heard);
 		if (found.empty())
 			continue;
-		std::vector<std::pair<size_t, size_t>> spans = find_all(raw, s.right);
+		std::vector<std::pair<size_t, size_t>> spans = find_all(low, s.right);
 		u32 out;
 		size_t at = 0;
 		for (const auto &f : found) {
