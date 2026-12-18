@@ -35,15 +35,29 @@ if (( ! (${skips[(Ie)all]} + ${skips[(Ie)deps]}) )) {
     sudo apt-get install ${apt_args} gcc-${${target##*-}//_/-}-linux-gnu g++-${${target##*-}//_/-}-linux-gnu
   }
 
-  sudo add-apt-repository --yes ppa:obsproject/obs-studio
-  sudo apt update
+  # OBS turns away a plugin built against a newer OBS (major.minor) than itself, so the plugin is built against
+  # the oldest OBS it supports, as on Windows and macOS (buildspec.json): OBS 31.1.1's own Ubuntu 24.04 package
+  # (headers and CMake files in /usr/local), not the PPA's newest OBS, which would shut out every older OBS
+  # (0.1.6 was built against the PPA's 32.2 and would not load in Ubuntu 26.04's own OBS 32.1).
+  local obs_deb=OBS-Studio-31.1.1-Ubuntu-24.04-x86_64.deb
+  if [[ ${target##*-} == x86_64 ]] {
+    curl -fsSL --retry 3 -o ${RUNNER_TEMP:-/tmp}/${obs_deb} \
+      https://github.com/obsproject/obs-studio/releases/download/31.1.1/${obs_deb}
+    print "4677b7b6a7f464ccdd6161198bd60a8406169e670107d487cd4261245b3e06e6  ${RUNNER_TEMP:-/tmp}/${obs_deb}" \
+      | sha256sum --check
+    sudo apt update
+    sudo apt-get install ${apt_args} ${RUNNER_TEMP:-/tmp}/${obs_deb}
+  } else {
+    sudo add-apt-repository --yes ppa:obsproject/obs-studio
+    sudo apt update
+    sudo apt-get install ${apt_args} obs-studio
+  }
 
   sudo apt-get install ${apt_args} \
     build-essential \
     libcurl4-openssl-dev \
     libgles2-mesa-dev \
     libsimde-dev \
-    obs-studio \
     zlib1g-dev
 
   local -a _qt_packages=()
