@@ -29,7 +29,7 @@ OBS_LOCALES = set(
 )
 
 # The guides: docs/guide/<code>.md, linked from README.md's "Read this in" line.
-GUIDES = "zh hr cs da nl fi fr de el hu it pl pt ro ru sk es sv uk".split()
+GUIDES = "zh hr cs da nl fi fr de el hu it ja pl pt ro ru sk es sv uk".split()
 
 # Names and terms that stay as they are: if en-US's string has one, the translation must have it too.
 KEEP = [

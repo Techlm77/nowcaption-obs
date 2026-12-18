@@ -11,7 +11,7 @@ on your own channels.
 Read this in: [中文](docs/guide/zh.md) · [Hrvatski](docs/guide/hr.md) · [Čeština](docs/guide/cs.md) ·
 [Dansk](docs/guide/da.md) · [Nederlands](docs/guide/nl.md) · [Suomi](docs/guide/fi.md) ·
 [Français](docs/guide/fr.md) · [Deutsch](docs/guide/de.md) · [Ελληνικά](docs/guide/el.md) ·
-[Magyar](docs/guide/hu.md) · [Italiano](docs/guide/it.md) · [Polski](docs/guide/pl.md) ·
+[Magyar](docs/guide/hu.md) · [Italiano](docs/guide/it.md) · [日本語](docs/guide/ja.md) · [Polski](docs/guide/pl.md) ·
 [Português](docs/guide/pt.md) · [Română](docs/guide/ro.md) · [Русский](docs/guide/ru.md) ·
 [Slovenčina](docs/guide/sk.md) · [Español](docs/guide/es.md) · [Svenska](docs/guide/sv.md) ·
 [Українська](docs/guide/uk.md)
