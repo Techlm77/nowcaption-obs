@@ -21,10 +21,18 @@ set(CPACK_GENERATOR "DEB")
 # exist only there. Ubuntu 26.04 ships Qt's GUI library as libqt6gui6 (24.04: libqt6gui6t64), and Debian and Ubuntu
 # renamed libraries around the 64-bit time_t change, so each library lists both names. This is what dpkg-shlibdeps
 # found for the plugin on 24.04, with the other names added; the in-OBS test on Ubuntu 26.04 checks it installs.
+# OBS turns away a plugin built against a newer OBS (major.minor) than itself, so the package asks for at least the
+# OBS it was built against: apt then says so, instead of installing a plugin an older OBS (Debian 13: 30.2) can't load.
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS OFF)
+find_package(libobs QUIET)
+if(libobs_VERSION MATCHES "^([0-9]+)\\.([0-9]+)")
+  set(_obs_studio_dependency "obs-studio (>= ${CMAKE_MATCH_1}.${CMAKE_MATCH_2})")
+else()
+  set(_obs_studio_dependency "obs-studio")
+endif()
 set(
   CPACK_DEBIAN_PACKAGE_DEPENDS
-  "libc6 (>= 2.38), libcurl4t64 (>= 7.16.2) | libcurl4 (>= 7.16.2), libgcc-s1 (>= 4.0), libqt6core6t64 (>= 6.4.0) | libqt6core6 (>= 6.4.0), libqt6gui6t64 (>= 6.1.2) | libqt6gui6 (>= 6.1.2), libstdc++6 (>= 12), obs-studio, zlib1g (>= 1:1.1.4)"
+  "libc6 (>= 2.38), libcurl4t64 (>= 7.16.2) | libcurl4 (>= 7.16.2), libgcc-s1 (>= 4.0), libqt6core6t64 (>= 6.4.0) | libqt6core6 (>= 6.4.0), libqt6gui6t64 (>= 6.1.2) | libqt6gui6 (>= 6.1.2), libstdc++6 (>= 12), ${_obs_studio_dependency}, zlib1g (>= 1:1.1.4)"
 )
 # With SHERPA_ONNX_STATIC off, sherpa-onnx's libraries are the plugin's own, in a folder of its own (see CMakeLists.txt)
 set(
@@ -58,8 +66,6 @@ set(CPACK_SOURCE_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSIO
 set(CPACK_ARCHIVE_THREADS 0)
 
 include(CPack)
-
-find_package(libobs QUIET)
 
 # BUILD_PLUGIN off: the tests alone, which need no OBS
 if(BUILD_PLUGIN AND NOT TARGET OBS::libobs)
