@@ -45,7 +45,12 @@ Releases ページからお使いのシステム用のパッケージをダウ�
 
 - **Windows：** `C:\ProgramData\obs-studio\plugins\` に展開します。ポータブル版の OBS (`obs64.exe --portable`) では、`nowcaption-obs\bin\64bit\*` をその `obs-plugins\64bit\` フォルダに、`nowcaption-obs\data\*` を `data\obs-plugins\nowcaption-obs\` にコピーします。
 - **macOS：** `.pkg` を開きます (お使いのユーザーだけに、`~/Library/Application Support/obs-studio/plugins` へインストールされます)。開発元を確認できないため macOS が開けない場合は、**システム設定 → プライバシーとセキュリティ** を開き、**このまま開く** を押してください。OBS を初めて起動したとき、macOS が OBS の仮想カメラについて確認することがありますが、これは OBS のもので、NowCaption のものではありません。
-- **Linux：** `.deb` をインストールします (Ubuntu と Debian)。そのほかのディストリビューションでは、`nowcaption-obs-*-user-folder.tar.xz` を `~/.config/obs-studio/plugins/` に展開します (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`)。
+- **Linux** (64ビット PC、glibc 2.38 以降)：
+  - **Ubuntu 24.04 以降、Linux Mint 22、Pop!_OS 24.04、Zorin OS 18：** `.deb` をインストールします (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`)。Ubuntu 24.04 とそれをもとにしたシステムでは、システム標準の OBS が古すぎます (30.0)。先に OBS 公式の PPA から OBS をインストールしてください (`sudo add-apt-repository ppa:obsproject/obs-studio`、`sudo apt install obs-studio`)。
+  - **独自の OBS を持つそのほかのディストリビューション** (Fedora、Arch Linux、CachyOS、EndeavourOS、Manjaro、openSUSE、NixOS など)：`nowcaption-obs-*-user-folder.tar.xz` を `~/.config/obs-studio/plugins/` に展開します (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`)。
+  - **Flathub の OBS** (Bazzite、SteamOS、またはどのディストリビューションでも)：同じパッケージを Flatpak 専用のフォルダ `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/` に展開します。
+  - **非対応：** Ubuntu 22.04 と Debian 12 (システムが古すぎます)。Debian 13 標準の OBS (30.2) も古すぎるため、Debian 13 では Flathub の OBS を使ってください。
+  - テスト済みのディストリビューションは[英語版 README](../../README.md#install)に載っています。
 
 音声エンジン (sherpa-onnx と ONNX Runtime) はプラグインに組み込まれているため、独自の ONNX Runtime を持つほかのプラグインと一緒に使えます (そのような別の字幕プラグインと並べてテストしています：[TEST-RESULTS.md](../TEST-RESULTS.md))。
 

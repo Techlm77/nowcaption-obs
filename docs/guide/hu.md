@@ -85,9 +85,19 @@ Töltse le a rendszerének megfelelő csomagot a Releases oldalról, és telepí
   fejlesztőt, nyissa meg a **Rendszerbeállítások → Adatvédelem és biztonság** panelt, és kattintson a
   **Megnyitás mindenképp** gombra. Az OBS első indításakor a macOS az OBS saját virtuális kamerájáról is kérdezhet: az
   az OBS része, nem a NowCaption bővítményé.
-- **Linux:** telepítse a `.deb` csomagot (Ubuntu és Debian), vagy bármely más disztribúción csomagolja ki a
-  `nowcaption-obs-*-user-folder.tar.xz` fájlt ide: `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64 bites gépek, glibc 2.38 vagy újabb):
+  - **Ubuntu 24.04 vagy újabb, Linux Mint 22, Pop!_OS 24.04 és Zorin OS 18:** telepítse a `.deb` csomagot
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). Az Ubuntu 24.04-en és az erre épülő rendszereken
+    a rendszer saját OBS-e túl régi (30.0): először telepítse az OBS-t az OBS saját PPA-jából
+    (`sudo add-apt-repository ppa:obsproject/obs-studio`, majd `sudo apt install obs-studio`).
+  - **Bármely más disztribúció saját OBS-sel** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE, NixOS
+    és mások): csomagolja ki a `nowcaption-obs-*-user-folder.tar.xz` fájlt ide: `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS a Flathubról** (Bazzite, SteamOS vagy bármely disztribúció): ehelyett a Flatpak saját mappájába
+    csomagolja ki ugyanazt a csomagot: `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Nem támogatott:** Ubuntu 22.04 és Debian 12 (a rendszer túl régi). A Debian 13 saját OBS-e (30.2) szintén túl
+    régi: Debian 13-on használja a Flathubról telepített OBS-t.
+  - A tesztelt disztribúciók listája az [angol README-ben](../../README.md#install) található.
 
 A beszédfelismerő motor (sherpa-onnx és ONNX Runtime) be van építve a bővítménybe, így olyan bővítmények mellett is
 működik, amelyek saját ONNX Runtime-ot hoznak magukkal (kipróbálva egy másik, ilyen feliratozó bővítmény mellett:

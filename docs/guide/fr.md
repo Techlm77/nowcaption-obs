@@ -89,9 +89,19 @@ Téléchargez le paquet pour votre système depuis la page Releases et installez
   développeur, ouvrez **Réglages Système → Confidentialité et sécurité** et appuyez sur **Ouvrir quand même**. Au
   premier démarrage d'OBS, macOS peut aussi vous poser une question sur la caméra virtuelle d'OBS : elle appartient à
   OBS, pas à NowCaption.
-- **Linux :** installez le `.deb` (Ubuntu et Debian) ou, sur toute autre distribution, extrayez
-  `nowcaption-obs-*-user-folder.tar.xz` dans `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (PC 64 bits avec glibc 2.38 ou plus récent) :
+  - **Ubuntu 24.04 ou plus récent, Linux Mint 22, Pop!_OS 24.04 et Zorin OS 18 :** installez le `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). Sur Ubuntu 24.04 et les systèmes basés sur
+    celui-ci, l'OBS du système est trop ancien (30.0) : installez d'abord OBS depuis le PPA officiel d'OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` puis `sudo apt install obs-studio`).
+  - **Toute autre distribution avec son propre OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE,
+    NixOS et d'autres) : extrayez `nowcaption-obs-*-user-folder.tar.xz` dans `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS de Flathub** (Bazzite, SteamOS ou toute distribution) : extrayez plutôt le même paquet dans le dossier
+    propre au Flatpak, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Non pris en charge :** Ubuntu 22.04 et Debian 12 (le système est trop ancien). L'OBS propre à Debian 13
+    (30.2) est lui aussi trop ancien : sur Debian 13, utilisez OBS de Flathub.
+  - Les distributions testées sont listées dans le [README en anglais](../../README.md#install).
 
 Le moteur vocal (sherpa-onnx et ONNX Runtime) est intégré au plugin : il fonctionne donc à côté d'autres plugins qui
 apportent leur propre ONNX Runtime (testé à côté d'un autre plugin de sous-titrage qui le fait :

@@ -98,8 +98,8 @@ Download the package for your system from the Releases page and install it as an
   - **OBS from Flathub** (Bazzite, SteamOS, or any distribution): extract the same package into the Flatpak's
     own folder instead (`mkdir -p ~/.var/app/com.obsproject.Studio/config/obs-studio/plugins && tar -xJf
     nowcaption-obs-*-user-folder.tar.xz -C ~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`).
-  - **Too old:** Ubuntu 22.04 and Debian 12 (glibc 2.35 and 2.36), and Debian 13's own OBS (30.2). On Debian 13,
-    use OBS from Flathub.
+  - **Not supported:** Ubuntu 22.04 and Debian 12. Their system is too old for the plugin (glibc 2.35 and 2.36;
+    it needs 2.38 or newer). Debian 13's own OBS (30.2) is too old as well: on Debian 13, use OBS from Flathub.
 
   Tested on (December 2026, in OBS, recording speech with the NowCaption filter on it):
 

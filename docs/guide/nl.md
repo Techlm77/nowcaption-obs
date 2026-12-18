@@ -82,9 +82,19 @@ Download het pakket voor uw systeem van de pagina Releases en installeer het zoa
   `~/Library/Application Support/obs-studio/plugins`). Als macOS het pakket niet wil openen omdat de ontwikkelaar niet
   gecontroleerd kan worden, open dan **Systeeminstellingen → Privacy en beveiliging** en klik op **Open toch**. De
   eerste keer dat OBS start, kan macOS ook vragen naar de virtuele camera van OBS: die is van OBS, niet van NowCaption.
-- **Linux:** installeer het `.deb`-pakket (Ubuntu en Debian), of pak op elke andere distributie
-  `nowcaption-obs-*-user-folder.tar.xz` uit in `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64-bit pc's met glibc 2.38 of nieuwer):
+  - **Ubuntu 24.04 of nieuwer, Linux Mint 22, Pop!_OS 24.04 en Zorin OS 18:** installeer het `.deb`-pakket
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). Op Ubuntu 24.04 en systemen die daarop gebaseerd
+    zijn, is de eigen OBS van het systeem te oud (30.0): installeer eerst OBS uit de eigen PPA van OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` en `sudo apt install obs-studio`).
+  - **Elke andere distributie met een eigen OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE,
+    NixOS en andere): pak `nowcaption-obs-*-user-folder.tar.xz` uit in `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS van Flathub** (Bazzite, SteamOS of elke distributie): pak hetzelfde pakket in plaats daarvan uit in de
+    eigen map van de Flatpak, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Niet ondersteund:** Ubuntu 22.04 en Debian 12 (het systeem is te oud). De eigen OBS van Debian 13 (30.2) is
+    ook te oud: gebruik op Debian 13 OBS van Flathub.
+  - De geteste distributies staan in de [Engelse README](../../README.md#install).
 
 De spraakherkenning (sherpa-onnx en ONNX Runtime) is in de plug-in ingebouwd, dus die werkt naast andere plug-ins die
 hun eigen ONNX Runtime meebrengen (getest naast een andere ondertitelingsplug-in die dat doet:

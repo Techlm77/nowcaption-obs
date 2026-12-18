@@ -83,9 +83,19 @@ Stiahnite balík pre svoj systém zo stránky Releases a nainštalujte ho ako ak
   `~/Library/Application Support/obs-studio/plugins`). Ak ho macOS neotvorí, pretože nemôže overiť vývojára, otvorte
   **Systémové nastavenia → Súkromie a bezpečnosť** a stlačte **Napriek tomu otvoriť**. Pri prvom spustení OBS sa
   macOS môže opýtať aj na virtuálnu kameru OBS: tá patrí OBS, nie NowCaption.
-- **Linux:** nainštalujte `.deb` (Ubuntu a Debian) alebo v akejkoľvek inej distribúcii rozbaľte
-  `nowcaption-obs-*-user-folder.tar.xz` do `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64-bitové počítače, glibc 2.38 alebo novšia):
+  - **Ubuntu 24.04 alebo novšie, Linux Mint 22, Pop!_OS 24.04 a Zorin OS 18:** nainštalujte `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). V Ubuntu 24.04 a systémoch na ňom založených je
+    vlastné OBS systému príliš staré (30.0): najprv nainštalujte OBS z vlastného PPA projektu OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` a `sudo apt install obs-studio`).
+  - **Akákoľvek iná distribúcia s vlastným OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE,
+    NixOS a ďalšie): rozbaľte `nowcaption-obs-*-user-folder.tar.xz` do `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS z Flathubu** (Bazzite, SteamOS alebo akákoľvek distribúcia): rozbaľte rovnaký balík namiesto toho do
+    vlastného priečinka Flatpaku, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Nepodporované:** Ubuntu 22.04 a Debian 12 (systém je príliš starý). Vlastné OBS Debianu 13 (30.2) je tiež
+    príliš staré: v Debiane 13 použite OBS z Flathubu.
+  - Zoznam otestovaných distribúcií je v [anglickom README](../../README.md#install).
 
 Rečový engine (sherpa-onnx a ONNX Runtime) je zabudovaný v plugine, takže funguje popri iných pluginoch, ktoré si
 prinášajú vlastný ONNX Runtime (otestované popri inom plugine na titulky, ktorý to robí:

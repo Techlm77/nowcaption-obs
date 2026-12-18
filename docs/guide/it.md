@@ -85,9 +85,19 @@ Scarica il pacchetto per il tuo sistema dalla pagina Releases e installalo come 
   `~/Library/Application Support/obs-studio/plugins`). Se macOS non lo apre perché non può verificare lo
   sviluppatore, apri **Impostazioni di Sistema → Privacy e sicurezza** e premi **Apri comunque**. Al primo avvio di
   OBS, macOS potrebbe anche chiedere della videocamera virtuale di OBS: è di OBS, non di NowCaption.
-- **Linux:** installa il `.deb` (Ubuntu e Debian) oppure, su qualsiasi altra distribuzione, estrai
-  `nowcaption-obs-*-user-folder.tar.xz` in `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (PC a 64 bit con glibc 2.38 o successiva):
+  - **Ubuntu 24.04 o successivo, Linux Mint 22, Pop!_OS 24.04 e Zorin OS 18:** installa il `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). Su Ubuntu 24.04 e sui sistemi basati su di esso,
+    l'OBS del sistema è troppo vecchio (30.0): installa prima OBS dal PPA ufficiale di OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` e `sudo apt install obs-studio`).
+  - **Qualsiasi altra distribuzione con il proprio OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro,
+    openSUSE, NixOS e altre): estrai `nowcaption-obs-*-user-folder.tar.xz` in `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS da Flathub** (Bazzite, SteamOS o qualsiasi distribuzione): estrai invece lo stesso pacchetto nella
+    cartella del Flatpak, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Non supportati:** Ubuntu 22.04 e Debian 12 (il sistema è troppo vecchio). Anche l'OBS di Debian 13 (30.2) è
+    troppo vecchio: su Debian 13 usa OBS da Flathub.
+  - Le distribuzioni testate sono elencate nel [README in inglese](../../README.md#install).
 
 Il motore vocale (sherpa-onnx e ONNX Runtime) è integrato nel plugin, quindi funziona accanto ad altri plugin che
 portano con sé il proprio ONNX Runtime (provato accanto a un altro plugin per sottotitoli che lo fa:

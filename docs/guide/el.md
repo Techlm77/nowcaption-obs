@@ -88,9 +88,19 @@
   τον προγραμματιστή, ανοίξτε **Ρυθμίσεις συστήματος → Απόρρητο και ασφάλεια** και πατήστε
   **Άνοιγμα ούτως ή άλλως**. Την πρώτη φορά που ξεκινά το OBS, το macOS μπορεί επίσης να ρωτήσει για την εικονική
   κάμερα του OBS: αυτή ανήκει στο OBS, όχι στο NowCaption.
-- **Linux:** εγκαταστήστε το `.deb` (Ubuntu και Debian) ή, σε οποιαδήποτε άλλη διανομή, αποσυμπιέστε το
-  `nowcaption-obs-*-user-folder.tar.xz` στο `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (υπολογιστές 64-bit, glibc 2.38 ή νεότερη):
+  - **Ubuntu 24.04 ή νεότερο, Linux Mint 22, Pop!_OS 24.04 και Zorin OS 18:** εγκαταστήστε το `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). Στο Ubuntu 24.04 και στα συστήματα που βασίζονται
+    σε αυτό, το OBS του ίδιου του συστήματος είναι πολύ παλιό (30.0): εγκαταστήστε πρώτα το OBS από το PPA του OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` και `sudo apt install obs-studio`).
+  - **Οποιαδήποτε άλλη διανομή με το δικό της OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE,
+    NixOS και άλλες): αποσυμπιέστε το `nowcaption-obs-*-user-folder.tar.xz` στο `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS από το Flathub** (Bazzite, SteamOS ή οποιαδήποτε διανομή): αποσυμπιέστε το ίδιο πακέτο στον δικό του
+    φάκελο του Flatpak, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Δεν υποστηρίζονται:** Ubuntu 22.04 και Debian 12 (το σύστημα είναι πολύ παλιό). Το OBS του ίδιου του Debian
+    13 (30.2) είναι επίσης πολύ παλιό: στο Debian 13 χρησιμοποιήστε το OBS από το Flathub.
+  - Οι διανομές στις οποίες δοκιμάστηκε αναφέρονται στο [αγγλικό README](../../README.md#install).
 
 Η μηχανή αναγνώρισης ομιλίας (sherpa-onnx και ONNX Runtime) είναι ενσωματωμένη στο πρόσθετο, έτσι λειτουργεί δίπλα
 σε άλλα πρόσθετα που φέρνουν το δικό τους ONNX Runtime (δοκιμασμένο δίπλα σε άλλο πρόσθετο υποτίτλων που το κάνει:

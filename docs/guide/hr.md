@@ -83,9 +83,19 @@ Preuzmite paket za svoj sustav sa stranice Releases i instalirajte ga kao bilo k
   `~/Library/Application Support/obs-studio/plugins`). Ako ga macOS ne želi otvoriti jer ne može provjeriti
   razvojnog programera, otvorite **Postavke sustava → Privatnost i sigurnost** i pritisnite **Ipak otvori**. Pri
   prvom pokretanju OBS-a macOS može pitati i za OBS-ovu virtualnu kameru: ona pripada OBS-u, a ne dodatku NowCaption.
-- **Linux:** instalirajte `.deb` (Ubuntu i Debian) ili na bilo kojoj drugoj distribuciji raspakirajte
-  `nowcaption-obs-*-user-folder.tar.xz` u `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64-bitna računala, glibc 2.38 ili noviji):
+  - **Ubuntu 24.04 ili noviji, Linux Mint 22, Pop!_OS 24.04 i Zorin OS 18:** instalirajte `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). Na Ubuntuu 24.04 i sustavima temeljenima na njemu
+    vlastiti OBS sustava je prestar (30.0): najprije instalirajte OBS iz OBS-ova vlastitog PPA-a
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` i `sudo apt install obs-studio`).
+  - **Bilo koja druga distribucija s vlastitim OBS-om** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro,
+    openSUSE, NixOS i druge): raspakirajte `nowcaption-obs-*-user-folder.tar.xz` u `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS s Flathuba** (Bazzite, SteamOS ili bilo koja distribucija): umjesto toga raspakirajte isti paket u
+    vlastitu mapu Flatpaka, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Nije podržano:** Ubuntu 22.04 i Debian 12 (sustav je prestar). Vlastiti OBS Debiana 13 (30.2) također je
+    prestar: na Debianu 13 koristite OBS s Flathuba.
+  - Testirane distribucije navedene su u [engleskom README-u](../../README.md#install).
 
 Mehanizam za prepoznavanje govora (sherpa-onnx i ONNX Runtime) ugrađen je u dodatak, pa radi uz druge dodatke koji
 donose vlastiti ONNX Runtime (testirano uz drugi dodatak za titlove koji to čini:

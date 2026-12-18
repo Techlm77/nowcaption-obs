@@ -82,9 +82,19 @@ Ladda ned paketet för ditt system från sidan Releases och installera det som v
   `~/Library/Application Support/obs-studio/plugins`). Om macOS inte vill öppna den för att utvecklaren inte kan
   kontrolleras öppnar du **Systeminställningar → Integritet och säkerhet** och trycker på **Öppna ändå**. Första
   gången OBS startar kan macOS också fråga om OBS egen virtuella kamera: den hör till OBS, inte till NowCaption.
-- **Linux:** installera `.deb`-paketet (Ubuntu och Debian), eller, på vilken annan distribution som helst, packa upp
-  `nowcaption-obs-*-user-folder.tar.xz` i `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64-bitars datorer med glibc 2.38 eller nyare):
+  - **Ubuntu 24.04 eller nyare, Linux Mint 22, Pop!_OS 24.04 och Zorin OS 18:** installera `.deb`-paketet
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). På Ubuntu 24.04 och system som bygger på det är
+    systemets egen OBS för gammal (30.0): installera först OBS från OBS egen PPA
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` och `sudo apt install obs-studio`).
+  - **Vilken annan distribution som helst med egen OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro,
+    openSUSE, NixOS med flera): packa upp `nowcaption-obs-*-user-folder.tar.xz` i `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS från Flathub** (Bazzite, SteamOS eller vilken distribution som helst): packa i stället upp samma paket i
+    Flatpakens egen mapp, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Stöds inte:** Ubuntu 22.04 och Debian 12 (systemet är för gammalt). Debian 13:s egen OBS (30.2) är också för
+    gammal: använd OBS från Flathub på Debian 13.
+  - De testade distributionerna finns i [README på engelska](../../README.md#install).
 
 Taligenkänningsmotorn (sherpa-onnx och ONNX Runtime) är inbyggd i pluginet, så den fungerar bredvid andra plugin som
 har med sig sin egen ONNX Runtime (testat bredvid ett annat textningsplugin som gör det:

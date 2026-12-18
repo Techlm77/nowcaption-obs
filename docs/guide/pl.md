@@ -83,9 +83,19 @@ Pobierz pakiet dla swojego systemu ze strony Releases i zainstaluj go jak każd�
   `~/Library/Application Support/obs-studio/plugins`). Jeśli macOS nie chce go otworzyć, bo nie może zweryfikować
   dewelopera, otwórz **Ustawienia systemowe → Prywatność i ochrona** i naciśnij **Otwórz mimo to**. Przy pierwszym
   uruchomieniu OBS macOS może też zapytać o wirtualną kamerę OBS: należy ona do OBS, nie do NowCaption.
-- **Linux:** zainstaluj pakiet `.deb` (Ubuntu i Debian) albo, w każdej innej dystrybucji, rozpakuj
-  `nowcaption-obs-*-user-folder.tar.xz` do `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (komputery 64-bitowe, glibc 2.38 lub nowsza):
+  - **Ubuntu 24.04 lub nowsze, Linux Mint 22, Pop!_OS 24.04 i Zorin OS 18:** zainstaluj pakiet `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). W Ubuntu 24.04 i systemach na nim opartych
+    systemowy OBS jest zbyt stary (30.0): najpierw zainstaluj OBS z oficjalnego PPA OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` i `sudo apt install obs-studio`).
+  - **Każda inna dystrybucja z własnym OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE, NixOS i
+    inne): rozpakuj `nowcaption-obs-*-user-folder.tar.xz` do `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS z Flathuba** (Bazzite, SteamOS lub dowolna dystrybucja): rozpakuj ten sam pakiet do własnego folderu
+    Flatpaka, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Nieobsługiwane:** Ubuntu 22.04 i Debian 12 (system jest zbyt stary). Własny OBS Debiana 13 (30.2) również
+    jest zbyt stary: w Debianie 13 użyj OBS z Flathuba.
+  - Lista przetestowanych dystrybucji jest w [angielskim README](../../README.md#install).
 
 Silnik mowy (sherpa-onnx i ONNX Runtime) jest wbudowany we wtyczkę, więc działa obok innych wtyczek, które mają własny
 ONNX Runtime (przetestowano obok innej wtyczki do napisów, która go ma: [docs/TEST-RESULTS.md](../TEST-RESULTS.md)).

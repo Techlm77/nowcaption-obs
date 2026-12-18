@@ -86,9 +86,19 @@ Descărcați pachetul pentru sistemul dumneavoastră de pe pagina Releases și i
   `~/Library/Application Support/obs-studio/plugins`). Dacă macOS nu îl deschide pentru că nu poate verifica
   dezvoltatorul, deschideți **Configurări sistem → Confidențialitate și securitate** și apăsați **Deschide oricum**.
   La prima pornire a OBS, macOS poate întreba și despre camera virtuală a OBS: aceasta ține de OBS, nu de NowCaption.
-- **Linux:** instalați pachetul `.deb` (Ubuntu și Debian) sau, pe orice altă distribuție, extrageți
-  `nowcaption-obs-*-user-folder.tar.xz` în `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (PC-uri pe 64 de biți, glibc 2.38 sau mai nou):
+  - **Ubuntu 24.04 sau mai nou, Linux Mint 22, Pop!_OS 24.04 și Zorin OS 18:** instalați pachetul `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). Pe Ubuntu 24.04 și pe sistemele bazate pe acesta,
+    OBS-ul propriu al sistemului este prea vechi (30.0): instalați mai întâi OBS din PPA-ul oficial OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` și `sudo apt install obs-studio`).
+  - **Orice altă distribuție cu propriul OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE, NixOS
+    și altele): extrageți `nowcaption-obs-*-user-folder.tar.xz` în `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS de pe Flathub** (Bazzite, SteamOS sau orice distribuție): extrageți același pachet în folderul propriu al
+    Flatpak-ului, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Nu sunt acceptate:** Ubuntu 22.04 și Debian 12 (sistemul este prea vechi). OBS-ul propriu al Debian 13 (30.2)
+    este și el prea vechi: pe Debian 13, folosiți OBS de pe Flathub.
+  - Distribuțiile testate sunt enumerate în [README-ul în engleză](../../README.md#install).
 
 Motorul vocal (sherpa-onnx și ONNX Runtime) este integrat în plugin, așa că funcționează alături de alte pluginuri
 care își aduc propriul ONNX Runtime (testat alături de un alt plugin de subtitrare care face asta:

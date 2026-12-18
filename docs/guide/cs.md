@@ -83,9 +83,19 @@ Stáhněte si balíček pro svůj systém ze stránky Releases a nainstalujte ho
   `~/Library/Application Support/obs-studio/plugins`). Pokud ho macOS neotevře, protože nemůže ověřit vývojáře,
   otevřete **Nastavení systému → Soukromí a zabezpečení** a stiskněte **Přesto otevřít**. Při prvním spuštění OBS se
   macOS může zeptat i na virtuální kameru OBS: ta patří OBS, ne NowCaption.
-- **Linux:** nainstalujte `.deb` (Ubuntu a Debian), nebo v jakékoli jiné distribuci rozbalte
-  `nowcaption-obs-*-user-folder.tar.xz` do `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64bitové počítače, glibc 2.38 nebo novější):
+  - **Ubuntu 24.04 nebo novější, Linux Mint 22, Pop!_OS 24.04 a Zorin OS 18:** nainstalujte `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). V Ubuntu 24.04 a systémech na něm založených je
+    vlastní OBS systému příliš staré (30.0): nejprve nainstalujte OBS z vlastního PPA projektu OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` a `sudo apt install obs-studio`).
+  - **Jakákoli jiná distribuce s vlastním OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE, NixOS
+    a další): rozbalte `nowcaption-obs-*-user-folder.tar.xz` do `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS z Flathubu** (Bazzite, SteamOS nebo jakákoli distribuce): rozbalte stejný balíček místo toho do vlastní
+    složky Flatpaku, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Nepodporováno:** Ubuntu 22.04 a Debian 12 (systém je příliš starý). Vlastní OBS Debianu 13 (30.2) je také
+    příliš staré: v Debianu 13 použijte OBS z Flathubu.
+  - Seznam otestovaných distribucí je v [anglickém README](../../README.md#install).
 
 Rozpoznávání řeči (sherpa-onnx a ONNX Runtime) je zabudované přímo v pluginu, takže funguje i vedle jiných pluginů,
 které si přinášejí vlastní ONNX Runtime (vyzkoušeno vedle jiného pluginu pro titulky, který to dělá:

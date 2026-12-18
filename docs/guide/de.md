@@ -87,9 +87,19 @@ Laden Sie das Paket für Ihr System von der Seite „Releases“ herunter und in
   überprüft werden kann, öffnen Sie **Systemeinstellungen → Datenschutz & Sicherheit** und klicken Sie auf
   **Dennoch öffnen**. Beim ersten Start von OBS fragt macOS eventuell auch nach der virtuellen Kamera von OBS: Diese
   gehört zu OBS, nicht zu NowCaption.
-- **Linux:** Installieren Sie das `.deb`-Paket (Ubuntu und Debian) oder entpacken Sie auf jeder anderen Distribution
-  `nowcaption-obs-*-user-folder.tar.xz` nach `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64-Bit-PCs mit glibc 2.38 oder neuer):
+  - **Ubuntu 24.04 oder neuer, Linux Mint 22, Pop!_OS 24.04 und Zorin OS 18:** Installieren Sie das `.deb`-Paket
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). Unter Ubuntu 24.04 und darauf basierenden
+    Systemen ist das OBS des Systems zu alt (30.0): Installieren Sie zuerst OBS aus dem eigenen PPA von OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` und `sudo apt install obs-studio`).
+  - **Jede andere Distribution mit eigenem OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE,
+    NixOS und andere): Entpacken Sie `nowcaption-obs-*-user-folder.tar.xz` nach `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS von Flathub** (Bazzite, SteamOS oder jede Distribution): Entpacken Sie dasselbe Paket stattdessen in den
+    eigenen Ordner des Flatpaks, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Nicht unterstützt:** Ubuntu 22.04 und Debian 12 (das System ist zu alt). Auch das eigene OBS von Debian 13
+    (30.2) ist zu alt: Verwenden Sie unter Debian 13 OBS von Flathub.
+  - Die getesteten Distributionen stehen in der [englischen README](../../README.md#install).
 
 Die Spracherkennung (sherpa-onnx und ONNX Runtime) ist in das Plugin eingebaut, deshalb funktioniert es neben anderen
 Plugins, die ihre eigene ONNX Runtime mitbringen (getestet neben einem anderen Untertitel-Plugin, das das tut:

@@ -83,9 +83,19 @@ Lataa järjestelmällesi sopiva paketti Releases-sivulta ja asenna se kuten mik�
   `~/Library/Application Support/obs-studio/plugins`). Jos macOS ei avaa sitä, koska se ei pysty tarkistamaan
   kehittäjää, avaa **Järjestelmäasetukset → Tietosuoja ja turvallisuus** ja paina **Avaa silti**. Kun OBS käynnistyy
   ensimmäisen kerran, macOS saattaa kysyä myös OBS:n omasta virtuaalikamerasta: se kuuluu OBS:lle, ei NowCaptionille.
-- **Linux:** asenna `.deb` (Ubuntu ja Debian) tai pura missä tahansa muussa jakelussa
-  `nowcaption-obs-*-user-folder.tar.xz` kansioon `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64-bittiset tietokoneet, glibc 2.38 tai uudempi):
+  - **Ubuntu 24.04 tai uudempi, Linux Mint 22, Pop!_OS 24.04 ja Zorin OS 18:** asenna `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). Ubuntu 24.04:ssä ja siihen perustuvissa
+    järjestelmissä järjestelmän oma OBS on liian vanha (30.0): asenna ensin OBS OBS:n omasta PPA:sta
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` ja `sudo apt install obs-studio`).
+  - **Mikä tahansa muu jakelu, jossa on oma OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE,
+    NixOS ja muut): pura `nowcaption-obs-*-user-folder.tar.xz` kansioon `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS Flathubista** (Bazzite, SteamOS tai mikä tahansa jakelu): pura sama paketti sen sijaan Flatpakin omaan
+    kansioon, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Ei tuettu:** Ubuntu 22.04 ja Debian 12 (järjestelmä on liian vanha). Myös Debian 13:n oma OBS (30.2) on liian
+    vanha: käytä Debian 13:ssa Flathubin OBS:ää.
+  - Testatut jakelut on lueteltu [englanninkielisessä README:ssä](../../README.md#install).
 
 Puheentunnistus (sherpa-onnx ja ONNX Runtime) on rakennettu lisäosaan, joten se toimii sellaisten muiden lisäosien
 rinnalla, jotka tuovat oman ONNX Runtimensa (testattu toisen samoin tekevän tekstityslisäosan rinnalla:

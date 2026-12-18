@@ -83,9 +83,19 @@ Download pakken til dit system fra siden Releases, og installer den som ethvert 
   `~/Library/Application Support/obs-studio/plugins`). Hvis macOS ikke vil åbne den, fordi udvikleren ikke kan
   kontrolleres, så åbn **Systemindstillinger → Anonymitet og sikkerhed**, og tryk på **Åbn alligevel**. Første gang
   OBS starter, spørger macOS måske også om OBS' eget virtuelle kamera: det hører til OBS, ikke til NowCaption.
-- **Linux:** installer `.deb`-pakken (Ubuntu og Debian), eller udpak på enhver anden distribution
-  `nowcaption-obs-*-user-folder.tar.xz` til `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64-bit pc'er med glibc 2.38 eller nyere):
+  - **Ubuntu 24.04 eller nyere, Linux Mint 22, Pop!_OS 24.04 og Zorin OS 18:** installer `.deb`-pakken
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). På Ubuntu 24.04 og systemer baseret på det er
+    systemets egen OBS for gammel (30.0): installer først OBS fra OBS' egen PPA
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` og `sudo apt install obs-studio`).
+  - **Enhver anden distribution med sin egen OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE,
+    NixOS og andre): udpak `nowcaption-obs-*-user-folder.tar.xz` til `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS fra Flathub** (Bazzite, SteamOS eller enhver distribution): udpak i stedet den samme pakke i Flatpakkens
+    egen mappe, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Understøttes ikke:** Ubuntu 22.04 og Debian 12 (systemet er for gammelt). Debian 13's egen OBS (30.2) er også
+    for gammel: brug OBS fra Flathub på Debian 13.
+  - Listen over testede distributioner står i den [engelske README](../../README.md#install).
 
 Talegenkendelsen (sherpa-onnx og ONNX Runtime) er bygget ind i pluginnet, så det virker sammen med andre plugins, der
 har deres egen ONNX Runtime med (testet sammen med et andet undertekst-plugin, der gør det:

@@ -43,7 +43,12 @@
 
 - **Windows：** 解压到 `C:\ProgramData\obs-studio\plugins\`。如果是便携版 OBS（`obs64.exe --portable`），请把 `nowcaption-obs\bin\64bit\*` 复制到它的 `obs-plugins\64bit\` 文件夹，把 `nowcaption-obs\data\*` 复制到 `data\obs-plugins\nowcaption-obs\`。
 - **macOS：** 打开 `.pkg`（它只为您的用户安装，位置是 `~/Library/Application Support/obs-studio/plugins`）。如果 macOS 因无法验证开发者而不打开它，请打开 **系统设置 → 隐私与安全性**，然后点击 **仍要打开**。OBS 第一次启动时，macOS 还可能询问 OBS 自带的虚拟摄像头：那是 OBS 的，不是 NowCaption 的。
-- **Linux：** 安装 `.deb`（Ubuntu 和 Debian），或者在其他任何发行版上，把 `nowcaption-obs-*-user-folder.tar.xz` 解压到 `~/.config/obs-studio/plugins/`（`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`）。
+- **Linux**（64 位电脑，glibc 2.38 或更新版本）：
+  - **Ubuntu 24.04 或更新版本、Linux Mint 22、Pop!_OS 24.04 和 Zorin OS 18：** 安装 `.deb`（`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`）。在 Ubuntu 24.04 及基于它的系统上，系统自带的 OBS 太旧（30.0）：请先从 OBS 官方 PPA 安装 OBS（`sudo add-apt-repository ppa:obsproject/obs-studio` 和 `sudo apt install obs-studio`）。
+  - **自带 OBS 的其他任何发行版**（Fedora、Arch Linux、CachyOS、EndeavourOS、Manjaro、openSUSE、NixOS 等）：把 `nowcaption-obs-*-user-folder.tar.xz` 解压到 `~/.config/obs-studio/plugins/`（`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`）。
+  - **来自 Flathub 的 OBS**（Bazzite、SteamOS 或任何发行版）：改为把同一个包解压到 Flatpak 自己的文件夹 `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`。
+  - **不支持：** Ubuntu 22.04 和 Debian 12（系统太旧）。Debian 13 自带的 OBS（30.2）也太旧：在 Debian 13 上请使用 Flathub 的 OBS。
+  - 已测试的发行版列在[英文 README](../../README.md#install)中。
 
 语音引擎（sherpa-onnx 和 ONNX Runtime）内置在插件中，因此它可以与自带 ONNX Runtime 的其他插件同时使用（已在另一个这样做的字幕插件旁测试：[TEST-RESULTS.md](../TEST-RESULTS.md)）。
 

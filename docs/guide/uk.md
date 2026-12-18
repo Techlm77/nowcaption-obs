@@ -84,9 +84,19 @@ NowCaption для OBS працює у Windows, macOS і Linux, з OBS Studio 31 
   `~/Library/Application Support/obs-studio/plugins`). Якщо macOS не відкриває його, бо не може перевірити
   розробника, відкрийте **Системні параметри → Приватність і безпека** і натисніть **Усе одно відкрити**. Під час
   першого запуску OBS macOS також може запитати про віртуальну камеру OBS: вона належить OBS, а не NowCaption.
-- **Linux:** встановіть `.deb` (Ubuntu і Debian) або, у будь-якому іншому дистрибутиві, розпакуйте
-  `nowcaption-obs-*-user-folder.tar.xz` у `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64-бітні ПК, glibc 2.38 або новіша):
+  - **Ubuntu 24.04 або новіша, Linux Mint 22, Pop!_OS 24.04 і Zorin OS 18:** встановіть `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). В Ubuntu 24.04 і системах на її основі власний
+    OBS системи надто старий (30.0): спочатку встановіть OBS з офіційного PPA OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` і `sudo apt install obs-studio`).
+  - **Будь-який інший дистрибутив із власним OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro, openSUSE,
+    NixOS та інші): розпакуйте `nowcaption-obs-*-user-folder.tar.xz` у `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS із Flathub** (Bazzite, SteamOS або будь-який дистрибутив): натомість розпакуйте той самий пакет у власну
+    теку Flatpak, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Не підтримуються:** Ubuntu 22.04 і Debian 12 (система надто стара). Власний OBS Debian 13 (30.2) теж надто
+    старий: у Debian 13 використовуйте OBS із Flathub.
+  - Перевірені дистрибутиви перелічено в [англійському README](../../README.md#install).
 
 Рушій розпізнавання мовлення (sherpa-onnx і ONNX Runtime) вбудовано в плагін, тому він працює поряд з іншими
 плагінами, які мають власний ONNX Runtime (перевірено поряд з іншим плагіном субтитрів, який так робить:

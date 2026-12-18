@@ -86,9 +86,19 @@ Baixe o pacote para o seu sistema na página Releases e instale-o como qualquer 
   o desenvolvedor, abra **Ajustes do Sistema → Privacidade e Segurança** e pressione **Abrir Mesmo Assim**. Na
   primeira vez que o OBS iniciar, o macOS também pode perguntar sobre a câmera virtual do próprio OBS: ela é do OBS,
   não do NowCaption.
-- **Linux:** instale o `.deb` (Ubuntu e Debian) ou, em qualquer outra distribuição, extraia
-  `nowcaption-obs-*-user-folder.tar.xz` em `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (PCs de 64 bits com glibc 2.38 ou mais recente):
+  - **Ubuntu 24.04 ou mais recente, Linux Mint 22, Pop!_OS 24.04 e Zorin OS 18:** instale o `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). No Ubuntu 24.04 e nos sistemas baseados nele, o
+    OBS do próprio sistema é antigo demais (30.0): instale primeiro o OBS a partir do PPA oficial do OBS
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` e `sudo apt install obs-studio`).
+  - **Qualquer outra distribuição com o seu próprio OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro,
+    openSUSE, NixOS e outras): extraia `nowcaption-obs-*-user-folder.tar.xz` em `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS do Flathub** (Bazzite, SteamOS ou qualquer distribuição): extraia o mesmo pacote na pasta própria do
+    Flatpak, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
+  - **Sem suporte:** Ubuntu 22.04 e Debian 12 (o sistema é antigo demais). O OBS do próprio Debian 13 (30.2) também
+    é antigo demais: no Debian 13, use o OBS do Flathub.
+  - As distribuições testadas estão listadas no [README em inglês](../../README.md#install).
 
 O mecanismo de voz (sherpa-onnx e ONNX Runtime) vem embutido no plugin, então ele funciona ao lado de outros plugins
 que trazem o seu próprio ONNX Runtime (testado ao lado de outro plugin de legendas que faz isso:
