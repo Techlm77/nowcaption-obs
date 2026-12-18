@@ -86,9 +86,32 @@ Download the package for your system from the Releases page and install it as an
   `~/Library/Application Support/obs-studio/plugins`). If macOS will not open it because it cannot check the
   developer, open **System Settings → Privacy & Security** and press **Open Anyway**. The first time OBS starts,
   macOS may also ask about OBS's own virtual camera: that is OBS's, not NowCaption's.
-- **Linux:** install the `.deb` (Ubuntu and Debian), or, on any other distribution, extract
-  `nowcaption-obs-*-user-folder.tar.xz` into `~/.config/obs-studio/plugins/`
-  (`tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+- **Linux** (64-bit PCs with glibc 2.38 or newer):
+  - **Ubuntu 24.04 or newer, and Linux Mint 22, Pop!_OS 24.04 and Zorin OS 18:** install the `.deb`
+    (`sudo apt install ./nowcaption-obs-*-x86_64-linux-gnu.deb`). On Ubuntu 24.04 and the systems based on it,
+    the OBS in the system's own software is too old (30.0): install OBS from OBS's own PPA first
+    (`sudo add-apt-repository ppa:obsproject/obs-studio` and `sudo apt install obs-studio`).
+  - **Any other distribution, with its own OBS** (Fedora, Arch Linux, CachyOS, EndeavourOS, Manjaro,
+    openSUSE, NixOS and others): extract `nowcaption-obs-*-user-folder.tar.xz` into
+    `~/.config/obs-studio/plugins/`
+    (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`).
+  - **OBS from Flathub** (Bazzite, SteamOS, or any distribution): extract the same package into the Flatpak's
+    own folder instead (`mkdir -p ~/.var/app/com.obsproject.Studio/config/obs-studio/plugins && tar -xJf
+    nowcaption-obs-*-user-folder.tar.xz -C ~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`).
+  - **Too old:** Ubuntu 22.04 and Debian 12 (glibc 2.35 and 2.36), and Debian 13's own OBS (30.2). On Debian 13,
+    use OBS from Flathub.
+
+  Tested on (December 2026, in OBS, recording speech with the NowCaption filter on it):
+
+  | Distribution | OBS Studio | Package |
+  |---|---|---|
+  | Ubuntu 26.04 | 33.0 (OBS's PPA), 32.1 (Ubuntu's own) | `.deb` |
+  | Ubuntu 24.04, Linux Mint 22.3, Pop!_OS 24.04, Zorin OS 18 | 32.2 (OBS's PPA) | `.deb` |
+  | Fedora 45 | 32.2 (Fedora's own) | user folder |
+  | Arch Linux, CachyOS, EndeavourOS, Manjaro | 33.0 | user folder |
+  | openSUSE Tumbleweed | 33.0 (Packman) | user folder |
+  | NixOS 26.05 | 32.1 (nixpkgs) | user folder |
+  | Bazzite, SteamOS 3.9, Debian 13 | 33.0 (Flathub) | user folder, in the Flatpak's folder |
 
 The speech engine (sherpa-onnx and ONNX Runtime) is built into the plugin, so it works beside other plugins
 that bring their own ONNX Runtime (tested beside another captioning plugin that does: docs/TEST-RESULTS.md).
