@@ -83,6 +83,16 @@ static std::string module_path(char *p)
 
 bool obs_module_load(void)
 {
+	// An OBS older than the one the plugin was built against: OBS 32 and newer refuse the plugin before this runs
+	// (when its major.minor is newer than theirs), but older OBS load it and then turn its filter and source away
+	// ("Tried to register obs_source_info with size ..."), so the log said "loaded" and the filter was just missing.
+	// Only the major version is compared: OBS 31.0 runs a plugin built against 31.1 (same structures).
+	if ((int)(obs_get_version() >> 24) < LIBOBS_API_MAJOR_VER) {
+		blog(LOG_ERROR,
+		     "[nowcaption] NowCaption for OBS %s needs OBS %d or newer, and this is OBS %s: not loaded",
+		     PLUGIN_VERSION_STRING, LIBOBS_API_MAJOR_VER, obs_get_version_string());
+		return false;
+	}
 	nc::http_global_init();
 	std::string models = module_path(obs_module_config_path("models"));
 	std::string fetched = module_path(obs_module_config_path(nc::CATALOGUE_FILE));
