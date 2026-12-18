@@ -71,7 +71,14 @@ const std::vector<ShownWord> *CaptionSource::sample(const CaptionSnapshot &snap,
 						  : T("Sample.Text");
 	if (text != sample_text_) {
 		sample_.clear();
-		sample_.update(text, 0); // appeared long ago: shown at once
+		// Words are split at spaces, and Chinese and Japanese have none: spaced() makes each of their characters a
+		// word, as the engine does for live captions, so a long sample wraps into rows instead of running off the
+		// sides as one word. The sample is in OBS's language: in Japanese, Latin words run on ("NowCaption：").
+		const nc::u32 wide = nc::from_utf8(text);
+		const bool cjk = nc::has_cjk(wide);
+		const char *locale = obs_get_locale();
+		sample_.set_tight(cjk && locale && std::string(locale).rfind("ja", 0) == 0);
+		sample_.update(cjk ? nc::to_utf8(nc::spaced(wide)) : text, 0); // appeared long ago: shown at once
 		sample_text_ = text;
 		redraw_ = true;
 	}
