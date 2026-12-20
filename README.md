@@ -14,7 +14,7 @@ Read this in: [中文](docs/guide/zh.md) · [Hrvatski](docs/guide/hr.md) · [Če
 [Magyar](docs/guide/hu.md) · [Italiano](docs/guide/it.md) · [日本語](docs/guide/ja.md) · [Polski](docs/guide/pl.md) ·
 [Português](docs/guide/pt.md) · [Română](docs/guide/ro.md) · [Русский](docs/guide/ru.md) ·
 [Slovenčina](docs/guide/sk.md) · [Español](docs/guide/es.md) · [Svenska](docs/guide/sv.md) ·
-[Українська](docs/guide/uk.md)
+[Українська](docs/guide/uk.md) · [فارسی](docs/guide/fa.md)
 
 NowCaption for OBS works on Windows, macOS and Linux, with OBS Studio 31 or newer.
 
