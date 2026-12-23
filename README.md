@@ -39,11 +39,12 @@ NowCaption for OBS works on Windows, macOS and Linux, with OBS Studio 31 or newe
 - **Word fixes and profanity filter.** Fix names and words the speech model mishears, such as
   obstudio → OBS Studio, or set how a word is spelled, such as OBS; and if you want, mask, hide or
   remove swear words.
-- **22 languages.** English, and Chinese (普通话), Croatian (Hrvatski), Czech (Čeština), Danish (Dansk), Dutch
-  (Nederlands), Finnish (Suomi), French (Français), German (Deutsch), Greek (Ελληνικά), Hungarian (Magyar), Italian
-  (Italiano), Japanese (日本語), Persian (فارسی), Polish (Polski), Portuguese (Português), Romanian (Română), Russian
-  (Русский), Slovak (Slovenčina), Spanish (Español), Swedish (Svenska) and Ukrainian (Українська). Each language is
-  downloaded once, when you choose it (about 120 MB; Chinese 166 MB), and kept on your computer.
+- **24 languages.** English, and Chinese (普通话), Croatian (Hrvatski), Czech (Čeština), Danish (Dansk), Dutch
+  (Nederlands), Finnish (Suomi), French (Français), German (Deutsch), Greek (Ελληνικά), Hebrew (עברית), Hungarian
+  (Magyar), Italian (Italiano), Japanese (日本語), Persian (فارسی), Polish (Polski), Portuguese (Português), Romanian
+  (Română), Russian (Русский), Slovak (Slovenčina), Spanish (Español), Swedish (Svenska), Turkish (Türkçe) and
+  Ukrainian (Українська). Each language is downloaded once, when you choose it (about 120 MB; Chinese 166 MB), and
+  kept on your computer.
 - **Light on your computer.** The speech model runs on one CPU thread, beside your game and your encoder; no
   graphics card is used for captions.
 

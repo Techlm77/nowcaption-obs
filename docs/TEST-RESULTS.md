@@ -438,6 +438,22 @@ on with Japanese characters, and none has a space there. Every other language's 
 rows of the caption source and of a Text source now share one function (`style/layout` `break_rows`), which breaks
 exactly where the two did unless a row would start with a small kana or ー.
 
+## Turkish (0.1.8)
+
+The Turkish pack (`nowcaption-tr-v1`, in every catalogue format) through the same comparison with the desktop app's
+engine (1.2.28) as the other languages, on the pack's own 400 held-out YouTube test clips (`tests/tools/jsonl_set.py`),
+played as one recording, so the rates differ a little from the pack's own (YouTube 6.04%).
+
+| Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay |
+|---|---|---|---|---|---|---|
+| YouTube, 400 clips (66 min) | WER | 6.1% | 6.2% | 0.55% | 352 / 400 | PASS |
+
+The replay made the app's 311,775 calls in the same order and showed all 17,792 caption updates and 655 lines
+identically. Turkish pairs İ with i and I with ı; the pack writes its own capitals, so the Captioner keeps its words as
+written and nothing is recased. **Stream captions** carry Turkish: it is written in Latin letters (`test-outputs`).
+Installed from a local copy of the language-packs release with `nowcaption-cli install tr`. Turkish has no profanity
+list yet.
+
 ## Not checked yet
 
 - **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the

@@ -177,7 +177,7 @@ int main()
 		      profanity_mode("remove") == ProfanityMode::Remove && profanity_mode("") == ProfanityMode::Off);
 	}
 	{ // the stream's caption track carries Latin letters only
-		for (const char *lang : {"en", "es", "fr", "de", "pt", "pl", "cs", "hr", "sk"})
+		for (const char *lang : {"en", "es", "fr", "de", "pt", "pl", "cs", "hr", "sk", "tr"})
 			CHECK(StreamCaptionsOutput::can_carry(lang));
 		for (const char *lang : {"zh", "ru", "uk", "el", "fa", "ar", "he", "ja", ""})
 			CHECK(!StreamCaptionsOutput::can_carry(lang));

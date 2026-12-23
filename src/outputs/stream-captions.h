@@ -28,6 +28,6 @@ private:
 inline bool StreamCaptionsOutput::can_carry(const std::string &language)
 {
 	static const std::set<std::string> latin = {"en", "cs", "da", "de", "es", "fi", "fr", "hr",
-						    "hu", "it", "nl", "pl", "pt", "ro", "sk", "sv"};
+						    "hu", "it", "nl", "pl", "pt", "ro", "sk", "sv", "tr"};
 	return latin.count(language) > 0;
 }
