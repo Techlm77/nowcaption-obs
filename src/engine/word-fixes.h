@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: word fixes: words the speech model mishears, and how to write them (the desktop app's
 // words.py WordFixes, ported line by line). Each fix is (heard, write). heard is what the model writes instead,
 // such as "obstudio" for "OBS Studio" (it was never taught some names); every time it says that, write is shown

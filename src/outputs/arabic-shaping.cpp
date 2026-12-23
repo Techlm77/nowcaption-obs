@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: Arabic-script letters in their joined forms (see arabic-shaping.h).
 #include "outputs/arabic-shaping.h"
 

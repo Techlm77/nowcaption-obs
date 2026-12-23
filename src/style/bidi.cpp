@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: right-to-left captions placed word by word (see bidi.h).
 #include "style/bidi.h"
 

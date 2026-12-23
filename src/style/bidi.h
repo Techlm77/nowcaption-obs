@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: captions in a language written right to left (Persian) placed word by word, by the rule the
 // desktop app and NowCaption Web use. A passage reads right to left when it has more right-to-left letters
 // (Unicode's bidi classes R and AL) than left-to-right ones (L). Each of its rows is then laid from the right:

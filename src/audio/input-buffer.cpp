@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: sound handed from OBS's audio thread to a caption worker (see input-buffer.h).
 #include "audio/input-buffer.h"
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of style/render: captions drawn in a few styles (with Qt's offscreen platform), checked by their
 // pixels, and saved as PNG files to look at: test-render OUT_DIR.
 #include "check.h"

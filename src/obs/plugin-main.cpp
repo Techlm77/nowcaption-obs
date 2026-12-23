@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 /*
 NowCaption for OBS: live captions for streams and videos, from NowCaption's own speech models.
 Copyright (C) 2026 Techlm77

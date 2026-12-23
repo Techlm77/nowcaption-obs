@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: Chinese text as words, as the desktop app's words.py handles it (see words.h).
 #include "engine/words.h"
 

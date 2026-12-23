@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: an installed language pack, as its manifest.json describes it. Every language but
 // English is a pack: a folder nowcaption-<language>-v<N>/ with the model's files and a manifest naming each
 // with its size and SHA-256. A pack counts as installed only when every file is there at that size (the

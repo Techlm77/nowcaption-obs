@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: each character's direction, for style/bidi.cpp: ranges of code points, in
 // order, from Unicode 16.0.0 (tests/tools/bidi_table.py writes this file).
 #pragma once

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of packs/sha256 against FIPS 180-4's examples.
 #include "check.h"
 #include "packs/sha256.h"

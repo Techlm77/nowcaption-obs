@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: how a caption source's captions look. The defaults are the NowCaption desktop app's
 // caption box: white text on a dark box, 78% opaque, with rounded corners, 2 rows, new words fading in and
 // rows gliding up. Each caption source has its own style, so scenes can look different. No OBS, no Qt here.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: language packs' manifests and the packs installed (the desktop app's packs.py checks,
 // one for one).
 #include "packs/manifest.h"

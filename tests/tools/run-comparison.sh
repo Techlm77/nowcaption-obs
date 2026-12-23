@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
 # The plugin's engine against the desktop app's on test sets: for each set, the Python engine (reference.py)
 # and the C++ engine (nowcaption-cli run) on the real models, compared (compare.py); and the app's Captioner
 # recorded (replay_record.py) and replayed through the port (nowcaption-cli replay).

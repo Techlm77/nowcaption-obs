@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Downloads and installs through a local http server, with no network at all (a network namespace with only
 # its own loopback): a real language pack installs; a redirect to plain http, a cut-off download, a damaged
 # one and a missing one are each refused with the reason, and leave nothing behind.

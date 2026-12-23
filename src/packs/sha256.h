@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: SHA-256 (FIPS 180-4), to check downloads and installed files.
 #pragma once
 

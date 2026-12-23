@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: how a caption source's captions look (see caption-style.h).
 #include "style/caption-style.h"
 

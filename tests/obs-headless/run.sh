@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
 # NowCaption for OBS in a real OBS, headless and sealed off from the desktop: a fresh OBS profile in a
 # temporary folder (its own HOME and XDG folders), its own X server (Xvfb, software OpenGL), a private D-Bus
 # with nothing on it, no network at all (a network namespace), and no sound server (PULSE_SERVER points

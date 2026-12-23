@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: each language's model files and how it decodes. English is NowCaption's own model with
 // the English punctuation model: the same files as the desktop app's (its models-v4 release and
 // sherpa-onnx's punctuation-models release), downloaded from NowCaption's Hugging Face repository, where they

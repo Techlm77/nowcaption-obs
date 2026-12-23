@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: a caption source's captions drawn into an image with Qt, in its style: the box, the
 // shadow, the outline and the text, the newest rows of the passage, gliding up and fading in as they come.
 // Qt's font matching gives the same font names as OBS's font picker on every platform. The image is

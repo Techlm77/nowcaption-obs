@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of util/json: strict reading.
 #include "check.h"
 #include "util/json.h"

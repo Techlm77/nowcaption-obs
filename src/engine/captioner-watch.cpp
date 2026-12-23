@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the Captioner's overlap fix (the desktop app's Captioner.unstick, ported). Two people
 // talking at once: the model follows the louder voice, and when that voice stops it can ignore the one still
 // talking until the overlap leaves its memory of the last 5.6 s of sound, so captions stopped for 5 to 8 s.

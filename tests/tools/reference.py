@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """The desktop app's own engine on a set of test clips, fed exactly as tests/nowcaption-cli feeds the
 plugin's C++ engine, so the two can be compared (tests/compare.py).
 

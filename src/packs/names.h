@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: checks of what a catalogue or a pack's manifest says. Only plain names pass: a pack's
 // files must stay inside its folder, whatever a catalogue or an archive says.
 #pragma once

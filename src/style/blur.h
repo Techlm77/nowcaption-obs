@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: a soft drop shadow: three box blurs in a row look like a Gaussian blur, at a cost that
 // does not grow with the radius.
 #pragma once

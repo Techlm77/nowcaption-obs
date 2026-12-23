@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: captions written into an existing Text source (Text (GDI+) on Windows, Text (FreeType 2)
 // elsewhere), chosen by name, for streamers who already have a text style they like. Rows written right to left
 // (Persian) are made ready for the kind of source (outputs/rtl-rows.h).

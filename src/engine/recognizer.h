@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the speech model as the Captioner sees it. SherpaRecognizer runs NowCaption's
 // streaming transducer through sherpa-onnx's C API; tests can give the Captioner another Recognizer.
 #pragma once

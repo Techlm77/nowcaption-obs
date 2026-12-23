@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: downloading, checking and installing the languages. This is the only part of the plugin
 // that goes online, and only when the user presses Download (or Check for new languages). Nothing is sent but
 // the requests for the files; audio never leaves the computer.

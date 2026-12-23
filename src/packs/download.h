@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: one https download with libcurl, into a file or memory, cut off at a size limit, its
 // SHA-256 worked out on the way. Redirects are followed to https addresses only (GitHub and Hugging Face send
 // downloads on to another one). Blocks: run it on a thread of its own.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the thread a NowCaption filter captions on (see caption-worker.h).
 #include "audio/caption-worker.h"
 

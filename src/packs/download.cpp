@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: one https download with libcurl (see download.h).
 #include "packs/download.h"
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of packs/tar and packs/install: a language pack's archive is installed only if it is exactly what a
 // pack should be, and nothing is ever written outside the models folder, whatever the archive holds.
 #include "check.h"

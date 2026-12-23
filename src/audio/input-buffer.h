@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: sound handed from OBS's audio thread to a caption worker. The audio thread only mixes
 // it down to one channel and appends it here (it must never wait for anything slow); the worker takes all
 // that is waiting. At most MAX_SECONDS wait: if the computer falls that far behind, the oldest is dropped.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: captions written into an existing Text source (see text-source.h).
 #include "outputs/text-source.h"
 

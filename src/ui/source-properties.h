@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: a NowCaption caption source's settings: which audio source's captions it shows, and how
 // they look (font, colours, outline, shadow, box, layout, motion), each source on its own.
 #pragma once

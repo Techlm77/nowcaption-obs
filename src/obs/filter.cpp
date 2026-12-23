@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the NowCaption audio filter, as OBS sees it. It joins the parts: OBS's audio thread puts
 // the sound into an InputBuffer (and passes it on unchanged); a CaptionWorker captions it on its own thread;
 // what it hears goes to the outputs: the CaptionFeed that caption sources show, a Text source, the stream's

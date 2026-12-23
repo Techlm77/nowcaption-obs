@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: Arabic-script letters (Persian) in their joined forms, for a Text source that draws each
 // character as it is and joins nothing (OBS's Text (FreeType 2) source). Each letter becomes the form Unicode's
 // Arabic presentation forms give it where it stands: alone, ending a run of joined letters, starting one or inside

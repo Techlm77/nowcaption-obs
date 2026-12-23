@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the recogniser's text from its tokens (the desktop app's engine/tokens.py).
 //
 // sherpa-onnx's greedy search lets the model emit up to 10 tokens on one 80 ms frame; once a word is in its

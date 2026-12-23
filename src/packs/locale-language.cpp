@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the default caption language from OBS's locale (see locale-language.h).
 #include "packs/locale-language.h"
 

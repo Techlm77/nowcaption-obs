@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: a test-only OBS module that drives one headless run (tests/obs-headless/run.sh): once
 // OBS has loaded, it records for NOWCAPTION_TEST_RECORD_S seconds, takes screenshots of the program output
 // on the way, then writes what the Text source shows to NOWCAPTION_TEST_OUT/text-source.txt and a `done`

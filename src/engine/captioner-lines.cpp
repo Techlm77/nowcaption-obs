@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the Captioner's lines made into the caption passage (the desktop app's
 // engine/captioner.py, ported line by line). The newest LIVE_LINES finished lines and the words being spoken
 // are punctuated together, so phrases split at pauses still read as sentences; older lines keep the

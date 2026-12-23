@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of the outputs' OBS-free parts: rows for a Text source and the stream (outputs/caption-rows), Persian rows
 // made ready for OBS's Text sources (outputs/rtl-rows, outputs/arabic-shaping), subtitle files (outputs/srt), and
 // the feed caption sources read (outputs/caption-feed).

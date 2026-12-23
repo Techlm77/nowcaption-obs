@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the caption passage as a few rows of plain text, for the outputs that take text: a Text
 // source, and the captions sent in the stream. It decides what to show and when: the newest rows of the words
 // still visible, cleared after a silence, sent no more often than the output can take. No OBS in here.

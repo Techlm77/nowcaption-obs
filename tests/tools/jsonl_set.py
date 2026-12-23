@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """A test set from a language pack's own test clips: a test.jsonl of {id, audio, text} (audio: a 16 kHz mono
 16-bit WAV file, relative to the .jsonl's folder), every clip in its order, written in NowCaption Web's
 test/lang_clips.py form for tests/tools/reference.py and nowcaption-cli: OUT_DIR/SET/items.json with the same lead

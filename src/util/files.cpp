@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: files by UTF-8 path (see files.h).
 #include "util/files.h"
 

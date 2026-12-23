@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of engine/word-fixes, word fixes, ported from the desktop app's tests/engine/test_words.py
 // (WordFixTests, CaptionerWordTests and the Chinese fix): fixes for words the model mishears and the user's
 // spelling, alone and in the Captioner; and word fixes as the filter's settings keep them.

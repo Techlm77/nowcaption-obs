@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of engine/captioner with a scripted recogniser: line ends at pauses, the restart after digital silence,
 // late marks of a cased model, the overlap fix, and final lines. (tests/tools/replay_record.py and
 // `nowcaption-cli replay` check the port against the desktop app call for call, on real models.)

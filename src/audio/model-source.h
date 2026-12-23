@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: where a caption worker gets a language's models from (packs::Languages in the plugin, a
 // fake in tests).
 #pragma once

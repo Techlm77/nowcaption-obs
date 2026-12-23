@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the visible words wrapped into rows (see layout.h).
 #include "style/layout.h"
 

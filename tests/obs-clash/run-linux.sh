@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Two ONNX Runtimes in one OBS on Linux: LocalVocal 0.6.2 (its official build, which brings its own ONNX Runtime
 # 1.20.1 as a shared library) is loaded before every other plugin, then NowCaption for OBS (sherpa-onnx and ONNX
 # Runtime 1.28.2 linked into nowcaption-obs.so, their symbols kept private). Both must load, NowCaption must caption

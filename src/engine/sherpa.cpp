@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: NowCaption's streaming transducer and the English punctuation model through
 // sherpa-onnx's C API, set up as the desktop app's engine/models.py sets them up.
 #include "engine/recognizer.h"

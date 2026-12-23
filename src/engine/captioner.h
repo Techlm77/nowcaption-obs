@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: caption text from 16 kHz audio, as the desktop app's Captioner makes it
 // (src/nowcaption/engine/captioner.py, ported line by line; NowCaption Web's captioner.js is the same port
 // in JavaScript). In short:

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the profanity filter. Words from a list for the caption language are masked ("f***": the
 // first letter kept), hidden ("****") or removed, as the user chose; it is off unless they turn it on. Words
 // are matched whole (and a phrase of several words, word for word), after the word fixes, without case but with

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the unit tests' few checks. Each test program prints what failed and exits non-zero.
 #pragma once
 

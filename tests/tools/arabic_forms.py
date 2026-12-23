@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Writes src/outputs/arabic-forms.h: each Arabic-script letter's joined forms (isolated, final, initial, medial),
 and lam with alef as one, from Unicode's compatibility decompositions of the Arabic presentation forms (U+FB50 to
 U+FDFF and U+FE70 to U+FEFF, Python's unicodedata), for outputs/arabic-shaping.cpp. A letter with an initial or
@@ -27,6 +28,7 @@ def main():
         elif len(chars) == 2 and chars[0] == 0x0644 and chars[1] in ALEFS:
             lam_alef.setdefault(chars[1], {})[tag] = cp
     out = sys.stdout
+    out.write('// SPDX-License-Identifier: GPL-2.0-or-later\n')
     out.write('// NowCaption for OBS: Arabic-script letters\' joined forms, for outputs/arabic-shaping.cpp, from Unicode '
               f'{unicodedata.unidata_version}\'s\n// compatibility decompositions (tests/tools/arabic_forms.py writes '
               'this file). 0: no such form.\n#pragma once\n\n// clang-format off\n'

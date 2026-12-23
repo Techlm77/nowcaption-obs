@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the thread a NowCaption filter captions on. It takes the sound OBS's audio thread left
 // in an InputBuffer, resamples it to 16 kHz and feeds it in 40 ms blocks of 16-bit samples to NowCaption's
 // Captioner, exactly as the desktop app feeds its own, on one recogniser thread (NowCaption's CPU budget).

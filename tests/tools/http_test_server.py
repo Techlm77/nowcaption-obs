@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """A local http server for the download tests (test-download.sh), on 127.0.0.1 only:
     /<file>            the file from DIR
     /redirect/<file>   a redirect to the plain http address of the file (must be refused: https only)

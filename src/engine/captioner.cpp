@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the Captioner from audio to lines: the stream, its warm-up, decoding, line ends at
 // pauses, and the restarts after digital silence (the desktop app's engine/captioner.py, ported line by line;
 // see captioner.h). captioner-lines.cpp makes the lines into the caption passage; captioner-watch.cpp is the

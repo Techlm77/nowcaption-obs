@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: what differs between Windows, macOS and Linux (see platform.h).
 #include "platform/platform.h"
 

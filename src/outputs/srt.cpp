@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: subtitle files beside recordings (see srt.h).
 #include "outputs/srt.h"
 

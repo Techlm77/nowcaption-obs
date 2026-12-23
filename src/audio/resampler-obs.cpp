@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: resampling to 16 kHz with OBS's own resampler (libobs' audio_resampler).
 #include "audio/resampler.h"
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: where each language's model files are and how it decodes (see models.h).
 #include "packs/models.h"
 

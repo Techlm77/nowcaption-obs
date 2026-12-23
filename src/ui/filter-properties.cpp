@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the NowCaption filter's settings (see filter-properties.h).
 #include "ui/filter-properties.h"
 

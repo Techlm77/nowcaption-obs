@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
 # LocalVocal for Linux (royshil/obs-localvocal 0.6.2, its official "generic" .deb, SHA-256 checked), made into a
 # user plugin folder: OUT/obs-localvocal/bin/64bit/obs-localvocal.so with its own libraries beside it (among them
 # its own ONNX Runtime, libonnxruntime.so.1.20.1) and OUT/obs-localvocal/data. It is built on Ubuntu 22.04: on other

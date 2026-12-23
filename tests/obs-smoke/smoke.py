@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """NowCaption for OBS in the official OBS Studio on a CI runner (macOS, Windows or Ubuntu), the way a user runs it:
 OBS's own settings folder gets a test profile and scene, English is fetched from where the plugin fetches it
 (each file SHA-256 checked against src/packs/models.cpp), and OBS starts recording a Media Source playing

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: unpacking a language pack's archive safely (see tar.h).
 #include "packs/tar.h"
 

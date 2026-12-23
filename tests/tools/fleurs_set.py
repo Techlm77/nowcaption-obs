@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """A test set from FLEURS' own files (google/fleurs on Hugging Face: data/<code>/test.tsv and audio/test.tar.gz,
 CC-BY-4.0), for languages the desktop app's older check kit has no clips of (Croatian, Slovak). It picks N
 different sentences of the test split, one recording each, with random.Random(0), and writes them in NowCaption

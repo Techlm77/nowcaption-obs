@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: downloading, checking and installing the languages (see install.h).
 #include "packs/install.h"
 

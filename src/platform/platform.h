@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: everything that differs between Windows, macOS and Linux, in one place.
 #pragma once
 

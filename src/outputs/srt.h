@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: a subtitle file (.srt) beside each recording, made from the caption lines heard while it
 // recorded. A cue per line, from when it was first shown (half a second after it was spoken, so a cue starts
 // that much earlier) until the next one starts: at least 1 s and at most 7 s on screen, the last for as long

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: captions sent in the stream itself (see stream-captions.h).
 #include "outputs/stream-captions.h"
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: unpacking a language pack's archive (tar, gzip-compressed or not) safely. The archive
 // must hold just one folder with only regular files in it, each with a plain name: no links, devices, other
 // folders or paths elsewhere (the desktop app's installer.members). Anything else stops the unpacking, so a

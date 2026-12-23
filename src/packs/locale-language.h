@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: which language to caption by default, from the language OBS shows its own words in
 // (OBS starts in the system's language), so a Spanish or Chinese user isn't greeted with English.
 #pragma once

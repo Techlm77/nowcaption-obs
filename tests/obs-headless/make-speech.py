@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Speech for the headless OBS test: real recordings (16 kHz mono WAV, e.g. LibriSpeech's, CC-BY-4.0) one after
 another with a pause between them, as a video with speech would play, and their references.
 

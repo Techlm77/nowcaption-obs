@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the checks that names, digests and numbers from a catalogue or a manifest are what
 // they should be (the desktop app's catalogue.py and packs.py patterns), shared by the packs module.
 #include "packs/names.h"

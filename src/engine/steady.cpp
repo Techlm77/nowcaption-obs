@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the desktop app's engine/steady.py, ported (see steady.h).
 #include "engine/steady.h"
 

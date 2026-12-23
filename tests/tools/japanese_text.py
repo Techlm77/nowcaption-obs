@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Japanese text as its error rate is counted: by characters, in the form the Japanese pack's own test results use
 (its README: "character error rate"). NFKC (full-width letters and digits become ASCII, half-width katakana
 full-width), Latin letters in lower case, digits written as kanji numerals (2024 -> 二千二十四, 3.5 -> 三点五), and

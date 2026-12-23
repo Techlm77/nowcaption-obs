@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: captions shared between filters and caption sources (see caption-feed.h).
 #include "outputs/caption-feed.h"
 

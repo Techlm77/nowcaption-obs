@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: rows of captions written right to left (Persian) made ready for the kind of Text source they
 // go to. A passage reads right to left by style/bidi's rule (more right-to-left letters than left-to-right ones).
 //   - Text (FreeType 2) (Linux, macOS) draws each character as it is, left to right: it neither joins

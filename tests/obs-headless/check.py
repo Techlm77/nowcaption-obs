@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Scores a headless OBS run (run.sh): the plugin loaded and captioned, the Text source shows captions, the
 subtitle file beside the recording has the speech's words (word error rate against the references), the
 recording and screenshots exist. Prints a summary; exits non-zero if something is missing.

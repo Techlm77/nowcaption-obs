@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: what OBS is sending out (see live-outputs.h).
 #include "outputs/live.h"
 

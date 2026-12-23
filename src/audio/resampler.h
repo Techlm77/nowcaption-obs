@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: mono sound at OBS's rate made into 16 kHz, the rate NowCaption's models hear.
 // resampler-obs.cpp does it with OBS's own resampler; tests give the worker their own.
 #pragma once

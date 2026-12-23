@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the profanity filter (see profanity.h).
 #include "outputs/profanity.h"
 

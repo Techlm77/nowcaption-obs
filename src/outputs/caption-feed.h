@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: captions shared between the NowCaption filter that hears them and the caption
 // sources that show them. Each filter publishes a CaptionFeed under the UUID of the audio source it is on;
 // a caption source reads the feed of the audio source it was set to show.

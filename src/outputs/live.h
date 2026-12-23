@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: what OBS is sending out, from its front end's events: whether a stream, recording or
 // the virtual camera is running (caption sources show their sample text only when nothing is), captions sent
 // in the stream itself (for the platforms that show them), and recordings starting and stopping

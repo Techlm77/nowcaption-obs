@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of audio/input-buffer and audio/caption-worker: sound from OBS's audio thread reaches the Captioner,
 // the language's models load (or the filter says what to download), silence is fed when the sound stops.
 #include "check.h"

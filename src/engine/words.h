@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: Chinese and Japanese text as words (the desktop app's words.py). They put no spaces between
 // words, and the engine handles text as words split at spaces, so inside it each Chinese character is a word
 // of its own: spaced() puts a space wherever one such word ends and the next begins, and joined()/unspaced()

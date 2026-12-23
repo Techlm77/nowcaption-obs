@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the caption passage as words on screen (see word-tracker.h).
 #include "style/word-tracker.h"
 

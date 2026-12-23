@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Every language, one after another, in OBS on Windows, for people to watch: a scene with a label naming the
 language, a Media Source playing a few FLEURS sentences of it (monitoring off) with the NowCaption filter on it, and
 a NowCaption Captions source showing what it hears; a hidden Text source gets the same captions so they can be read

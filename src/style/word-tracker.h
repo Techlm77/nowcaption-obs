@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the caption passage as words on screen. WordTracker follows the passage from one
 // update to the next, so each word keeps the time it appeared (for the fade-in), and words hidden after a
 // silence stay hidden while the next ones come. wrap_chars() makes rows for a Text source.

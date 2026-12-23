@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the catalogue of languages (the desktop app's catalogue.py checks, one for one).
 #include "packs/catalogue.h"
 

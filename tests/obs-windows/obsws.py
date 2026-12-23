@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """A small obs-websocket 5 client, standard library only, for the Windows test (run.sh): OBS in the VM is reached
 through an SSH tunnel to its 127.0.0.1, so its websocket server is never on any network.
 

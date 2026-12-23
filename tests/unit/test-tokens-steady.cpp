@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of engine/tokens (copies of a word on one frame) and engine/steady (beam search text held steady).
 #include "check.h"
 #include "engine/steady.h"

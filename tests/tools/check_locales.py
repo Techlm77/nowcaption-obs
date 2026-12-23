@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """NowCaption for OBS: checks the interface translations (data/locale/*.ini) and the translated guides.
 
 Every locale must have exactly en-US.ini's keys, in the same order, with the same blank lines and comments,

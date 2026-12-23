@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: a caption source's captions drawn with Qt (see render.h).
 #include "style/render.h"
 

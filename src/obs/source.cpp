@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the NowCaption caption source, as OBS sees it. Each frame (on OBS's graphics thread) it
 // reads the captions of the audio source it is set to (the CaptionFeed its NowCaption filter publishes), draws
 // them in its style with CaptionRenderer when they changed or something moves, and shows the image as a

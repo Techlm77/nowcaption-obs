@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the languages on this computer and their downloads, shared by every NowCaption filter.
 // Downloads run one at a time on a thread of their own; filters ask for a language's state when they draw
 // their settings, and load its models through ModelSource. No OBS in here: the plugin gives it its folders.

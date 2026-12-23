@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: captions sent in the stream itself, on OBS's caption track, for the
 // platforms that show them to viewers. OBS shows each caption it is given for its time and then the next, so a
 // new one goes at most every INTERVAL_S, with the newest words in two rows of 32 characters (the caption track's row).

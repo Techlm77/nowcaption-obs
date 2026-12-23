@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: how captions move, with the desktop app's timings (style.py, ui/caption_text.py): rows
 // glide up a row in 200 ms instead of jumping, new words fade in over 120 ms (times the word speed), and the
 // captions fade in and out in 200 and 150 ms. Pure maths, no OBS or Qt.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: right-to-left rows made ready for a Text source (see rtl-rows.h).
 #include "outputs/rtl-rows.h"
 

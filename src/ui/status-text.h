@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the states of languages and filters, in the words the settings show (from the locale
 // files, data/locale/*.ini).
 #pragma once

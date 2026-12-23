@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the pieces of Python's string handling the engine needs (split, strip, isspace,
 // isalnum, lower/upper, islower/isupper). The desktop app counts text in characters and the Captioner keeps
 // character offsets into the recogniser's text, so the engine works on UTF-32 strings (one char32_t per

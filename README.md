@@ -147,8 +147,10 @@ cmake -B build -DBUILD_TESTS=ON && cmake --build build && ctest --test-dir build
 
 NowCaption™ is a trademark of Techlm77.
 
-- This plugin: GPL-2.0-or-later (it links OBS Studio's libobs). Its speech engine is a port of the NowCaption
-  desktop app's engine (MIT, © Techlm77).
+- This plugin: GPL-2.0-or-later (it links OBS Studio's libobs): the GNU General Public License version 2, or
+  (at your option) any later version. [LICENSE](LICENSE) holds the version 2 text, and every source file says
+  `SPDX-License-Identifier: GPL-2.0-or-later`. Its speech engine is a port of the NowCaption desktop app's engine
+  (MIT, © Techlm77).
 - Speech models: NowCaption's own, CC-BY-4.0, trained from NVIDIA's FastConformer models (CC-BY-4.0); each
   language pack's `manifest.json` and `README.txt` list the speech and transcripts it was trained on, each with
   its licence.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """A recording of the desktop app's Captioner at work, to check the plugin's port of it apart from the speech
 engine (`nowcaption-cli replay`). The real models decode the clips, fed as tests/reference.py feeds them, and
 every call the Captioner makes to them is written down in order: each stream made, the audio accepted (its

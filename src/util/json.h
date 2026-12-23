@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: a small JSON reader for the language catalogue and pack manifests (and the tests'
 // clip lists). Strict: anything that is not JSON is an error.
 #pragma once

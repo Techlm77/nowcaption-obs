@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of packs/catalogue, packs/manifest, packs/names, packs/models and packs/locale-language: what a
 // catalogue or a manifest may say, and what the plugin makes of it.
 #include "check.h"

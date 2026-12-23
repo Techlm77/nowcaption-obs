@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of engine/text and engine/words: Python's string handling and Chinese as words.
 #include "check.h"
 #include "engine/text.h"

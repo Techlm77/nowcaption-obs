@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """The headless test's scene collection (OBS 33's JSON): a Media Source playing the speech, with the NowCaption
 filter on it writing into a Text (FreeType 2) source, and a NowCaption Captions source showing the same captions.
 

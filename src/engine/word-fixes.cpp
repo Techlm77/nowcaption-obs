@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: word fixes (see word-fixes.h).
 #include "engine/word-fixes.h"
 

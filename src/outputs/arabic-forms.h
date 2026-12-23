@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: Arabic-script letters' joined forms, for outputs/arabic-shaping.cpp, from Unicode 16.0.0's
 // compatibility decompositions (tests/tools/arabic_forms.py writes this file). 0: no such form.
 #pragma once

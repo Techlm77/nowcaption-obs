@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: text that a beam search may still change, held steady once it has been on screen a while
 // (the desktop app's engine/steady.py). Greedy search never takes a token back; beam search (Chinese) gives its
 // best guess so far, and a later syllable can rewrite words already shown. Words that change after they have

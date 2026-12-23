@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: SHA-256 (see sha256.h).
 #include "packs/sha256.h"
 

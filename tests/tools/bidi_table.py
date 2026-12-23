@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Writes src/style/bidi-table.h: every character's direction as style/bidi.cpp needs it, from Python's own
 Unicode data (unicodedata.bidirectional, as the desktop app reads it): L (left to right), R (Unicode's R and AL:
 right to left), EN and AN (digits); every other class is Other and is left out. Characters not assigned yet go
@@ -24,6 +25,7 @@ def main():
     if prev not in (None, 'Other'):
         ranges.append((start, 0x10FFFF, prev))
     out = sys.stdout
+    out.write('// SPDX-License-Identifier: GPL-2.0-or-later\n')
     out.write('// NowCaption for OBS: each character\'s direction, for style/bidi.cpp: ranges of code points, in\n'
               f'// order, from Unicode {unicodedata.unidata_version} (tests/tools/bidi_table.py writes this file).\n'
               '#pragma once\n\n// clang-format off\n'

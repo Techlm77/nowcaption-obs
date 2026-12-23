@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """The portable OBS configuration for the Windows test (run.sh): a profile that records with x264 into REC_DIR,
 the headless test's scene (tests/obs-headless/scene.py, with Windows' Text (GDI+) source), and obs-websocket on
 127.0.0.1-reachable port 4455 with a password. It goes in the portable OBS folder as config/.

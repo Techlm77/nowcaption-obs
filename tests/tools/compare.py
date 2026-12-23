@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Compare the plugin's C++ engine with the desktop app's Python engine on the same clips: the error rate of
 each against the clips' references, and how far the two are from each other.
 

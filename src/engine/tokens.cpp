@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the desktop app's engine/tokens.py, ported (see tokens.h).
 #include "engine/tokens.h"
 

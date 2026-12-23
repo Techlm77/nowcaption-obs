@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the caption passage as a few rows of plain text (see caption-rows.h).
 #include "outputs/caption-rows.h"
 

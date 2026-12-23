@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the plugin's engine from the command line, for tests.
 //
 //   nowcaption-cli run SET_DIR OUT.json (--models DIR | --pack FOLDER) [--words WORDS.json]

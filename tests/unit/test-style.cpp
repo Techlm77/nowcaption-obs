@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of the style's maths: words followed from update to update (style/word-tracker), rows
 // (style/layout), right-to-left rows (style/bidi), motion (style/motion) and colours (style/caption-style).
 #include "check.h"

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: a soft drop shadow (see blur.h).
 #include "style/blur.h"
 
