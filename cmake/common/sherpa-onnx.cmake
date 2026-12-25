@@ -66,6 +66,16 @@ if(NOT SHERPA_ONNX_ROOT)
   set(SHERPA_ONNX_ROOT "${_sherpa_deps}/${_sherpa_name}")
 endif()
 
+# ONNX Runtime's own list of the code inside it goes in data/licences, so in every package (not kept in git).
+set(_onnxruntime_notices "${CMAKE_SOURCE_DIR}/data/licences/onnxruntime-ThirdPartyNotices.txt")
+file(
+  DOWNLOAD
+    "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.28.2/ThirdPartyNotices.txt"
+    "${_onnxruntime_notices}"
+  EXPECTED_HASH SHA256=0e07b95f3a8d6230037707c5c4a2b554d12c4cb67369669ac255635528ffcee2
+  TLS_VERIFY ON
+)
+
 set(_sherpa_lib "${SHERPA_ONNX_ROOT}/lib")
 set(SHERPA_ONNX_RUNTIME_FILES "")
 

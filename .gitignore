@@ -36,3 +36,6 @@ __pycache__/
 
 # Test output (pictures and logs from local runs)
 /tests/out/
+
+# Fetched when configuring (cmake/common/sherpa-onnx.cmake)
+/data/licences/onnxruntime-ThirdPartyNotices.txt

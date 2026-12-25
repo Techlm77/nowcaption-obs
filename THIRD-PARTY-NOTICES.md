@@ -27,12 +27,21 @@ following, each under its own licence.
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
 
-## sherpa-onnx 2.0.1 (shipped as a shared library; its C API header is in `third_party/sherpa-onnx/`)
+## sherpa-onnx 2.0.1 (built into the plugin; its C API header is in `third_party/sherpa-onnx/`)
 
 Copyright k2-fsa. Apache License 2.0: [third_party/sherpa-onnx/LICENSE](third_party/sherpa-onnx/LICENSE).
 https://github.com/k2-fsa/sherpa-onnx
 
-## ONNX Runtime (shipped as a shared library with sherpa-onnx)
+sherpa-onnx contains [kaldi-native-fbank](https://github.com/csukuangfj/kaldi-native-fbank),
+[kaldi-decoder](https://github.com/k2-fsa/kaldi-decoder), [kaldifst](https://github.com/k2-fsa/kaldifst),
+[OpenFst](https://www.openfst.org) and [simple-sentencepiece](https://github.com/pkufool/simple-sentencepiece) (Apache-2.0),
+[Eigen](https://eigen.tuxfamily.org) (MPL-2.0), [KISS FFT](https://github.com/mborgerding/kissfft) (BSD-3-Clause),
+[Darts-clone](https://github.com/s-yata/darts-clone) and [fastcluster](https://github.com/csukuangfj/hclust-cpp)
+(BSD-2-Clause), [JSON for Modern C++](https://github.com/nlohmann/json) and
+[utf8proc](https://github.com/JuliaStrings/utf8proc) (MIT). Their notices, and every licence text here, are in
+[data/licences](data/licences), which is part of every download.
+
+## ONNX Runtime (built into the plugin with sherpa-onnx)
 
     MIT License
 
