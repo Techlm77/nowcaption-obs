@@ -1,7 +1,8 @@
 Third-party notices
 
-NowCaption for OBS is licensed GPL-2.0-or-later (LICENSE.txt, beside this file). It contains the code below, each part
-under its own licence. The speech models and languages are downloaded when you ask for them, and are not part of the
+NowCaption for OBS is licensed GPL-2.0-or-later: you may use it under version 2 of the GNU General Public License or, at
+your option, any later version. LICENSE.txt, beside this file, is the text of version 2. The plugin contains the code
+below, each part under its own licence. The speech models and languages are downloaded when you ask for them, and are not part of the
 plugin: https://github.com/Techlm77/nowcaption-obs/blob/main/THIRD-PARTY-NOTICES.md
 
 ====================================================================================================

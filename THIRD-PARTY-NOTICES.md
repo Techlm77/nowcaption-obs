@@ -1,7 +1,10 @@
 # Third-party notices
 
-NowCaption for OBS is licensed GPL-2.0-or-later (see [LICENSE](LICENSE)). It contains or downloads the
-following, each under its own licence.
+NowCaption for OBS is licensed GPL-2.0-or-later: you may use it under version 2 of the GNU General Public License or,
+at your option, any later version. [LICENSE](LICENSE) is the text of version 2; it is the same for every GPL version 2
+project, so the "or later" is said here, in the [README](README.md#credits-and-licences) and in every source file.
+
+It contains or downloads the following, each under its own licence.
 
 ## NowCaption (the desktop app's speech engine, ported to C++ in `src/engine/`, `src/packs/`)
 
