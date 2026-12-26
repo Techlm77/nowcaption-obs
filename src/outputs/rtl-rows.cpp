@@ -179,3 +179,8 @@ std::string rows_for_text_source(const std::string &rows, TextSourceKind kind)
 	}
 	return out;
 }
+
+bool text_source_cannot_show(const std::string &language, TextSourceKind kind)
+{
+	return kind == TextSourceKind::FreeType2 && language == "hi";
+}

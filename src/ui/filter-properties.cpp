@@ -44,6 +44,21 @@ void show_profanity_note(obs_properties_t *props, obs_data_t *settings)
 				 mode != "off" && !mode.empty() && !has_profanity_list(lang.empty() ? "en" : lang));
 }
 
+// The note under the Text source when that kind of source cannot show the language: Hindi in a Text (FreeType 2)
+// source (outputs/rtl-rows.h text_source_cannot_show).
+void show_text_note(obs_properties_t *props, obs_data_t *settings)
+{
+	std::string lang = obs_data_get_string(settings, S_LANGUAGE),
+		    name = obs_data_get_string(settings, S_TEXT_SOURCE);
+	TextSourceKind kind = TextSourceKind::Other;
+	if (obs_source_t *s = name.empty() ? nullptr : obs_get_source_by_name(name.c_str())) {
+		kind = TextSourceOutput::kind_of(s);
+		obs_source_release(s);
+	}
+	obs_property_set_visible(obs_properties_get(props, "text_note"),
+				 text_source_cannot_show(lang.empty() ? "en" : lang, kind));
+}
+
 struct Context {
 	obs_weak_source_t *filter;
 	std::function<std::string()> status;
@@ -102,6 +117,13 @@ bool language_changed(void *data, obs_properties_t *props, obs_property_t *, obs
 	obs_property_set_visible(obs_properties_get(props, "cancel"), busy);
 	obs_property_set_visible(obs_properties_get(props, "cea_note"), !StreamCaptionsOutput::can_carry(lang));
 	show_profanity_note(props, settings);
+	show_text_note(props, settings);
+	return true;
+}
+
+bool text_source_changed(void *, obs_properties_t *props, obs_property_t *, obs_data_t *settings)
+{
+	show_text_note(props, settings);
 	return true;
 }
 
@@ -160,6 +182,11 @@ void add_text_group(obs_properties_t *props)
 	obs_property_list_add_string(sources, obs_module_text("TextSource.None"), "");
 	obs_enum_sources(add_text_source, sources);
 	obs_property_set_long_description(sources, obs_module_text("TextSource.Help"));
+	obs_property_set_modified_callback2(sources, text_source_changed, nullptr);
+	obs_property_t *note =
+		obs_properties_add_text(g, "text_note", obs_module_text("TextSource.NoShaping"), OBS_TEXT_INFO);
+	obs_property_text_set_info_type(note, OBS_TEXT_INFO_WARNING);
+	obs_property_set_visible(note, false);
 	obs_properties_add_int(g, S_TEXT_ROWS, obs_module_text("TextLines"), 1, 10, 1);
 	obs_properties_add_int(g, S_TEXT_COLUMNS, obs_module_text("TextChars"), 10, 200, 1);
 	obs_properties_add_bool(g, S_TEXT_UPPER, obs_module_text("Uppercase"));

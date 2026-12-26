@@ -2,8 +2,6 @@
 // NowCaption for OBS: captions written into an existing Text source (see text-source.h).
 #include "outputs/text-source.h"
 
-#include "outputs/rtl-rows.h"
-
 #include <cstring>
 
 TextSourceOutput::~TextSourceOutput()
@@ -13,8 +11,16 @@ TextSourceOutput::~TextSourceOutput()
 
 bool TextSourceOutput::is_text_source(obs_source_t *source)
 {
-	const char *id = obs_source_get_unversioned_id(source);
-	return id && (!strcmp(id, "text_gdiplus") || !strcmp(id, "text_ft2_source"));
+	return kind_of(source) != TextSourceKind::Other;
+}
+
+TextSourceKind TextSourceOutput::kind_of(obs_source_t *source)
+{
+	const char *id = source ? obs_source_get_unversioned_id(source) : nullptr;
+	return !id                              ? TextSourceKind::Other
+	       : !strcmp(id, "text_ft2_source") ? TextSourceKind::FreeType2
+	       : !strcmp(id, "text_gdiplus")    ? TextSourceKind::GdiPlus
+						: TextSourceKind::Other;
 }
 
 void TextSourceOutput::configure(const std::string &source_name, const CaptionRows::Options &options)
@@ -53,12 +59,9 @@ void TextSourceOutput::tick(double now)
 	obs_source_t *s = target();
 	if (!s)
 		return;
-	if (is_text_source(s)) {
+	TextSourceKind kind = kind_of(s);
+	if (kind != TextSourceKind::Other) {
 		// right-to-left rows made ready for the kind of source (outputs/rtl-rows.h)
-		const char *id = obs_source_get_unversioned_id(s);
-		TextSourceKind kind = !strcmp(id, "text_ft2_source") ? TextSourceKind::FreeType2
-				      : !strcmp(id, "text_gdiplus")  ? TextSourceKind::GdiPlus
-								     : TextSourceKind::Other;
 		obs_data_t *d = obs_data_create();
 		obs_data_set_string(d, "text", rows_for_text_source(*text, kind).c_str());
 		obs_source_update(s, d);

@@ -42,7 +42,7 @@ def main():
     out, refs = Path(sys.argv[1]), json.loads(Path(sys.argv[2]).read_text())
     language = sys.argv[3] if len(sys.argv) > 3 else 'en'
     names = {'en': 'English', 'zh': 'Chinese', 'es': 'Spanish', 'de': 'German', 'fr': 'French', 'fa': 'Persian',
-             'ja': 'Japanese'}
+             'ja': 'Japanese', 'hi': 'Hindi'}
     count = japanese_units if language == 'ja' else words
     log = (out / 'obs-log.txt').read_text(errors='replace') if (out / 'obs-log.txt').exists() else ''
     ok = True
@@ -56,6 +56,12 @@ def main():
     check(f"captioning in {names.get(language, language)}" in log, f'the filter loaded the {language} model')
     check('Failed to load' not in log or 'nowcaption' not in ''.join(l for l in log.splitlines() if 'Failed to load' in l),
           'no NowCaption module failed to load')
+    # the scene's Text source is a Text (FreeType 2) one, which cannot draw Hindi: the filter's settings say so
+    notes = (out / 'filter-notes.txt').read_text().split() if (out / 'filter-notes.txt').exists() else []
+    hindi = language == 'hi'
+    check(('text_note=1' if hindi else 'text_note=0') in notes,
+          'the filter\'s settings say the Text (FreeType 2) source cannot show Hindi' if hindi
+          else 'no note that the Text (FreeType 2) source cannot show the language')
     text = (out / 'text-source.txt').read_text() if (out / 'text-source.txt').exists() else ''
     check(len(words(text)) >= 3, f'the Text source shows captions: {text!r}')
     srts = sorted(out.glob('*.srt'))

@@ -22,3 +22,13 @@ enum class TextSourceKind { FreeType2, GdiPlus, Other };
 
 // rows: the rows as written for every other source (outputs/caption-rows), joined by newlines.
 std::string rows_for_text_source(const std::string &rows, TextSourceKind kind);
+
+// Whether a kind of Text source cannot show a language's captions as they are written, so the filter's settings say
+// to use a NowCaption Captions source instead. Text (FreeType 2) puts down each character's glyph from the font's
+// character map, one after another (OBS's text-freetype2: FT_Get_Char_Index for each character, no shaping), which
+// Hindi's script cannot be drawn with: its vowel signs go before, above and below their letters (ि is written after
+// the letter it is drawn before), and letters join into conjuncts (क्ष), which only the font's own layout tables
+// give. Unicode has no ready-joined forms for Devanagari, as it has for Arabic (outputs/arabic-shaping), so nothing
+// can be prepared for it here; its rows are sent as they are. Text (GDI+) lays text out with Windows' own text
+// engine, which joined Persian letters in the Windows 11 test VM; Hindi there has not been tried, so no note.
+bool text_source_cannot_show(const std::string &language, TextSourceKind kind);

@@ -141,6 +141,19 @@ int main()
 			CHECK_EQ(rows_for_text_source("", k), "");
 		}
 	}
+	{ // Hindi (Devanagari) for OBS's Text sources: its rows go as they are to every kind of source (nothing to join
+		// or turn round), and the filter's settings say a Text (FreeType 2) source cannot show it, as it draws each
+		// character on its own; Text (GDI+) has not been tried with Hindi, so no note; every other language as before
+		const std::string rows = "कृपया क्षमा कीजिए, श्री शर्मा जी\nआज विद्यालय नहीं आएँगे।";
+		for (TextSourceKind k : {TextSourceKind::FreeType2, TextSourceKind::GdiPlus, TextSourceKind::Other})
+			CHECK_EQ(rows_for_text_source(rows, k), rows);
+		CHECK(text_source_cannot_show("hi", TextSourceKind::FreeType2));
+		CHECK(!text_source_cannot_show("hi", TextSourceKind::GdiPlus) &&
+		      !text_source_cannot_show("hi", TextSourceKind::Other));
+		for (const char *lang : {"en", "fa", "he", "zh", "ja", "ru", "tr", ""})
+			for (TextSourceKind k : {TextSourceKind::FreeType2, TextSourceKind::GdiPlus})
+				CHECK(!text_source_cannot_show(lang, k));
+	}
 	{ // the profanity filter: whole words and phrases, without case but with accents; marks and 's kept
 		const std::string list = "# a note\nfuck\nano\nblow job\nShit\n他妈的\n";
 		ProfanityFilter off(list, ProfanityMode::Off), mask(list, ProfanityMode::Mask),
@@ -180,8 +193,8 @@ int main()
 	{ // the stream's caption track carries Latin letters only
 		for (const char *lang : {"en", "es", "fr", "de", "pt", "pl", "cs", "hr", "sk", "tr"})
 			CHECK(StreamCaptionsOutput::can_carry(lang));
-		for (const char *lang : {"zh", "ru", "uk", "el", "fa", "ar", "he", "ja", ""})
-			CHECK(!StreamCaptionsOutput::can_carry(lang));
+		for (const char *lang : {"zh", "ru", "uk", "el", "fa", "ar", "he", "ja", "hi", ""})
+			CHECK(!StreamCaptionsOutput::can_carry(lang)); // Hindi too: Devanagari
 	}
 	{
 		auto feed = std::make_shared<CaptionFeed>();

@@ -5,6 +5,7 @@
 #pragma once
 
 #include "outputs/caption-rows.h"
+#include "outputs/rtl-rows.h"
 
 #include <obs.h>
 
@@ -18,6 +19,7 @@ public:
 	void tick(double now); // the caption worker's thread
 
 	static bool is_text_source(obs_source_t *source);
+	static TextSourceKind kind_of(obs_source_t *source); // Text (FreeType 2), Text (GDI+) or anything else
 
 private:
 	obs_source_t *target();

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: a test-only OBS module that drives one headless run (tests/obs-headless/run.sh): once
-// OBS has loaded, it records for NOWCAPTION_TEST_RECORD_S seconds, takes screenshots of the program output
-// on the way, then writes what the Text source shows to NOWCAPTION_TEST_OUT/text-source.txt and a `done`
-// file. It is never part of the plugin.
+// OBS has loaded, it writes which notes the NowCaption filter's settings show to NOWCAPTION_TEST_OUT/filter-notes.txt,
+// records for NOWCAPTION_TEST_RECORD_S seconds, takes screenshots of the program output on the way, then writes
+// what the Text source shows to text-source.txt and a `done` file. It is never part of the plugin.
 #include <obs-frontend-api.h>
 #include <obs-module.h>
 
@@ -41,6 +41,29 @@ void sleep_s(double s)
 		std::this_thread::sleep_for(std::chrono::milliseconds(100));
 }
 
+// Which notes the NowCaption filter's settings show, as OBS's settings window draws them (the filter's properties
+// with its settings applied): one a line, name=1 (shown) or name=0.
+std::string filter_notes()
+{
+	std::string out;
+	obs_source_t *speech = obs_get_source_by_name("Speech");
+	obs_source_t *filter = speech ? obs_source_get_filter_by_name(speech, "NowCaption") : nullptr;
+	if (filter) {
+		obs_properties_t *props = obs_source_properties(filter);
+		obs_data_t *settings = obs_source_get_settings(filter);
+		obs_properties_apply_settings(props, settings);
+		for (const char *name : {"text_note", "cea_note"}) {
+			obs_property_t *p = obs_properties_get(props, name);
+			out += std::string(name) + "=" + (p && obs_property_visible(p) ? "1" : "0") + "\n";
+		}
+		obs_data_release(settings);
+		obs_properties_destroy(props);
+		obs_source_release(filter);
+	}
+	obs_source_release(speech);
+	return out;
+}
+
 void run()
 {
 	const char *r = getenv("NOWCAPTION_TEST_RECORD_S");
@@ -59,6 +82,7 @@ void on_event(enum obs_frontend_event event, void *)
 {
 	if (event == OBS_FRONTEND_EVENT_FINISHED_LOADING) {
 		blog(LOG_INFO, "[nowcaption-test] loaded: recording");
+		write("filter-notes.txt", filter_notes());
 		timer = std::thread(run);
 	} else if (event == OBS_FRONTEND_EVENT_RECORDING_STOPPED) {
 		std::thread([] {
