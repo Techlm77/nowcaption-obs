@@ -174,15 +174,23 @@ int main(int argc, char **argv)
 			layout.endLayout();
 			return layout.glyphRuns();
 		};
+		// a box: glyph 0 of a font without the character, or a glyph of Qt's box engine, where no font has it at all
+		auto boxes_in = [](const QGlyphRun &run) {
+			const bool no_font = !run.rawFont().isValid() || run.rawFont().familyName().isEmpty();
+			int n = 0;
+			for (quint32 g : run.glyphIndexes())
+				n += no_font || g == 0;
+			return n;
+		};
 		int boxes = 0, own_glyphs = 0, other_glyphs = 0;
 		for (const QGlyphRun &run : runs(r.font(), hindi)) {
-			for (quint32 g : run.glyphIndexes())
-				boxes += g == 0;
+			boxes += boxes_in(run);
 			(run.rawFont().familyName() == own ? own_glyphs : other_glyphs) +=
 				(int)run.glyphIndexes().size();
 			printf("  run: %s, %d glyphs\n", run.rawFont().familyName().toUtf8().constData(),
 			       (int)run.glyphIndexes().size());
 		}
+		printf("Hindi: %d glyphs, %d of them boxes\n", own_glyphs + other_glyphs, boxes);
 		CHECK(boxes == 0 && own_glyphs > 30 && other_glyphs == 1);
 
 		// shaped, not drawn a character at a time: क्ष (three characters) is one glyph, श्री (four) fewer than four, and the
@@ -225,8 +233,7 @@ int main(int argc, char **argv)
 		r.set_style(hb);
 		boxes = 0;
 		for (const QGlyphRun &run : runs(r.font(), hindi))
-			for (quint32 g : run.glyphIndexes())
-				boxes += g == 0;
+			boxes += boxes_in(run);
 		CHECK(boxes == 0 && r.font().families()[0] == own);
 		r.render(words(hindi.toUtf8().constData()), 31, 10.0, 1.0, img);
 		img.save(out + "/hindi-outline-shadow.png");
