@@ -71,7 +71,7 @@ flowchart TB
 | `src/engine/captioner.{h,cpp}` | Audio → lines: warm-up, decoding, line ends at pauses, restart after digital silence (`captioner.py`). |
 | `src/engine/captioner-lines.cpp` | Lines → the caption passage: punctuation of the live lines, frozen older lines, growing words. |
 | `src/engine/captioner-watch.cpp` | The overlap fix (`unstick`): a fresh stream when the model stops hearing a voice. |
-| `src/packs/catalogue.*` | The list of downloadable languages (`languages-4.json`), checked as the app checks it. |
+| `src/packs/catalogue.*` | The list of downloadable languages (`languages-5.json`), checked as the app checks it. |
 | `src/packs/manifest.*` | A pack's `manifest.json`, installed packs, which are complete. |
 | `src/packs/names.*` | Shared checks: plain file names, pack ids, SHA-256 strings. |
 | `src/packs/models.*` | Each language's model files and decoding (English files and their SHA-256s, Chinese beam search and hot words). |

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// NowCaption for OBS: the list of languages that can be downloaded (languages-4.json, "the catalogue"): each
+// NowCaption for OBS: the list of languages that can be downloaded (languages-5.json, "the catalogue"): each
 // language's newest pack, its file, size and SHA-256. A copy comes with the plugin (data/languages.json); the
 // live one is fetched only when the user asks. Only a file name is ever taken from a catalogue, never an
 // address. The checks are the desktop app's catalogue.py.

@@ -45,7 +45,7 @@ int main()
 	CHECK(speech_language_for("ES-es", offered) == "es");
 	CHECK(speech_language_for("fa-IR", offered) == "fa");
 
-	// the catalogue that comes with the plugin (format 4: with the languages written right to left, and Japanese):
+	// the catalogue that comes with the plugin (format 5: with the languages written right to left, and Japanese):
 	// English is built in, these 21 are packs
 	std::string data, err;
 	CHECK(read_file("data/languages.json", data, 1 << 20));
@@ -59,17 +59,36 @@ int main()
 	CHECK_EQ(language_title(c.offers["ja"].name, c.offers["ja"].native), "Japanese (日本語)");
 	CHECK_EQ(language_title("Chinese (Mandarin)", "普通话"), "Chinese (普通话)");
 	CHECK_EQ(language_title("French", "Français"), "French (Français)");
-	for (int older = 1; older <= 3; older++) // older formats are still read
+	for (int older = 1; older <= 4; older++) // older formats are still read
 		CHECK(parse_catalogue("{\"catalogue\": " + std::to_string(older) + ", \"packs\": []}", c, &err));
-	CHECK(!parse_catalogue("{\"catalogue\": 5, \"packs\": []}", c, &err)); // a newer one
+	CHECK(!parse_catalogue("{\"catalogue\": 6, \"packs\": []}", c, &err)); // a newer one
+	CHECK(err.find("newer NowCaption for OBS") != std::string::npos);
+	// Format 5 (0.1.10): Hindi needs the Devanagari font 0.1.10 brings (Debian and openSUSE have none), so only
+	// versions that have it read the list with Hindi; 0.1.3 to 0.1.9 read languages-4.json, without it (the app's
+	// test_hindi_needs_format_5)
+	{
+		std::string hindi =
+			"{\"catalogue\": 5, \"packs\": [{\"id\": \"nowcaption-hi-v1\", \"language\": \"hi\","
+			" \"version\": 1, \"file\": \"nowcaption-hi-v1.tar.gz\", \"bytes\": 1, \"unpacked_bytes\": 1,"
+			" \"sha256\": \"" +
+			std::string(64, 'a') + "\", \"name\": \"Hindi\", \"native\": \"हिन्दी\"}]}";
+		Catalogue h;
+		CHECK(parse_catalogue(hindi, h, &err) && h.offers.count("hi"));
+		CHECK_EQ(language_title(h.offers["hi"].name, h.offers["hi"].native), "Hindi (हिन्दी)");
+		CHECK_EQ(h.offers["hi"].file, "nowcaption-hi-v1.tar.gz");
+		const std::string five = "\"catalogue\": 5";
+		std::string six = hindi;
+		six.replace(six.find(five), five.size(), "\"catalogue\": 6");
+		CHECK(!parse_catalogue(six, h, &err) && err.find("newer NowCaption for OBS") != std::string::npos);
+	}
 	// a format 3 list (what 0.1.1 and 0.1.2 read) has everything but Japanese, and is read as before
 	std::string three = data;
 	size_t ja = three.find("  {\n   \"id\": \"nowcaption-ja-v1\"");
 	CHECK(ja != std::string::npos);
 	if (ja != std::string::npos) {
 		three.erase(ja, three.find("  {", ja + 3) - ja);
-		const std::string four = "\"catalogue\": 4";
-		three.replace(three.find(four), four.size(), "\"catalogue\": 3");
+		const std::string five = "\"catalogue\": 5";
+		three.replace(three.find(five), five.size(), "\"catalogue\": 3");
 		CHECK(parse_catalogue(three, c, &err));
 		CHECK(c.offers.size() == 20 && !c.offers.count("ja") && c.offers.count("fa"));
 	}

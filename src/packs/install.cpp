@@ -17,7 +17,7 @@
 namespace nc {
 
 const char *PACKS_BASE_URL = "https://github.com/Techlm77/NowCaption/releases/download/language-packs/";
-const char *CATALOGUE_FILE = "languages-4.json";
+const char *CATALOGUE_FILE = "languages-5.json";
 
 static const uint64_t SPARE = 20000000; // bytes still free once a pack is installed
 static const size_t MAX_CATALOGUE = 256 * 1024;

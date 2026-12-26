@@ -13,10 +13,12 @@ namespace nc {
 static const size_t MAX_CATALOGUE = 256 * 1024;
 static const uint64_t MAX_PACK = 1000000000ULL;
 // The format this plugin reads: 2 added languages written without spaces (Chinese), 3 languages written right to left
-// (Persian), 4 Japanese, which needs a Japanese font (the desktop app brings its own from 1.2.18). Each version reads
-// its own file and any older format: 0.1.0 languages-2.json, 0.1.1 and 0.1.2 languages-3.json, which leave out what
-// they would draw wrongly.
-static const int CATALOGUE_VERSION = 4;
+// (Persian), 4 Japanese, which needs a Japanese font (the desktop app brings its own from 1.2.18), 5 Hindi, written in
+// Devanagari, which needs a Devanagari font (Debian and openSUSE install none: the plugin brings NowCaption's own from
+// 0.1.10, as the desktop app does from 1.2.27). Each version reads its own file and any older format: 0.1.0
+// languages-2.json, 0.1.1 and 0.1.2 languages-3.json, 0.1.3 to 0.1.9 languages-4.json, which leave out what they
+// would draw wrongly; 0.1.10 reads languages-5.json.
+static const int CATALOGUE_VERSION = 5;
 
 std::string language_title(const std::string &name, const std::string &native)
 {
