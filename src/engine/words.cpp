@@ -41,6 +41,14 @@ bool has_cjk(const u32 &text)
 	return false;
 }
 
+bool has_devanagari(const u32 &text)
+{
+	for (char32_t c : text)
+		if (is_devanagari(c))
+			return true;
+	return false;
+}
+
 static bool latin(char32_t c)
 {
 	return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');

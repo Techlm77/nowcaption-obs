@@ -163,6 +163,22 @@ int main()
 		std::vector<u32> w = f.spelled(units(from_utf8("nowcaptionを使う。")));
 		CHECK(w.size() == 4 && to_utf8(w[0]) == "NowCaption" && to_utf8(w[3]) == "う。");
 	}
+	{ // Hindi is written in Devanagari with spaces between words, so it is split like English (the app's
+		// DevanagariTests); its danda is punctuation, as . is
+		CHECK(has_devanagari(from_utf8("मैं ठीक हूँ, धन्यवाद। YouTube 10")));
+		CHECK(!has_devanagari(from_utf8("Hello 10 国 سلام")));
+		CHECK(!has_cjk(from_utf8("मैं ठीक हूँ")));
+		std::vector<u32> w = units(from_utf8("मैं ठीक हूँ"));
+		CHECK(w.size() == 3 && to_utf8(w[0]) == "मैं" && to_utf8(w[1]) == "ठीक" && to_utf8(w[2]) == "हूँ");
+		WordFixes::Core c = WordFixes::core(from_utf8("हूँ।"));
+		CHECK(c.before.empty() && to_utf8(c.word) == "हूँ" && to_utf8(c.after) == "।");
+		CHECK(to_utf8(WordFixes::core(from_utf8("ठीक॥")).after) == "॥");
+		// so a fix or a spelling is found with a danda straight after the word, and only as a whole word
+		WordFixes f({{"यू ट्यूब", "YouTube"}, {"", "OBS"}});
+		CHECK_EQ(heard(f, "मैं यू ट्यूब देखता हूँ।"), "मैं youtube देखता हूँ।");
+		CHECK_EQ(heard(f, "वह यू ट्यूबर है"), "वह यू ट्यूबर है");
+		CHECK_EQ(spelled(f, "मैंने obs। देखा"), "मैंने|OBS।|देखा");
+	}
 	{ // Japanese in the Captioner, as its pack writes it (kanji and kana, its own marks, no punctuation model):
 		// shown without spaces, a fix applied, the lines made final kept as written
 		std::vector<std::string> updates, lines;

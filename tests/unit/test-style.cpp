@@ -127,6 +127,7 @@ int main()
 		CHECK(!bidi::right_to_left({}));
 		CHECK(!bidi::right_to_left({"Hello", "world"}));
 		CHECK(bidi::right_to_left({"من", "با", "Linux", "کار", "می", "کنم"}));
+		CHECK(!bidi::right_to_left({"मैं", "ठीक", "हूँ।"})); // Hindi reads left to right
 	}
 	{ // which words keep left to right inside a right-to-left passage
 		std::vector<std::string> w = {"من", "با", "Linux", "و", "Windows", "11", "کار", "سال", "۱۴۰۳", "را"};

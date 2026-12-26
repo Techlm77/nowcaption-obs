@@ -14,8 +14,8 @@ namespace nc {
 
 static const size_t WARM = 15360;  // int(WARMUP_S * RATE)
 static const size_t FLUSH = 12800; // int(0.8 * RATE)
-static constexpr std::u32string_view LATE_SET = U".?!,;:…»)" NC_CJK_CLOSE NC_ARABIC_MARKS;
-static constexpr std::u32string_view PHRASE_SET = U".,?!;:…" NC_CJK_CLOSE NC_ARABIC_MARKS;
+static constexpr std::u32string_view LATE_SET = U".?!,;:…»)" NC_CJK_CLOSE NC_ARABIC_MARKS NC_DEVANAGARI_MARKS;
+static constexpr std::u32string_view PHRASE_SET = U".,?!;:…" NC_CJK_CLOSE NC_ARABIC_MARKS NC_DEVANAGARI_MARKS;
 static constexpr std::u32string_view OPENER_BEFORE = U"¿¡(«\"“";
 
 // LATE_MARKS.match(s): whitespace, then marks that end at whitespace or the end of s.

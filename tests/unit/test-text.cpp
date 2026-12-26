@@ -70,6 +70,28 @@ int main()
 	}
 	CHECK_EQ(u8(unspaced(spaced(U("10月1日にTシャツ")))), "10 月 1 日に T シャツ"); // not tight: as Chinese
 	CHECK_EQ(u8(unspaced(U("看 YouTube 视 频\n好 吗"), false)), "看 YouTube 视频\n好吗");
+	// Devanagari (Hindi): its letters, digits and ॐ are letters and digits as Python's isalnum() counts them; its vowel
+	// signs, virama, other signs and the danda are not
+	const char32_t devanagari_alnum[][2] = {{0x904, 0x939},   {0x93D, 0x93D},   {0x950, 0x950},   {0x958, 0x961},
+						{0x966, 0x96F},   {0x971, 0x97F},   {0x1CE9, 0x1CEC}, {0x1CEE, 0x1CF3},
+						{0x1CF5, 0x1CF6}, {0x1CFA, 0x1CFA}, {0xA8F2, 0xA8F7}, {0xA8FB, 0xA8FB},
+						{0xA8FD, 0xA8FE}}; // from Python 3.14's str.isalnum()
+	int differ = 0, outside = 0;
+	const char32_t blocks[][2] = {{0x900, 0x97F}, {0x1CD0, 0x1CFF}, {0xA8E0, 0xA8FF}};
+	for (const auto &b : blocks)
+		for (char32_t c = b[0]; c <= b[1]; c++) {
+			bool want = false;
+			for (const auto &r : devanagari_alnum)
+				want = want || (c >= r[0] && c <= r[1]);
+			differ += is_alnum(c) != want;
+			outside += !is_devanagari(c);
+		}
+	CHECK(differ == 0 && outside == 0);
+	CHECK(is_alnum(U'क') && is_alnum(U'०') && !is_alnum(U'ि') && !is_alnum(U'्') && !is_alnum(U'ं') &&
+	      !is_alnum(U'।'));
+	CHECK(!is_devanagari(U'a') && !is_devanagari(U'国') && !is_devanagari(U'س') && !is_devanagari(0x8FF) &&
+	      !is_devanagari(0x980));
+	CHECK(split(U("मैं ठीक हूँ।")).size() == 3);
 	// a small kana or ー never starts a Japanese row
 	for (char32_t c : std::u32string_view(U"ぁっゃゅょァッャュョヵヶーㇰㇿ"))
 		CHECK(non_starter(c));

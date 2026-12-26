@@ -137,6 +137,20 @@ int main()
 		run.cap.finish();
 		CHECK(run.lines.size() == 2 && run.lines[0] == "حال شما چطور است؟" && run.lines[1] == "خوبم.");
 	}
+	{ // and with Hindi's full stop, the danda (the app's test_a_late_hindi_danda_goes_back_to_the_end_of_its_line)
+		FakeRecognizer rec([W](int, double t) {
+			return t > W + 2.2 ? "मैं ठीक हूँ । धन्यवाद।" : t > W + 0.3 ? "मैं ठीक हूँ" : "";
+		});
+		Run run(rec, nullptr, true);
+		run.feed(1.0, 1000);
+		run.feed(1.5, 3); // quiet
+		CHECK(run.cap.count() == 1);
+		run.feed(0.5, 1000);
+		CHECK_EQ(run.last(), "मैं ठीक हूँ। धन्यवाद।");
+		run.feed(1.0, 3);
+		run.cap.finish();
+		CHECK(run.lines.size() == 2 && run.lines[0] == "मैं ठीक हूँ।" && run.lines[1] == "धन्यवाद।");
+	}
 	{ // two voices: the stream stops giving words in loud sound; a fresh stream hears them (the overlap fix)
 		FakeRecognizer rec([W](int s, double t) {
 			if (s > 0)

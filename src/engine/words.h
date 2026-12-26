@@ -14,6 +14,9 @@ namespace nc {
 
 u32 spaced(const u32 &text);
 bool has_cjk(const u32 &text);
+// Whether text has a Devanagari letter or sign in it (Hindi's script). Hindi is written with spaces between words,
+// so it is split into words as English is.
+bool has_devanagari(const u32 &text);
 // Languages written with no space either side of Latin letters and digits: Japanese runs them on with its own
 // characters ("10月1日", "Tシャツ", "OKです"), where Chinese keeps one ("看 YouTube 视频"). words.py TIGHT.
 bool tight(const std::string &language);

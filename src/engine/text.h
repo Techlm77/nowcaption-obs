@@ -20,6 +20,8 @@ bool is_space(char32_t c); // Python's str.isspace() for one character
 bool is_alnum(char32_t c); // Python's str.isalnum() for one character (letters and digits of any script)
 bool is_word(char32_t c);  // Python's \w: alnum or underscore
 bool is_cjk(char32_t c);   // kana and Han
+// Devanagari (Hindi's script), with its Vedic Extensions and Devanagari Extended blocks (words.py DEVANAGARI)
+bool is_devanagari(char32_t c);
 char32_t to_lower(char32_t c);
 char32_t to_upper(char32_t c);
 
@@ -31,6 +33,8 @@ inline constexpr std::u32string_view CJK_OPEN = NC_CJK_OPEN;
 inline constexpr std::u32string_view CJK_CLOSE = NC_CJK_CLOSE;
 // Persian (and Arabic) comma, semicolon and question mark: they end a clause or sentence as , ; ? do (words.py).
 #define NC_ARABIC_MARKS U"،؛؟"
+// Hindi's full stop (the danda) and the double danda: they end a sentence as . does (words.py DEVANAGARI_MARKS).
+#define NC_DEVANAGARI_MARKS U"।॥"
 inline bool in_set(std::u32string_view set, char32_t c)
 {
 	return set.find(c) != std::u32string_view::npos;
