@@ -454,6 +454,41 @@ written and nothing is recased. **Stream captions** carry Turkish: it is written
 Installed from a local copy of the language-packs release with `nowcaption-cli install tr`. Turkish has no profanity
 list yet.
 
+## Hindi's script (0.1.10)
+
+Hindi is written in Devanagari. As the desktop app does from 1.2.27:
+
+**Text rules.** The danda (।) and the double danda (॥) end a sentence as a full stop does: a late danda goes back to
+the end of its line, and word fixes and the profanity filter take it for punctuation around a word (`test-captioner`,
+`test-words`: the app's tests, ported). The engine counts Devanagari's letters, digits and signs as Python does (its
+vowel signs and virama are marks, not letters), checked for every character of the three Devanagari blocks
+(`test-text`). No Hindi pack is out yet, so the comparison with the app on Hindi speech is still to come.
+
+**The caption source** brings NowCaption Sans Devanagari, the desktop app's own font (Noto Sans Devanagari cut down to
+Devanagari, 325 kB, OFL-1.1), adds it to OBS's fonts when the plugin loads, and puts it first for Hindi unless the
+chosen font has Devanagari itself. `test-render` lays a Hindi sentence out with Qt (कृपया क्षमा कीजिए, श्री शर्मा जी आज
+विद्यालय नहीं आएँगे।): every glyph is found, the Devanagari ones in NowCaption's font, क्ष is one glyph, श्री two, ि is
+drawn to the left of the letter it follows, and no vowel sign above or below is cut off by the row. Run again with
+fontconfig showing only DejaVu Sans (no Devanagari font, as on Debian 12 and 13 and openSUSE Tumbleweed), it passes
+the same way; without NowCaption's font there, the same sentence was all boxes, one for each of its characters, with
+no letters joined.
+
+![Hindi in the caption source, in NowCaption's Devanagari font](images/style-hindi.png)
+
+**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh`): the plugin loads and adds the font (no warning in
+OBS's log), and captions English (7 cues, 7.0% WER on `tests/data/speech-en.flac`). With the filter set to
+Hindi (no pack yet, so no captions), its settings show that the Text (FreeType 2) source cannot show Hindi, and that
+stream captions are not sent in it.
+
+**OBS's Text (FreeType 2) source** cannot draw Hindi: it looks up each character's glyph on its own
+(`FT_Get_Char_Index`) and shapes nothing, so vowel signs and joined letters would come out apart or in the wrong place,
+and Unicode has no ready-joined forms of Devanagari to give it, as it has for Persian. **Text (GDI+)** lays text out
+with Windows' own text engine; Hindi there has not been tried. **Stream captions** are not sent in Hindi
+(`test-outputs`).
+
+**Catalogue format 5** (`languages-5.json`): `tests/tools/test-download.sh` installed the real Hungarian pack (118 MB)
+from the format 5 list, and refused a redirect to plain http, a cut-off, a damaged and a missing download.
+
 ## Not checked yet
 
 - **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the
@@ -469,3 +504,8 @@ list yet.
   name; only Linux was run.
 - **Word fixes and the profanity filter in OBS on Windows and macOS**, and their settings in OBS's own window:
   they were run in the headless OBS on Linux, set through the scene's settings.
+- **Hindi speech**: there is no Hindi pack yet; its captions, subtitle files and the comparison with the app wait
+  for it.
+- **Hindi on Windows and macOS**: NowCaption's Devanagari font added to OBS there, and the systems' own Devanagari
+  fonts chosen by name (Nirmala UI; Kohinoor Devanagari, Devanagari Sangam MN), have not been run; nor has Hindi in
+  a Text (GDI+) source.

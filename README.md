@@ -32,7 +32,9 @@ NowCaption for OBS works on Windows, macOS and Linux, with OBS Studio 31 or newe
   The filter can write the captions into it instead (give it a font that has the language's letters: Chinese
   needs a Chinese font there, while the NowCaption Captions source finds one itself). For Persian and other
   languages written right to left, use the NowCaption Captions source: OBS's Text sources get the text
-  prepared for them, but the caption source draws it best.
+  prepared for them, but the caption source draws it best. For Hindi, use the NowCaption Captions source: a
+  Text (FreeType 2) source cannot join Hindi's letters or put its vowel signs in place (the filter's settings
+  say so), and Hindi in a Text (GDI+) source has not been tried yet.
 - **Captions inside the stream.** It can also send the captions in the stream itself, for platforms
   that let viewers turn captions on in their player (CC).
 - **Subtitle files.** Each recording gets a `.srt` subtitle file beside it, ready to upload with the video.
@@ -40,11 +42,13 @@ NowCaption for OBS works on Windows, macOS and Linux, with OBS Studio 31 or newe
   obstudio → OBS Studio, or set how a word is spelled, such as OBS; and if you want, mask, hide or
   remove swear words.
 - **24 languages.** English, and Chinese (普通话), Croatian (Hrvatski), Czech (Čeština), Danish (Dansk), Dutch
-  (Nederlands), Finnish (Suomi), French (Français), German (Deutsch), Greek (Ελληνικά), Hebrew (עברית), Hungarian
-  (Magyar), Italian (Italiano), Japanese (日本語), Persian (فارسی), Polish (Polski), Portuguese (Português), Romanian
-  (Română), Russian (Русский), Slovak (Slovenčina), Spanish (Español), Swedish (Svenska), Turkish (Türkçe) and
-  Ukrainian (Українська). Each language is downloaded once, when you choose it (about 120 MB; Chinese 166 MB), and
-  kept on your computer.
+  (Nederlands), Finnish (Suomi), French (Français), German (Deutsch), Greek (Ελληνικά), Hebrew (עברית), Hindi
+  (हिन्दी), Hungarian (Magyar), Italian (Italiano), Japanese (日本語), Persian (فارسی), Polish (Polski), Portuguese
+  (Português), Romanian (Română), Russian (Русский), Slovak (Slovenčina), Spanish (Español), Swedish (Svenska),
+  Turkish (Türkçe) and Ukrainian (Українська). Each language is downloaded once, when you choose it (about 120 MB;
+  Chinese 166 MB), and kept on your computer. Hindi is shown in NowCaption's own Devanagari font, which is part of
+  the plugin, so it shows even on systems with no Devanagari font (such as Debian and openSUSE); if the font you
+  choose has Devanagari, that font is used.
 - **Light on your computer.** The speech model runs on one CPU thread, beside your game and your encoder; no
   graphics card is used for captions.
 
@@ -157,6 +161,9 @@ NowCaption™ is a trademark of Techlm77.
 - English punctuation and capitals: Edge-Punct-Casing by frankyoujian, packaged by k2-fsa (Apache-2.0).
 - Speech engine: [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) by k2-fsa (Apache-2.0), with ONNX Runtime
   (MIT).
+- Font for Hindi: NowCaption Sans Devanagari, [Noto Sans Devanagari](https://github.com/notofonts/devanagari)
+  (© 2022 The Noto Project Authors) cut down by NowCaption to the Devanagari captions need, under the SIL Open Font
+  License 1.1 ([data/fonts/OFL.txt](data/fonts/OFL.txt)).
 - Built on the official [OBS plugin template](https://github.com/obsproject/obs-plugintemplate).
 
 See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

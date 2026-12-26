@@ -59,12 +59,12 @@ flowchart TB
 
 | Path | What it does |
 |---|---|
-| `src/platform/platform.{h,cpp}` | Everything that differs by OS: opening files by UTF-8 path, short (8.3) paths for sherpa-onnx on Windows, the default font, the fonts for characters it lacks (Japanese ones for Japanese, then Simplified Chinese). The only `#ifdef _WIN32` / `__APPLE__` code. |
+| `src/platform/platform.{h,cpp}` | Everything that differs by OS: opening files by UTF-8 path, short (8.3) paths for sherpa-onnx on Windows, the default font, the fonts for characters it lacks (Japanese ones for Japanese, Devanagari ones for Hindi, then Simplified Chinese). The only `#ifdef _WIN32` / `__APPLE__` code. |
 | `src/util/files.*` | Read and atomically replace files by UTF-8 path. |
 | `src/util/json.*` | A small strict JSON reader (catalogue, manifests, test clip lists). |
 | `src/engine/text.*` | Python's string rules the port needs (split, strip, isalnum, case) on UTF-32 text, so character offsets match the desktop app. |
 | `src/engine/word-fixes.*` | The user's word fixes (the app's `WordFixes`): what the model mishears, fixed before punctuation; the user's spelling after it; the fixes as the filter keeps them. |
-| `src/engine/words.*` | Chinese and Japanese as one word per character (`spaced`) and back (`unspaced`; `tight`: Japanese puts no space around Latin words and digits); the small kana and ー no row starts with (`non_starter`): the desktop app's `words.py`. |
+| `src/engine/words.*` | Chinese and Japanese as one word per character (`spaced`) and back (`unspaced`; `tight`: Japanese puts no space around Latin words and digits); the small kana and ー no row starts with (`non_starter`); Hindi's script (`has_devanagari`): the desktop app's `words.py`. |
 | `src/engine/tokens.*` | The recogniser's text from its tokens, dropping a word repeated on one frame (`tokens.py`). |
 | `src/engine/steady.*` | Beam-search text held steady once shown for 0.5 s (`steady.py`). |
 | `src/engine/recognizer.h`, `sherpa.cpp` | The speech model and punctuation model behind small interfaces; `sherpa.cpp` is the only file that calls sherpa-onnx. |
@@ -87,7 +87,7 @@ flowchart TB
 | `src/outputs/caption-feed.*` | Captions shared from a filter to caption sources, by the audio source's UUID. |
 | `src/outputs/caption-rows.*` | The passage as a few rows of text with clearing and pacing (for the Text source and stream captions). |
 | `src/outputs/text-source.*` | Writes rows into a Text (GDI+ / FreeType 2) source by name. |
-| `src/outputs/rtl-rows.*` | Right-to-left rows made ready for the kind of Text source: FreeType 2 gets joined letters in the order they are seen; GDI+ gets each row between right-to-left marks. |
+| `src/outputs/rtl-rows.*` | Right-to-left rows made ready for the kind of Text source: FreeType 2 gets joined letters in the order they are seen; GDI+ gets each row between right-to-left marks. Which kind cannot show a language at all (`text_source_cannot_show`: Hindi in FreeType 2, which shapes nothing). |
 | `src/outputs/arabic-shaping.*`, `arabic-forms.h` | Arabic-script letters in their joined forms (Unicode's presentation forms, from `tests/tools/arabic_forms.py`), for FreeType 2. |
 | `src/outputs/stream-captions.*` | Captions sent in the stream (OBS's caption track): one caption a second, Latin-script languages only. |
 | `src/outputs/profanity.*` | The profanity filter: whole words (Chinese: runs of characters) from `data/profanity/<language>.txt`, masked, hidden or removed. |
@@ -98,7 +98,7 @@ flowchart TB
 | `src/style/layout.*` | Rows of at most a width, from a measuring function (`break_rows`, shared with a Text source's rows: no row starts with a small kana or ー). |
 | `src/style/bidi.*`, `bidi-table.h` | A passage written right to left (Persian): each row placed from the right, Latin words kept in their order (the app's rule); each character's direction from Unicode's data (`tests/tools/bidi_table.py`). |
 | `src/style/motion.*` | Easing, word fade, rows gliding up (the app's timings). |
-| `src/style/render.*`, `blur.*` | Qt drawing: box, words as cached sprites with outline and blurred shadow; the fonts for the captions' language (`set_language`). |
+| `src/style/render.*`, `blur.*` | Qt drawing: box, words as cached sprites with outline and blurred shadow; the fonts for the captions' language (`set_language`): for Hindi NowCaption's own Devanagari font first (`add_own_font`, called when the plugin loads), rows as tall as its vowel signs need. |
 | `src/ui/filter-properties.*` | The filter's settings in OBS (language, download, Text source, stream captions, subtitles). |
 | `src/ui/source-properties.*` | The caption source's settings (captions from, font, colours, outline, shadow, box, layout, motion). |
 | `src/ui/status-text.*` | States in the user's words (from `data/locale/en-US.ini`). |
@@ -108,6 +108,7 @@ flowchart TB
 | `data/languages.json` | The catalogue that comes with the plugin (a copy of the app's). |
 | `data/locale/en-US.ini` | Every string the user sees. |
 | `data/profanity/` | The profanity filter's lists (LDNOOBW, CC-BY-4.0) and the entries it leaves out. |
+| `data/fonts/` | NowCaption Sans Devanagari, the caption source's font for Hindi: the desktop app's file (Noto Sans Devanagari cut down, OFL-1.1; `OFL.txt` beside it). |
 | `cmake/common/sherpa-onnx.cmake` | Downloads sherpa-onnx 2.0.1's prebuilt static libraries, ONNX Runtime included (pinned SHA-256), for each OS; they are linked into the plugin (`SHERPA_ONNX_STATIC=OFF`: the shared ones beside it). `CMakeLists.txt` keeps their symbols inside the plugin. |
 | `third_party/sherpa-onnx/` | sherpa-onnx's C API header and licence. |
 
@@ -125,7 +126,7 @@ flowchart TB
 | `tests/unit/test-caption-worker.cpp` | `audio/input-buffer`, `audio/caption-worker` with fake models |
 | `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `rtl-rows`, `arabic-shaping`, `profanity`, `srt`, `caption-feed`, which languages stream captions carry |
 | `tests/unit/test-style.cpp` | `style/word-tracker`, `layout`, `bidi`, `motion`, `caption-style` |
-| `tests/unit/test-render.cpp` | `style/render` (Qt offscreen): pixels of several styles, frame time; writes PNGs |
+| `tests/unit/test-render.cpp` | `style/render` (Qt offscreen): pixels of several styles, Hindi's glyphs and shaping in NowCaption's Devanagari font, frame time; writes PNGs |
 | `tests/tools/replay_record.py` + `nowcaption-cli replay` | The port against the desktop app's Python Captioner, call for call, on real models |
 | `tests/tools/reference.py` + `nowcaption-cli run` + `compare.py` | Word error rate of both engines on the same clips (`run-comparison.sh` runs all of it) |
 | `tests/tools/test-download.sh` | `packs/download` + `install` against a local http server with a real pack |
@@ -158,6 +159,7 @@ The results of every check so far are in [TEST-RESULTS.md](TEST-RESULTS.md).
 | The caption source shows nothing | `obs/source.cpp` (feed lookup, sample text), `outputs/caption-feed.cpp`, the filter's status (`ui/status-text.cpp`) | `test-outputs`, `obs-headless/run.sh` |
 | The Text source is not updated | `outputs/text-source.cpp`, `outputs/caption-rows.cpp` | `test-outputs`, `obs-headless/run.sh` |
 | Persian in a Text source: letters apart or back to front | `outputs/rtl-rows.cpp` (by the source's kind), `outputs/arabic-shaping.cpp` | `test-outputs`, `obs-headless/run.sh` with `TEXT_FONT` |
+| Hindi shows boxes, or its vowel signs and joined letters come apart | caption source: `style/render.cpp` (`set_style`: NowCaption's Devanagari font first), `obs/plugin-main.cpp` (adds it), `data/fonts/`; a Text (FreeType 2) source cannot draw Hindi at all (`outputs/rtl-rows.h`, the filter's note) | `test-render` (its `hindi.png`), `obs-headless/run.sh` with `hi` |
 | Stream captions don't show on a platform | `outputs/stream-captions.cpp` (Latin only, 1 a second), `outputs/live.cpp` (streaming output); the platform must show captions sent in the video | a test stream to the platform |
 | No .srt beside a recording | `outputs/srt.cpp`, `obs/filter.cpp` (`recording_stopped`), `outputs/live.cpp` | `test-outputs`, `obs-headless/run.sh` |
 | OBS crashes when adding the filter or source | `obs/filter.cpp`, `obs/source.cpp` (create/destroy), `audio/caption-worker.cpp` (thread start/stop), `obs/plugin-main.cpp` | `obs-headless/run.sh`, OBS's crash log |
