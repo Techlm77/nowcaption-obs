@@ -462,7 +462,18 @@ Hindi is written in Devanagari. As the desktop app does from 1.2.27:
 the end of its line, and word fixes and the profanity filter take it for punctuation around a word (`test-captioner`,
 `test-words`: the app's tests, ported). The engine counts Devanagari's letters, digits and signs as Python does (its
 vowel signs and virama are marks, not letters), checked for every character of the three Devanagari blocks
-(`test-text`). No Hindi pack is out yet, so the comparison with the app on Hindi speech is still to come.
+(`test-text`).
+
+**Against the desktop app** (1.2.30, the same comparison as the other languages), on the Hindi pack's own 400 held-out
+YouTube test clips (`nowcaption-hi-v1`, `tests/tools/jsonl_set.py`), played as one recording, so the rates differ a
+little from the pack's own (YouTube 7.18%, scored with punctuation):
+
+| Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay |
+|---|---|---|---|---|---|---|
+| YouTube, 400 clips (56 min) | WER | 4.51% | 4.50% | 0.29% | 375 / 400 | PASS |
+
+The replay made the app's 213,419 calls in the same order and showed all 10,764 caption updates and 529 lines
+identically. Hindi has no profanity list yet.
 
 **The caption source** brings NowCaption Sans Devanagari, the desktop app's own font (Noto Sans Devanagari cut down to
 Devanagari, 325 kB, OFL-1.1), adds it to OBS's fonts when the plugin loads, and puts it first for Hindi unless the
@@ -476,9 +487,13 @@ no letters joined.
 ![Hindi in the caption source, in NowCaption's Devanagari font](images/style-hindi.png)
 
 **In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh`): the plugin loads and adds the font (no warning in
-OBS's log), and captions English (7 cues, 7.0% WER on `tests/data/speech-en.flac`). With the filter set to
-Hindi (no pack yet, so no captions), its settings show that the Text (FreeType 2) source cannot show Hindi, and that
-stream captions are not sent in it.
+OBS's log), and captions English (7 cues, 7.0% WER on `tests/data/speech-en.flac`). With the Hindi pack, 43 s of Hindi speech (four of
+the YouTube test clips): the filter captioned in Hindi (हिन्दी), the `.hi.srt` beside the recording has 7 cues, 6.7% WER
+against the references (164 words), and its settings show that the Text (FreeType 2) source cannot show Hindi, and that
+stream captions are not sent in it. In the program output the NowCaption Captions source draws Hindi in NowCaption's
+font; the Text (FreeType 2) source beside it shows only boxes:
+
+![Hindi in OBS: the NowCaption Captions source below, a Text (FreeType 2) source above](images/obs-hindi.png)
 
 **OBS's Text (FreeType 2) source** cannot draw Hindi: it looks up each character's glyph on its own
 (`FT_Get_Char_Index`) and shapes nothing, so vowel signs and joined letters would come out apart or in the wrong place,

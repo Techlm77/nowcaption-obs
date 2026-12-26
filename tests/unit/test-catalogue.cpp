@@ -46,12 +46,14 @@ int main()
 	CHECK(speech_language_for("fa-IR", offered) == "fa");
 
 	// the catalogue that comes with the plugin (format 5: with the languages written right to left, and Japanese):
-	// English is built in, these 21 are packs
+	// English is built in, these 24 are packs (Hindi's among them)
 	std::string data, err;
 	CHECK(read_file("data/languages.json", data, 1 << 20));
 	Catalogue c;
 	CHECK(parse_catalogue(data, c, &err));
-	CHECK(c.offers.size() == 21);
+	CHECK(c.offers.size() == 24);
+	CHECK(c.offers.count("hi") && c.offers["hi"].id == "nowcaption-hi-v1");
+	CHECK_EQ(language_title(c.offers["hi"].name, c.offers["hi"].native), "Hindi (हिन्दी)");
 	CHECK(c.offers.count("zh") && c.offers["zh"].id == "nowcaption-zh-v3");
 	CHECK(c.offers.count("fa") && c.offers["fa"].id == "nowcaption-fa-v1");
 	CHECK_EQ(language_title(c.offers["fa"].name, c.offers["fa"].native), "Persian (فارسی)");
@@ -90,7 +92,7 @@ int main()
 		const std::string five = "\"catalogue\": 5";
 		three.replace(three.find(five), five.size(), "\"catalogue\": 3");
 		CHECK(parse_catalogue(three, c, &err));
-		CHECK(c.offers.size() == 20 && !c.offers.count("ja") && c.offers.count("fa"));
+		CHECK(c.offers.size() == 23 && !c.offers.count("ja") && c.offers.count("fa"));
 	}
 	CHECK(!parse_catalogue("[]", c, &err));
 	// a bad entry is left out, the others kept: never a file name with a path in it

@@ -1,6 +1,6 @@
 {
  "catalogue": 5,
- "updated": "2026-12-17",
+ "updated": "2026-12-26",
  "packs": [
   {
    "id": "nowcaption-zh-v3",
@@ -135,6 +135,36 @@
    "wer_youtube": 11.33,
    "cpu_cores": 0.171,
    "ram_mb": 314,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "nowcaption-he-v1",
+   "language": "he",
+   "name": "Hebrew",
+   "native": "עברית",
+   "version": 1,
+   "file": "nowcaption-he-v1.tar.gz",
+   "bytes": 118334357,
+   "sha256": "e6384b630ff842cdc40e4e16ba39baba0c5f089e6b9d28b236adc45b1373fdcb",
+   "unpacked_bytes": 129157133,
+   "wer_youtube": 11.14,
+   "cpu_cores": 0.061,
+   "ram_mb": 316,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "nowcaption-hi-v1",
+   "language": "hi",
+   "name": "Hindi",
+   "native": "हिन्दी",
+   "version": 1,
+   "file": "nowcaption-hi-v1.tar.gz",
+   "bytes": 118339039,
+   "sha256": "0ab08929277c5c31fa52dc04f6422c466b2c295e14124bdeb388eb1a36b92a71",
+   "unpacked_bytes": 129157743,
+   "wer_youtube": 7.18,
+   "cpu_cores": 0.062,
+   "ram_mb": 319,
    "licence": "CC-BY-4.0"
   },
   {
@@ -299,6 +329,21 @@
    "unpacked_bytes": 129150865,
    "wer_youtube": 10.92,
    "cpu_cores": 0.171,
+   "ram_mb": 316,
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "id": "nowcaption-tr-v1",
+   "language": "tr",
+   "name": "Turkish",
+   "native": "Türkçe",
+   "version": 1,
+   "file": "nowcaption-tr-v1.tar.gz",
+   "bytes": 118322569,
+   "sha256": "fd995011214b83a08a6f9fec3149926c10e158464adc92d253e87547ab4c7a5a",
+   "unpacked_bytes": 129153188,
+   "wer_youtube": 6.04,
+   "cpu_cores": 0.062,
    "ram_mb": 316,
    "licence": "CC-BY-4.0"
   },
