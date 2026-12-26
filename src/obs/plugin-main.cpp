@@ -24,6 +24,7 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 #include "packs/download.h"
 #include "packs/install.h"
 #include "packs/languages.h"
+#include "style/render.h"
 
 #include <util/platform.h>
 
@@ -106,6 +107,13 @@ bool obs_module_load(void)
 		     ok ? "installed" : error.c_str());
 	});
 	nc::clean_leftovers(models);
+	// NowCaption's own Devanagari font, which caption sources put first for Hindi (style/render.h): added for this
+	// OBS only, nothing is installed on the system
+	std::string font = module_path(obs_module_file(DEVANAGARI_FONT_FILE));
+	if (font.empty() || add_own_font(font).empty())
+		blog(LOG_WARNING,
+		     "[nowcaption] could not add NowCaption's Devanagari font (%s): Hindi uses the system's fonts",
+		     font.empty() ? DEVANAGARI_FONT_FILE : font.c_str());
 	live::start();
 	obs_register_source(&nowcaption_filter_info);
 	obs_register_source(&nowcaption_source_info);

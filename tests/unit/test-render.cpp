@@ -9,9 +9,12 @@
 
 #include <QDir>
 #include <QFontDatabase>
+#include <QGlyphRun>
 #include <QPainter>
 #include <QPainterPath>
 #include <QGuiApplication>
+#include <QRawFont>
+#include <QTextLayout>
 
 #include <algorithm>
 #include <chrono>
@@ -133,6 +136,116 @@ int main(int argc, char **argv)
 	CHECK(platform::fallback_font_families("es") == platform::chinese_font_families());
 	CHECK(platform::fallback_font_families("ja").size() ==
 	      platform::japanese_font_families().size() + platform::chinese_font_families().size());
+
+	// Hindi (Devanagari): NowCaption's own font, added as the plugin adds it when it loads (from its data folder,
+	// for this program only), comes first for Hindi: Debian, openSUSE and other systems have no Devanagari font
+	{
+		const std::string file = std::string("data/") + DEVANAGARI_FONT_FILE;
+		CHECK_EQ(add_own_font(file), DEVANAGARI_FAMILY);
+		const QString own = QString::fromLatin1(DEVANAGARI_FAMILY);
+		printf("%s: styles %s\n", DEVANAGARI_FAMILY,
+		       QFontDatabase::styles(own).join(", ").toUtf8().constData());
+		r.set_style(def);
+		r.set_language("hi");
+		QStringList fams = r.font().families();
+		printf("Hindi's fonts: %s\n", fams.join(", ").toUtf8().constData());
+		CHECK(fams.size() > 2 && fams[0] == own && fams[1].toStdString() == platform::default_font_family());
+		CHECK(fams[2].toStdString() == platform::devanagari_font_families()[0]);
+		CHECK(fams.back().toStdString() == platform::chinese_font_families().back());
+		CHECK(platform::fallback_font_families("hi").size() ==
+		      platform::devanagari_font_families().size() + platform::chinese_font_families().size());
+
+		// a real sentence ("Please forgive me: Mr Sharma will not come to school today."), with conjuncts (क्ष, श्र, द्य),
+		// a reph (र्म), vowel signs before, above and below their letters (ि, ी, ृ, ँ, ं) and the danda
+		const QString hindi = QString::fromUtf8("कृपया क्षमा कीजिए, श्री शर्मा जी आज विद्यालय नहीं आएँगे।");
+		QRawFont bundled(QString::fromStdString(file), 40);
+		CHECK(bundled.isValid() && bundled.familyName() == own);
+		int lacking = 0;
+		for (char32_t c : hindi.toStdU32String())
+			lacking += nc::is_devanagari(c) && !bundled.supportsCharacter(c);
+		CHECK(lacking == 0); // every Devanagari character of it is in the bundled font itself
+
+		// as Qt lays the sentence out in the caption source's font: every glyph found (no box), the Devanagari ones
+		// from NowCaption's font, the comma from the chosen font
+		auto runs = [](const QFont &font, const QString &text) {
+			QTextLayout layout(text, font);
+			layout.beginLayout();
+			layout.createLine();
+			layout.endLayout();
+			return layout.glyphRuns();
+		};
+		int boxes = 0, own_glyphs = 0, other_glyphs = 0;
+		for (const QGlyphRun &run : runs(r.font(), hindi)) {
+			for (quint32 g : run.glyphIndexes())
+				boxes += g == 0;
+			(run.rawFont().familyName() == own ? own_glyphs : other_glyphs) +=
+				(int)run.glyphIndexes().size();
+			printf("  run: %s, %d glyphs\n", run.rawFont().familyName().toUtf8().constData(),
+			       (int)run.glyphIndexes().size());
+		}
+		CHECK(boxes == 0 && own_glyphs > 30 && other_glyphs == 1);
+
+		// shaped, not drawn a character at a time: क्ष (three characters) is one glyph, श्री (four) fewer than four, and the
+		// vowel sign ि of कि is drawn before क, to its left, though it is written after it
+		auto glyphs = [&](const char *text) {
+			int n = 0;
+			for (const QGlyphRun &run : runs(r.font(), QString::fromUtf8(text)))
+				n += (int)run.glyphIndexes().size();
+			return n;
+		};
+		printf("glyphs: क्ष %d, श्री %d, कि %d\n", glyphs("क्ष"), glyphs("श्री"), glyphs("कि"));
+		CHECK(glyphs("क्ष") == 1 && glyphs("श्री") < 4);
+		QList<QGlyphRun> ki = runs(r.font(), QString::fromUtf8("कि"));
+		const quint32 ka = bundled.glyphIndexesForString(QString::fromUtf8("क")).value(0);
+		CHECK(ki.size() == 1 && ki[0].glyphIndexes().size() == 2 && ka != 0);
+		if (ki.size() == 1 && ki[0].glyphIndexes().size() == 2) {
+			const auto &g = ki[0].glyphIndexes();
+			const auto &at = ki[0].positions();
+			int left = at[0].x() < at[1].x() ? 0 : 1;
+			CHECK(g[left] != ka && g[1 - left] == ka); // the vowel sign on the left
+		}
+
+		// drawn in the caption source: rows tall enough for the vowel signs above and below (none cut off)
+		r.render(words(hindi.toUtf8().constData()), 30, 10.0, 1.0, img);
+		img.save(out + "/hindi.png");
+		CHECK(count_pixels(img, [](QRgb p) { return qRed(p) > 240 && qAlpha(p) > 240; }) > 500);
+		double above = 0, below = 0;
+		for (const QString &w : hindi.split(' ')) {
+			QRectF ink = text_path(r.font(), w).boundingRect();
+			above = std::max(above, -ink.top());
+			below = std::max(below, ink.bottom());
+		}
+		printf("Hindi: ink %.1f above and %.1f below the baseline; rows %.1f and %.1f\n", above, below,
+		       r.ascent(), r.descent());
+		CHECK(above <= r.ascent() && below <= r.descent());
+
+		// in bold, with an outline and shadow: still every glyph found
+		CaptionStyle hb = bold;
+		hb.bold = true;
+		r.set_style(hb);
+		boxes = 0;
+		for (const QGlyphRun &run : runs(r.font(), hindi))
+			for (quint32 g : run.glyphIndexes())
+				boxes += g == 0;
+		CHECK(boxes == 0 && r.font().families()[0] == own);
+		r.render(words(hindi.toUtf8().constData()), 31, 10.0, 1.0, img);
+		img.save(out + "/hindi-outline-shadow.png");
+
+		// a chosen font that has Devanagari itself stays first, as in the desktop app; NowCaption's comes next
+		const std::string sys = platform::devanagari_font_families()[0];
+		if (QFontDatabase::hasFamily(QString::fromStdString(sys))) {
+			CaptionStyle chosen = def;
+			chosen.font_family = sys;
+			r.set_style(chosen);
+			CHECK(r.font().families()[0].toStdString() == sys && r.font().families()[1] == own);
+		} else {
+			printf("(no %s here: a chosen Devanagari font is not tried)\n", sys.c_str());
+		}
+		r.set_language("en"); // every other language: no Devanagari font in its list, as before
+		r.set_style(def);
+		CHECK(!r.font().families().contains(own) &&
+		      r.font().families()[1].toStdString() == platform::chinese_font_families()[0]);
+	}
 
 	bool moving = r.render(words("fading in", 10.0), 3, 10.06, 1.0, img);
 	CHECK(moving); // still fading

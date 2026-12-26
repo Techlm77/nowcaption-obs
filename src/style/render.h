@@ -19,6 +19,16 @@
 #include <unordered_map>
 #include <vector>
 
+// NowCaption's own font for Hindi: NowCaption Sans Devanagari, the desktop app's (Noto Sans Devanagari cut down to
+// Devanagari; SIL Open Font License 1.1, data/fonts/OFL.txt). Debian, openSUSE and other systems install no font with
+// Devanagari, and Hindi would show as boxes there. It has no Latin letters or digits: those stay in the chosen font.
+inline constexpr const char *DEVANAGARI_FAMILY = "NowCaption Sans Devanagari";
+inline constexpr const char *DEVANAGARI_FONT_FILE = "fonts/NowCaptionSansDevanagari.ttf"; // in the plugin's data
+
+// Adds a font file to this program's own fonts (Qt's application fonts): nothing is installed on the system, and
+// OBS's own windows can use it too. Needs a QGuiApplication, as OBS has. Returns its family, or "" if not added.
+std::string add_own_font(const std::string &path);
+
 // Text as a path, its outlines filled wherever they overlap: variable fonts (Fredoka, Nunito, Inter and others)
 // draw a letter from parts that overlap, and joined letters (Persian) overlap their neighbours, which the default
 // odd-even fill would leave as holes.
@@ -29,10 +39,14 @@ public:
 	void set_style(const CaptionStyle &style);
 	const CaptionStyle &style() const { return style_; }
 	// The captions' language ("ja", "zh"...): it picks the fonts for characters the chosen font lacks (Japanese
-	// ones for Japanese, see platform.h). Nothing changes while it stays the same.
+	// ones for Japanese, see platform.h), and for Hindi NowCaption's own Devanagari font (see set_style). Nothing
+	// changes while it stays the same.
 	void set_language(const std::string &language);
 	const std::string &language() const { return language_; }
 	const QFont &font() const { return font_; }
+	// A row's height above and below its baseline (for Hindi, as both its fonts need: see set_style).
+	double ascent() const { return ascent_; }
+	double descent() const { return line_height_ - ascent_; }
 
 	// Draw the words as of now into out (opacity: the whole caption's, for fading in and out). version: grows
 	// whenever the words change. Returns true while something still moves: draw again next frame.

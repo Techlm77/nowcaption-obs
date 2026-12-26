@@ -27,9 +27,14 @@ std::vector<std::string> chinese_font_families();
 // but draw many of them differently, so Japanese captions take them from a Japanese font.
 std::vector<std::string> japanese_font_families();
 
+// The system's own Devanagari fonts (Hindi's script), in the order to try. They come after NowCaption's own
+// Devanagari font (style/render.h), so they are only used if it could not be added: Debian, openSUSE and other
+// systems install no Devanagari font at all.
+std::vector<std::string> devanagari_font_families();
+
 // The fonts to try, in order, for the characters the chosen font lacks, in captions of a language ("ja", "zh"...):
-// Japanese fonts first for Japanese, then the Simplified Chinese ones (for every language, as before, and for a
-// Japanese caption on a system without a Japanese font).
+// Japanese fonts first for Japanese, Devanagari ones for Hindi, then the Simplified Chinese ones (for every language,
+// as before, and for a Japanese caption on a system without a Japanese font).
 std::vector<std::string> fallback_font_families(const std::string &language);
 
 } // namespace platform

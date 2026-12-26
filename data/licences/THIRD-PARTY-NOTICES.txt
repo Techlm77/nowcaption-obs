@@ -2,7 +2,7 @@ Third-party notices
 
 NowCaption for OBS is licensed GPL-2.0-or-later: you may use it under version 2 of the GNU General Public License or, at
 your option, any later version. LICENSE.txt, beside this file, is the text of version 2. The plugin contains the code
-below, each part under its own licence. The speech models and languages are downloaded when you ask for them, and are not part of the
+and the font below, each part under its own licence. The speech models and languages are downloaded when you ask for them, and are not part of the
 plugin: https://github.com/Techlm77/nowcaption-obs/blob/main/THIRD-PARTY-NOTICES.md
 
 ====================================================================================================
@@ -363,6 +363,15 @@ List of Dirty, Naughty, Obscene, and Otherwise Bad Words (the profanity filter's
 https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words (commit 5faf2ba)
 By Shutterstock, unchanged; left-out.txt there is NowCaption's own
 Licence: CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/
+====================================================================================================
+
+====================================================================================================
+NowCaption Sans Devanagari (the caption source's font for Hindi, in ../fonts)
+Noto Sans Devanagari 2.007 (https://github.com/notofonts/devanagari), cut down to the Devanagari that Hindi
+captions need by the NowCaption desktop app (tools/make-devanagari-font.py) and renamed, as the licence asks
+of a modified version
+Copyright 2022 The Noto Project Authors
+Licence: SIL Open Font License 1.1 (OFL-1.1); its text is OFL.txt, beside the font
 ====================================================================================================
 
 ====================================================================================================

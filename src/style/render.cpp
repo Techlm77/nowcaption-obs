@@ -5,7 +5,9 @@
 #include "platform/platform.h"
 #include "style/blur.h"
 
+#include <QFontDatabase>
 #include <QFontMetricsF>
+#include <QGuiApplication>
 #include <QStringList>
 #include <QPainter>
 #include <QPainterPath>
@@ -16,6 +18,27 @@
 static QColor qcolour(const Rgba &c, double opacity = 1.0)
 {
 	return QColor(c.r, c.g, c.b, (int)std::lround(c.a * std::clamp(opacity, 0.0, 1.0)));
+}
+
+std::string add_own_font(const std::string &path)
+{
+	if (!qobject_cast<QGuiApplication *>(QCoreApplication::instance())) // Qt's fonts need one
+		return "";
+	int id = QFontDatabase::addApplicationFont(QString::fromStdString(path));
+	QStringList families = id < 0 ? QStringList() : QFontDatabase::applicationFontFamilies(id);
+	return families.isEmpty() ? "" : families.first().toStdString();
+}
+
+// NowCaption's own font for a language's script, or "": NowCaption Sans Devanagari for Hindi.
+static QString own_family(const std::string &language)
+{
+	return language == "hi" ? QString::fromLatin1(DEVANAGARI_FAMILY) : QString();
+}
+
+// Whether a font has Devanagari itself (Qt's font database: the scripts it covers).
+static bool draws_devanagari(const QString &family)
+{
+	return QFontDatabase::writingSystems(family).contains(QFontDatabase::Devanagari);
 }
 
 QPainterPath text_path(const QFont &font, const QString &text)
@@ -31,9 +54,15 @@ void CaptionRenderer::set_style(const CaptionStyle &style)
 	style_ = style;
 	QString family =
 		QString::fromStdString(style.font_family.empty() ? platform::default_font_family() : style.font_family);
-	// the chosen font first, then for the characters it lacks a Japanese font (Japanese captions) or a Simplified
-	// Chinese one (see platform.h)
+	// the chosen font first, then for the characters it lacks a Japanese font (Japanese captions), the system's
+	// Devanagari ones (Hindi) or a Simplified Chinese one (see platform.h). Hindi takes NowCaption's own Devanagari
+	// font before the chosen one, unless that has Devanagari itself, as the desktop app does (its ui/fonts.py): the
+	// systems' Devanagari fonts differ, and many systems have none.
 	QStringList families{family};
+	const QString own = own_family(language_);
+	const bool own_first = !own.isEmpty() && !draws_devanagari(family);
+	if (!own.isEmpty())
+		families.insert(own_first ? 0 : 1, own);
 	for (const std::string &f : platform::fallback_font_families(language_))
 		families << QString::fromStdString(f);
 	font_ = QFont();
@@ -48,6 +77,16 @@ void CaptionRenderer::set_style(const CaptionStyle &style)
 	QFontMetricsF fm(font_);
 	ascent_ = fm.ascent();
 	line_height_ = fm.height();
+	if (own_first) {
+		// rows as tall as both fonts need: NowCaption's, for Hindi's vowel signs above and below, and the chosen one,
+		// for Latin words and digits (the desktop app sizes Hindi's rows for "Agकि")
+		QFont chosen = font_;
+		chosen.setFamilies({family});
+		QFontMetricsF cm(chosen);
+		const double descent = std::max(fm.descent(), cm.descent());
+		ascent_ = std::max(ascent_, cm.ascent());
+		line_height_ = ascent_ + descent;
+	}
 	pitch_ = std::max(1.0, line_height_ * std::max(50, style.line_spacing) / 100.0);
 	space_ = fm.horizontalAdvance(QStringLiteral(" "));
 	widths_.clear();
@@ -60,7 +99,8 @@ void CaptionRenderer::set_language(const std::string &language)
 {
 	if (language == language_)
 		return;
-	bool fonts_change = platform::fallback_font_families(language) != platform::fallback_font_families(language_);
+	bool fonts_change = platform::fallback_font_families(language) != platform::fallback_font_families(language_) ||
+			    own_family(language) != own_family(language_);
 	language_ = language;
 	if (fonts_change)
 		set_style(style_);

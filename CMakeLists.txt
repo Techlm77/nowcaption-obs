@@ -211,7 +211,11 @@ if(BUILD_TESTS)
   if(ENABLE_QT)
     add_executable(test-render tests/unit/test-render.cpp)
     target_link_libraries(test-render PRIVATE nowcaption-render)
-    add_test(NAME render COMMAND test-render "${CMAKE_CURRENT_BINARY_DIR}/render-samples")
+    add_test(
+      NAME render
+      COMMAND test-render "${CMAKE_CURRENT_BINARY_DIR}/render-samples"
+      WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    )
     set_tests_properties(render PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
   endif()
   if(BUILD_PLUGIN AND ENABLE_FRONTEND_API)

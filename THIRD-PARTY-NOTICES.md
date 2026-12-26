@@ -77,6 +77,15 @@ unchanged. Licence: Creative Commons Attribution 4.0 International (CC-BY-4.0),
 https://creativecommons.org/licenses/by/4.0/. The profanity filter leaves some of their entries out, everyday
 words in speech (`data/profanity/left-out.txt`).
 
+## NowCaption Sans Devanagari (the caption source's font for Hindi, `data/fonts/`)
+
+`data/fonts/NowCaptionSansDevanagari.ttf` is [Noto Sans Devanagari](https://github.com/notofonts/devanagari)
+(version 2.007, from [google/fonts](https://github.com/google/fonts/tree/main/ofl/notosansdevanagari)), cut down to
+the Devanagari that Hindi captions need by the NowCaption desktop app's `tools/make-devanagari-font.py`
+(https://github.com/Techlm77/NowCaption) and renamed, as the licence asks of a modified version; the same file as
+the desktop app's. Copyright 2022 The Noto Project Authors. Licence: SIL Open Font License 1.1 (OFL-1.1),
+[data/fonts/OFL.txt](data/fonts/OFL.txt), which is beside the font in every download.
+
 ## Speech models (downloaded when the user asks, not shipped)
 
 - NowCaption's English model (`english-v4/`, the desktop app's models-v4) and its language packs: CC-BY-4.0,

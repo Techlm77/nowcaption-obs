@@ -93,11 +93,24 @@ std::vector<std::string> japanese_font_families()
 #endif
 }
 
+std::vector<std::string> devanagari_font_families()
+{
+#if defined(_WIN32)
+	return {"Nirmala UI"};
+#elif defined(__APPLE__)
+	return {"Kohinoor Devanagari", "Devanagari Sangam MN"};
+#else
+	return {"Noto Sans Devanagari", "Lohit Devanagari", "FreeSans", "Droid Sans Devanagari"};
+#endif
+}
+
 std::vector<std::string> fallback_font_families(const std::string &language)
 {
 	std::vector<std::string> out;
 	if (language == "ja")
 		out = japanese_font_families();
+	else if (language == "hi")
+		out = devanagari_font_families();
 	for (std::string &f : chinese_font_families())
 		out.push_back(std::move(f));
 	return out;
