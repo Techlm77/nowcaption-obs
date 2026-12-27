@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <set>
 
 static int count_pixels(const QImage &img, std::function<bool(QRgb)> want)
 {
@@ -33,6 +34,26 @@ static std::vector<ShownWord> words(const char *text, double appeared = 0)
 	WordTracker t;
 	t.update(text, appeared);
 	return t.words();
+}
+
+// text as Qt lays it out on one line in a font, in runs of glyphs from one font each
+static QList<QGlyphRun> glyph_runs(const QFont &font, const QString &text)
+{
+	QTextLayout layout(text, font);
+	layout.beginLayout();
+	layout.createLine();
+	layout.endLayout();
+	return layout.glyphRuns();
+}
+
+// a box: glyph 0 of a font without the character, or a glyph of Qt's box engine, where no font has it at all
+static int boxes_in(const QGlyphRun &run)
+{
+	const bool no_font = !run.rawFont().isValid() || run.rawFont().familyName().isEmpty();
+	int n = 0;
+	for (quint32 g : run.glyphIndexes())
+		n += no_font || g == 0;
+	return n;
 }
 
 int main(int argc, char **argv)
@@ -167,23 +188,8 @@ int main(int argc, char **argv)
 
 		// as Qt lays the sentence out in the caption source's font: every glyph found (no box), the Devanagari ones
 		// from NowCaption's font, the comma from the chosen font
-		auto runs = [](const QFont &font, const QString &text) {
-			QTextLayout layout(text, font);
-			layout.beginLayout();
-			layout.createLine();
-			layout.endLayout();
-			return layout.glyphRuns();
-		};
-		// a box: glyph 0 of a font without the character, or a glyph of Qt's box engine, where no font has it at all
-		auto boxes_in = [](const QGlyphRun &run) {
-			const bool no_font = !run.rawFont().isValid() || run.rawFont().familyName().isEmpty();
-			int n = 0;
-			for (quint32 g : run.glyphIndexes())
-				n += no_font || g == 0;
-			return n;
-		};
 		int boxes = 0, own_glyphs = 0, other_glyphs = 0;
-		for (const QGlyphRun &run : runs(r.font(), hindi)) {
+		for (const QGlyphRun &run : glyph_runs(r.font(), hindi)) {
 			boxes += boxes_in(run);
 			(run.rawFont().familyName() == own ? own_glyphs : other_glyphs) +=
 				(int)run.glyphIndexes().size();
@@ -197,13 +203,13 @@ int main(int argc, char **argv)
 		// vowel sign ि of कि is drawn before क, to its left, though it is written after it
 		auto glyphs = [&](const char *text) {
 			int n = 0;
-			for (const QGlyphRun &run : runs(r.font(), QString::fromUtf8(text)))
+			for (const QGlyphRun &run : glyph_runs(r.font(), QString::fromUtf8(text)))
 				n += (int)run.glyphIndexes().size();
 			return n;
 		};
 		printf("glyphs: क्ष %d, श्री %d, कि %d\n", glyphs("क्ष"), glyphs("श्री"), glyphs("कि"));
 		CHECK(glyphs("क्ष") == 1 && glyphs("श्री") < 4);
-		QList<QGlyphRun> ki = runs(r.font(), QString::fromUtf8("कि"));
+		QList<QGlyphRun> ki = glyph_runs(r.font(), QString::fromUtf8("कि"));
 		const quint32 ka = bundled.glyphIndexesForString(QString::fromUtf8("क")).value(0);
 		CHECK(ki.size() == 1 && ki[0].glyphIndexes().size() == 2 && ka != 0);
 		if (ki.size() == 1 && ki[0].glyphIndexes().size() == 2) {
@@ -232,7 +238,7 @@ int main(int argc, char **argv)
 		hb.bold = true;
 		r.set_style(hb);
 		boxes = 0;
-		for (const QGlyphRun &run : runs(r.font(), hindi))
+		for (const QGlyphRun &run : glyph_runs(r.font(), hindi))
 			boxes += boxes_in(run);
 		CHECK(boxes == 0 && r.font().families()[0] == own);
 		r.render(words(hindi.toUtf8().constData()), 31, 10.0, 1.0, img);
@@ -330,6 +336,62 @@ int main(int argc, char **argv)
 	for (const char *n : {"50%", "۵۰٪"}) {
 		const QString number = QString::fromUtf8(n);
 		CHECK(text_path(r.font(), rlm + number) == text_path(r.font(), number));
+	}
+
+	// Arabic, in the system's fonts as Persian (NowCaption brings no Arabic font): every glyph found, the letters
+	// joined (a letter inside a word takes another glyph than alone) and each word laid out from the right
+	{
+		r.set_style(def);
+		r.set_language("ar");
+		CHECK(platform::fallback_font_families("ar") == platform::chinese_font_families());
+		const char *arabic = "مرحبا بكم جميعا في NowCaption، شاهدنا 1,500 مقطع على YouTube وارتفعت المشاهدات "
+				     "بنسبة 50% اليوم. أليس هذا رائعا؟";
+		int boxes = 0, glyphs = 0;
+		for (const QGlyphRun &run : glyph_runs(r.font(), QString::fromUtf8(arabic))) {
+			boxes += boxes_in(run);
+			glyphs += (int)run.glyphIndexes().size();
+			printf("  run: %s, %d glyphs\n", run.rawFont().familyName().toUtf8().constData(),
+			       (int)run.glyphIndexes().size());
+		}
+		printf("Arabic: %d glyphs, %d of them boxes\n", glyphs, boxes);
+		CHECK(boxes == 0 && glyphs > 60);
+		auto glyph_set = [&](const char *text) {
+			std::set<quint32> out;
+			for (const QGlyphRun &run : glyph_runs(r.font(), QString::fromUtf8(text)))
+				for (quint32 g : run.glyphIndexes())
+					out.insert(g);
+			return out;
+		};
+		// ب ك م alone, and joined in بكم: none of the joined word's glyphs is a letter's glyph alone
+		const std::set<quint32> alone = glyph_set("ب ك م"), joined = glyph_set("بكم");
+		CHECK(joined.size() == 3);
+		for (quint32 g : joined)
+			CHECK(!alone.count(g));
+		CHECK(glyph_set("لا").size() == 1); // lam and alef as one glyph
+		// a word's first letter at its right: where the text starts is right of where it ends
+		QTextLayout word(QString::fromUtf8("مرحبا"), r.font());
+		word.beginLayout();
+		QTextLine line = word.createLine();
+		word.endLayout();
+		CHECK(line.cursorToX(0) > line.cursorToX(5));
+
+		// to look at: in the default style, right-aligned in three rows, with an outline and shadow; and a passage with
+		// as many Latin letters as Arabic ones, which style/bidi lays out left to right
+		r.render(words(arabic), 40, 10.0, 1.0, img);
+		img.save(out + "/arabic.png");
+		CHECK(count_pixels(img, [](QRgb p) { return qRed(p) > 240 && qAlpha(p) > 240; }) > 500);
+		CaptionStyle s = three;
+		s.align = Align::Right;
+		r.set_style(s);
+		r.render(words(arabic), 41, 10.0, 1.0, img);
+		img.save(out + "/arabic-three-rows-right.png");
+		r.set_style(bold);
+		r.render(words("مرحبا بكم جميعا في NowCaption"), 42, 10.0, 1.0, img);
+		img.save(out + "/arabic-outline-shadow.png");
+		r.set_style(def);
+		r.render(words("مرحبا بكم في NowCaption"), 43, 10.0, 1.0, img);
+		img.save(out + "/arabic-as-many-latin-letters.png");
+		r.set_language("en");
 	}
 
 	// overlapping outlines are filled, not left as holes: glyphs pushed into each other stand in for a variable
