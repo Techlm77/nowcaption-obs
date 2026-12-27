@@ -130,6 +130,10 @@ int main()
 		CHECK(!bidi::right_to_left({"Hello", "world"}));
 		CHECK(bidi::right_to_left({"من", "با", "Linux", "کار", "می", "کنم"}));
 		CHECK(!bidi::right_to_left({"मैं", "ठीक", "हूँ।"})); // Hindi reads left to right
+		// Arabic as Persian; a passage with as many Latin letters as Arabic ones (10 each) reads left to right, as in
+		// the desktop app
+		CHECK(bidi::right_to_left({"مرحبا", "بكم", "جميعا", "في", "NowCaption"}));
+		CHECK(!bidi::right_to_left({"مرحبا", "بكم", "في", "NowCaption"}));
 	}
 	{ // which words keep left to right inside a right-to-left passage
 		std::vector<std::string> w = {"من", "با", "Linux", "و", "Windows", "11", "کار", "سال", "۱۴۰۳", "را"};
@@ -174,6 +178,12 @@ int main()
 		// anything else is left as it was: English, and Persian outnumbered by Latin letters
 		rows = rows_of("aaa bb cccc d", 7, &t);
 		CHECK_EQ(drawn(rows[0], t), "aaa|bb");
+		// Arabic: a Latin word at a row's end goes to its left; a number with its comma and percent sign keeps them
+		rows = rows_of("مرحبا بكم جميعا في NowCaption", 100, &t);
+		CHECK_EQ(drawn(rows[0], t), "NowCaption|في|جميعا|بكم|مرحبا");
+		rows = rows_of("ارتفع 1,500 سهم بنسبة 50% اليوم", 100, &t);
+		CHECK_EQ(drawn(rows[0], t), "اليوم|50%|بنسبة|سهم|1,500|ارتفع");
+		CHECK(rows[0].words[1].right_to_left && rows[0].words[4].right_to_left);
 		rows = rows_of("Visual Studio Code و", 100, &t);
 		CHECK_EQ(drawn(rows[0], t), "Visual|Studio|Code|و");
 		CHECK(rows[0].words[3].x == 19);

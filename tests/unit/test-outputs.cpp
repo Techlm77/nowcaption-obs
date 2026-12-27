@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Tests of the outputs' OBS-free parts: rows for a Text source and the stream (outputs/caption-rows), Persian rows
-// made ready for OBS's Text sources (outputs/rtl-rows, outputs/arabic-shaping), subtitle files (outputs/srt), and
-// the feed caption sources read (outputs/caption-feed).
+// Tests of the outputs' OBS-free parts: rows for a Text source and the stream (outputs/caption-rows), Persian and
+// Arabic rows made ready for OBS's Text sources (outputs/rtl-rows, outputs/arabic-shaping), subtitle files
+// (outputs/srt), and the feed caption sources read (outputs/caption-feed).
 #include "check.h"
 #include "engine/text.h"
 #include "outputs/arabic-shaping.h"
@@ -147,6 +147,36 @@ int main()
 			CHECK_EQ(rows_for_text_source("", k), "");
 		}
 	}
+	{ // Arabic, in the same script as Persian: its letters in their joined forms (the same as arabic-reshaper 3.0
+		// gives with only its lam-alef ligatures, but a letter that joins nothing, as hamza, stays as written), teh
+		// marbuta, alef maksura and the hamzas among them
+		CHECK_EQ(shaped("مرحبا"), "FEE3 FEAE FEA3 FE92 FE8E");
+		CHECK_EQ(shaped("بكم"), "FE91 FEDC FEE2");
+		CHECK_EQ(shaped("السلام"), "FE8D FEDF FEB4 FEFC FEE1");
+		CHECK_EQ(shaped("مدرسة"), "FEE3 FEAA FEAD FEB3 FE94");
+		CHECK_EQ(shaped("على"), "FECB FEE0 FEF0");
+		CHECK_EQ(shaped("إلى"), "FE87 FEDF FEF0");
+		CHECK_EQ(shaped("مسؤول"), "FEE3 FEB4 FE86 FEED FEDD");
+		CHECK_EQ(shaped("شيء"), "FEB7 FEF2 0621");
+		CHECK_EQ(shaped("لأن"), "FEF7 FEE5");       // lam with alef and hamza as one
+		CHECK_EQ(shaped("الآن"), "FE8D FEF5 FEE5"); // lam with alef and madda as one
+		CHECK_EQ(shaped("ڤيديو"), "FB6C FEF4 FEAA FEF3 FEEE");
+		CHECK_EQ(shaped("الله"), "FE8D FEDF FEE0 FEEA"); // its letters, not a ligature of the word
+		CHECK_EQ(shaped("حالك؟"), "FEA3 FE8E FEDF FEDA 061F");
+		// rows for OBS's Text sources, as for Persian: digits 0-9 (as the Arabic pack writes them), a number with a
+		// comma in it, and a Latin word at the end of a row, which the caption source puts at its left. (Text (GDI+)
+		// gets the row between right-to-left marks and puts the Latin word at the right: not mended yet.)
+		std::string rows = "أهلا بكم جميعا\nشاهدنا 1,500 مقطع على YouTube";
+		CHECK_EQ(
+			hex(rows_for_text_source(rows, TextSourceKind::FreeType2)),
+			"FE8E FECC FEF4 FEE4 FE9F 0020 FEE2 FEDC FE91 0020 FEFC FEEB FE83 000A " // جميعا بكم أهلا
+			"0059 006F 0075 0054 0075 0062 0065 0020 FEF0 FEE0 FECB 0020 FECA FEC4 FED8 FEE3 0020 0031 002C "
+			"0035 0030 0030 0020 FE8E FEE7 FEAA FEEB FE8E FEB7");
+		CHECK_EQ(rows_for_text_source(rows, TextSourceKind::GdiPlus),
+			 "\u200fأهلا بكم جميعا\u200f\n\u200fشاهدنا 1,500 مقطع على YouTube\u200f");
+		CHECK_EQ(rows_for_text_source(rows, TextSourceKind::Other), rows);
+		CHECK_EQ(ustr(upath(srt_path("/videos/a.mkv", "ar", "Mic"))), "/videos/a.ar.srt");
+	}
 	{ // Hindi (Devanagari) for OBS's Text sources: its rows go as they are to every kind of source (nothing to join
 		// or turn round), and the filter's settings say a Text (FreeType 2) source cannot show it, as it draws each
 		// character on its own; Text (GDI+) has not been tried with Hindi, so no note; every other language as before
@@ -156,7 +186,7 @@ int main()
 		CHECK(text_source_cannot_show("hi", TextSourceKind::FreeType2));
 		CHECK(!text_source_cannot_show("hi", TextSourceKind::GdiPlus) &&
 		      !text_source_cannot_show("hi", TextSourceKind::Other));
-		for (const char *lang : {"en", "fa", "he", "zh", "ja", "ru", "tr", ""})
+		for (const char *lang : {"en", "ar", "fa", "he", "zh", "ja", "ru", "tr", ""})
 			for (TextSourceKind k : {TextSourceKind::FreeType2, TextSourceKind::GdiPlus})
 				CHECK(!text_source_cannot_show(lang, k));
 	}

@@ -31,7 +31,7 @@ static std::string manifest(const std::string &id, const std::string &extra = ""
 int main()
 {
 	// The default caption language follows OBS's own language when NowCaption has it.
-	const std::vector<std::string> offered{"en", "es", "zh", "pt", "de", "fa", "ja"};
+	const std::vector<std::string> offered{"en", "es", "zh", "pt", "de", "fa", "ja", "ar"};
 	CHECK(speech_language_for("es-ES", offered) == "es");
 	CHECK(speech_language_for("zh-CN", offered) == "zh");
 	CHECK(speech_language_for("zh-TW", offered) == "zh");
@@ -44,6 +44,7 @@ int main()
 	CHECK(speech_language_for("x1-YY", offered) == "en");
 	CHECK(speech_language_for("ES-es", offered) == "es");
 	CHECK(speech_language_for("fa-IR", offered) == "fa");
+	CHECK(speech_language_for("ar-SA", offered) == "ar"); // OBS in Arabic
 
 	// the catalogue that comes with the plugin (format 5: with the languages written right to left, and Japanese):
 	// English is built in, these 24 are packs (Hindi's among them)
@@ -82,6 +83,19 @@ int main()
 		std::string six = hindi;
 		six.replace(six.find(five), five.size(), "\"catalogue\": 6");
 		CHECK(!parse_catalogue(six, h, &err) && err.find("newer NowCaption for OBS") != std::string::npos);
+	}
+	// Arabic is written right to left in the Arabic script, as Persian is, and needs nothing that came after it: it is
+	// listed from format 3 on (the desktop app's make-language-packs.py), so every version from 0.1.1 offers it
+	{
+		std::string arabic =
+			"{\"catalogue\": 3, \"packs\": [{\"id\": \"nowcaption-ar-v1\", \"language\": \"ar\","
+			" \"version\": 1, \"file\": \"nowcaption-ar-v1.tar.gz\", \"bytes\": 1, \"unpacked_bytes\": 1,"
+			" \"sha256\": \"" +
+			std::string(64, 'a') + "\", \"name\": \"Arabic\", \"native\": \"العربية\"}]}";
+		Catalogue a;
+		CHECK(parse_catalogue(arabic, a, &err) && a.offers.count("ar"));
+		CHECK_EQ(language_title(a.offers["ar"].name, a.offers["ar"].native), "Arabic (العربية)");
+		CHECK_EQ(a.offers["ar"].id, "nowcaption-ar-v1");
 	}
 	// a format 3 list (what 0.1.1 and 0.1.2 read) has everything but Japanese, and is read as before
 	std::string three = data;
