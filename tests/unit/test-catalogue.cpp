@@ -47,13 +47,15 @@ int main()
 	CHECK(speech_language_for("ar-SA", offered) == "ar"); // OBS in Arabic
 
 	// the catalogue that comes with the plugin (format 5: with the languages written right to left, and Japanese):
-	// English is built in, these 24 are packs (Hindi's among them)
+	// English is built in, these 25 are packs (Hindi's and Arabic's among them)
 	std::string data, err;
 	CHECK(read_file("data/languages.json", data, 1 << 20));
 	Catalogue c;
 	CHECK(parse_catalogue(data, c, &err));
-	CHECK(c.offers.size() == 24);
+	CHECK(c.offers.size() == 25);
 	CHECK(c.offers.count("hi") && c.offers["hi"].id == "nowcaption-hi-v1");
+	CHECK(c.offers.count("ar") && c.offers["ar"].id == "nowcaption-ar-v1" && c.offers["ar"].wer_youtube > 0);
+	CHECK_EQ(language_title(c.offers["ar"].name, c.offers["ar"].native), "Arabic (العربية)");
 	CHECK_EQ(language_title(c.offers["hi"].name, c.offers["hi"].native), "Hindi (हिन्दी)");
 	CHECK(c.offers.count("zh") && c.offers["zh"].id == "nowcaption-zh-v3");
 	CHECK(c.offers.count("fa") && c.offers["fa"].id == "nowcaption-fa-v1");
@@ -97,16 +99,23 @@ int main()
 		CHECK_EQ(language_title(a.offers["ar"].name, a.offers["ar"].native), "Arabic (العربية)");
 		CHECK_EQ(a.offers["ar"].id, "nowcaption-ar-v1");
 	}
-	// a format 3 list (what 0.1.1 and 0.1.2 read) has everything but Japanese, and is read as before
+	// a format 3 list (what 0.1.1 and 0.1.2 read) has everything but Japanese and Hindi (Arabic, Persian and Hebrew
+	// among them, as in the release's languages-3.json), and is read as before
 	std::string three = data;
-	size_t ja = three.find("  {\n   \"id\": \"nowcaption-ja-v1\"");
-	CHECK(ja != std::string::npos);
-	if (ja != std::string::npos) {
-		three.erase(ja, three.find("  {", ja + 3) - ja);
+	bool cut = true;
+	for (const char *id : {"nowcaption-ja-v1", "nowcaption-hi-v1"}) {
+		size_t at = three.find(std::string("  {\n   \"id\": \"") + id + "\"");
+		cut = cut && at != std::string::npos;
+		if (at != std::string::npos)
+			three.erase(at, three.find("  {", at + 3) - at);
+	}
+	CHECK(cut);
+	if (cut) {
 		const std::string five = "\"catalogue\": 5";
 		three.replace(three.find(five), five.size(), "\"catalogue\": 3");
 		CHECK(parse_catalogue(three, c, &err));
-		CHECK(c.offers.size() == 23 && !c.offers.count("ja") && c.offers.count("fa"));
+		CHECK(c.offers.size() == 23 && !c.offers.count("ja") && !c.offers.count("hi"));
+		CHECK(c.offers.count("ar") && c.offers.count("fa") && c.offers.count("he"));
 	}
 	CHECK(!parse_catalogue("[]", c, &err));
 	// a bad entry is left out, the others kept: never a file name with a path in it

@@ -510,7 +510,24 @@ Arabic is written right to left in the Arabic script, as Persian is, so it goes 
 the caption source places a passage with more Arabic letters than Latin ones from the right (`style/bidi`), a Text
 (FreeType 2) source gets the letters joined and each row in the order it is seen, and a Text (GDI+) source gets each
 row between right-to-left marks (`outputs/rtl-rows`). Its marks ، ؛ ؟ are Persian's, which the engine already takes
-as it takes , ; ?. The Arabic pack writes digits 0-9 and can write a Latin word (YouTube) and a percent sign.
+as it takes , ; ?. The Arabic pack (`nowcaption-ar-v1`) writes the digits 0-9 and ، ؛ ؟ . ! : (its manifest), and
+its tokens let it write a Latin word (YouTube) and a percent sign too.
+
+**Against the desktop app** (1.2.31, whose engine is 1.2.30's; the same comparison as the other languages), on the
+Arabic pack's own 400 held-out YouTube test clips (`tests/tools/jsonl_set.py`), played as one recording. Words are
+compared lowercased without punctuation, as for every language here, so the rates differ from the pack's own (YouTube
+7.65%, scored without short-vowel marks and with alef with hamza, madda or wasla counted as plain alef). Scored that
+way, the app and the plugin both have 8.12% on these clips, and the app's own recognition worker, fed them as one
+stream with 2 s of silence between clips, 7.98%.
+
+| Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay |
+|---|---|---|---|---|---|---|
+| YouTube, 400 clips (65 min) | WER | 9.43% | 9.45% | 1.18% | 360 / 400 | PASS |
+
+The replay made the app's 250,050 calls in the same order and showed all 11,488 caption updates and 589 lines
+identically. On the Python package's own library (the sherpa-onnx 2.0.1 inside the app's Flatpak, for both:
+`LD_LIBRARY_PATH=…/sherpa_onnx/lib nowcaption-cli run …`) every clip, update and line was identical, so the 1.18%
+comes from k2-fsa's prebuilt library, which the plugin ships, as for the other languages (above).
 
 **Joined letters.** `test-outputs` checks Arabic words against arabic-reshaper 3.0 with only its lam-alef ligatures:
 teh marbuta (مدرسة), alef maksura (على, إلى), the hamzas (أنا, مسؤول, شيء), lam with alef, hamza and madda as one
@@ -531,11 +548,23 @@ word; not changed yet. A passage with as many Latin letters as Arabic ones, or m
 
 ![Arabic in the caption source, right-aligned](images/style-arabic.png)
 
+**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with the pack): 55 s of Arabic speech (four of the
+YouTube test clips): the filter captioned in Arabic (العربية), the `.ar.srt` beside the recording has 10 cues, 10.0%
+WER against the references (70 words), and its settings show no note under the Text source and say that stream
+captions are not sent in Arabic. Both sources read from the right with their letters joined: the NowCaption Captions
+source, and the Text (FreeType 2) source with `TEXT_FONT="DejaVu Sans"` and again with `"Noto Naskh Arabic"` (its
+rows against the left edge, as the source has no alignment of its own), a question mark or full stop at a row's
+left end in both:
+
+![Arabic in OBS: a Text (FreeType 2) source in Noto Naskh Arabic above, the NowCaption Captions source below](images/obs-arabic.png)
+
 **Text (GDI+)**: a row with a Latin word in it came out in the wrong order there for Persian (above), and the Arabic
 pack can write Latin words; the README says to use the NowCaption Captions source for Arabic. **Stream captions** are
 not sent in Arabic (`test-outputs`). **Catalogue**: the desktop app's catalogues list Arabic from format 3, as Persian
 and Hebrew, so every version from 0.1.1 offers it; `test-catalogue` reads a format 3 list with an Arabic entry
-(Arabic (العربية)), and OBS in Arabic (`ar-SA`) starts captions in Arabic once it is offered. Arabic has no profanity
+(Arabic (العربية)), and OBS in Arabic (`ar-SA`) starts captions in Arabic once it is offered.
+`tests/tools/test-download.sh` installed the real Arabic pack (118 MB) from the format 5 list that comes with the
+plugin, and refused a redirect to plain http, a cut-off, a damaged and a missing download. Arabic has no profanity
 list yet.
 
 ## Not checked yet
@@ -553,12 +582,8 @@ list yet.
   name; only Linux was run.
 - **Word fixes and the profanity filter in OBS on Windows and macOS**, and their settings in OBS's own window:
   they were run in the headless OBS on Linux, set through the scene's settings.
-- **Hindi speech**: there is no Hindi pack yet; its captions, subtitle files and the comparison with the app wait
-  for it.
 - **Hindi on Windows and macOS**: NowCaption's Devanagari font added to OBS there, and the systems' own Devanagari
   fonts chosen by name (Nirmala UI; Kohinoor Devanagari, Devanagari Sangam MN), have not been run; nor has Hindi in
   a Text (GDI+) source.
-- **Arabic speech**: there is no Arabic pack yet; its captions, subtitle files, the comparison with the app and the
-  Text sources in OBS wait for it.
 - **Arabic on Windows and macOS**: the systems' own Arabic fonts in the caption source, and Arabic in a Text (GDI+)
   source, have not been run.
