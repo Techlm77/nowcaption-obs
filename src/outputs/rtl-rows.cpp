@@ -82,9 +82,11 @@ bool is_left_to_right(char32_t c)
 
 // A word that reads right to left, as it is seen from the left: its letters (each with the marks on it) in the
 // opposite order and its brackets mirrored; digits and Latin letters inside it (and a mark between two of them, as
-// in ۱۲:۳۰) keep their order.
+// in ۱۲:۳۰) keep their order, and so does a percent sign beside European digits ("50%", as the caption source draws
+// it: Unicode's bidi rule W5).
 u32 seen_right_to_left(const u32 &w)
 {
+	using bidi::Class;
 	struct Piece {
 		u32 text;
 		bool ltr;
@@ -97,9 +99,25 @@ u32 seen_right_to_left(const u32 &w)
 		pieces.push_back({w.substr(i, j - i), is_left_to_right(w[i])});
 		i = j;
 	}
+	auto class_at = [&](size_t i) {
+		return bidi::class_of(pieces[i].text[0]);
+	};
 	for (size_t i = 1; i + 1 < pieces.size(); i++)
-		if (bidi::class_of(pieces[i].text[0]) == bidi::Class::Other && pieces[i - 1].ltr && pieces[i + 1].ltr)
+		if ((class_at(i) == Class::Other || class_at(i) == Class::ET) && pieces[i - 1].ltr && pieces[i + 1].ltr)
 			pieces[i].ltr = true;
+	for (size_t i = 0; i < pieces.size();) { // a run of ETs beside a European digit reads with it
+		size_t j = i;
+		while (j < pieces.size() && class_at(j) == Class::ET)
+			j++;
+		if (j == i) {
+			i++;
+			continue;
+		}
+		bool by_digit = (i > 0 && class_at(i - 1) == Class::EN) ||
+				(j < pieces.size() && class_at(j) == Class::EN);
+		for (; i < j; i++)
+			pieces[i].ltr = pieces[i].ltr || by_digit;
+	}
 	u32 out;
 	for (size_t end = pieces.size(); end > 0;) {
 		size_t start = end - 1;

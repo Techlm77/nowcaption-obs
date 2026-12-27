@@ -323,6 +323,14 @@ int main(int argc, char **argv)
 	r.set_style(bold);
 	r.render(words(mixed), 23, 10.0, 1.0, img);
 	img.save(out + "/persian-outline-shadow.png");
+	// a number in a right-to-left passage is drawn after a right-to-left mark: its comma goes to its left, but its
+	// percent sign stays on its right, where a Text (FreeType 2) source gets it too (outputs/rtl-rows)
+	const QString rlm(QChar(0x200F));
+	CHECK(text_path(r.font(), rlm + QString::fromUtf8("50،")) != text_path(r.font(), QString::fromUtf8("50،")));
+	for (const char *n : {"50%", "۵۰٪"}) {
+		const QString number = QString::fromUtf8(n);
+		CHECK(text_path(r.font(), rlm + number) == text_path(r.font(), number));
+	}
 
 	// overlapping outlines are filled, not left as holes: glyphs pushed into each other stand in for a variable
 	// font's overlapping parts (and Persian letters joining their neighbours)

@@ -135,6 +135,12 @@ int main()
 		CHECK_EQ(
 			hex(rows_for_text_source("ساعت ۱۲:۳۰ است", TextSourceKind::FreeType2)),
 			"FE96 FEB3 FE8D 0020 06F1 06F2 003A 06F3 06F0 0020 FE96 FECB FE8E FEB3"); // its digits in order
+		// a percent sign stays on its number's right, as the caption source draws it (Unicode's bidi rule W5)
+		CHECK_EQ(hex(rows_for_text_source("نسبة 50% فقط", TextSourceKind::FreeType2)),
+			 "FEC2 FED8 FED3 0020 0035 0030 0025 0020 FE94 FE92 FEB4 FEE7");
+		CHECK_EQ(hex(rows_for_text_source("۵۰٪ مردم", TextSourceKind::FreeType2)),
+			 "FEE1 FEA9 FEAE FEE3 0020 06F5 06F0 066A");
+		CHECK_EQ(hex(rows_for_text_source("و50%.", TextSourceKind::FreeType2)), "002E 0035 0030 0025 FEED");
 		for (TextSourceKind k : {TextSourceKind::FreeType2, TextSourceKind::GdiPlus}) {
 			CHECK_EQ(rows_for_text_source("Hello there\nhow are you", k), "Hello there\nhow are you");
 			CHECK_EQ(rows_for_text_source("I said سلام", k), "I said سلام"); // more Latin letters

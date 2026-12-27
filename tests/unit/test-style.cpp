@@ -119,6 +119,8 @@ int main()
 		      bidi::class_of(0x200C) == Class::Other); // a mark, the ZWNJ
 		CHECK(bidi::class_of(U'!') == Class::Other && bidi::class_of(0x2014) == Class::Other &&
 		      bidi::class_of(0) == Class::Other);
+		CHECK(bidi::class_of(U'%') == Class::ET && bidi::class_of(U'٪') == Class::ET &&
+		      bidi::class_of(U'$') == Class::ET); // they read with European digits
 	}
 	{ // a passage reads right to left when more of its letters do
 		CHECK(bidi::right_to_left({"سلام", "دنیا"}));

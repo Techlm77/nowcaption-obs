@@ -2,15 +2,16 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Writes src/style/bidi-table.h: every character's direction as style/bidi.cpp needs it, from Python's own
 Unicode data (unicodedata.bidirectional, as the desktop app reads it): L (left to right), R (Unicode's R and AL:
-right to left), EN and AN (digits); every other class is Other and is left out. Characters not assigned yet go
-with the range before them, which keeps the table short.
+right to left), EN and AN (digits), ET (a percent sign and the other marks that read with European digits); every
+other class is Other and is left out. Characters not assigned yet go with the range before them, which keeps the
+table short.
 
     python3 -I tests/tools/bidi_table.py > src/style/bidi-table.h
 """
 import sys
 import unicodedata
 
-CLASSES = {'L': 'L', 'R': 'R', 'AL': 'R', 'EN': 'EN', 'AN': 'AN'}
+CLASSES = {'L': 'L', 'R': 'R', 'AL': 'R', 'EN': 'EN', 'AN': 'AN', 'ET': 'ET'}
 
 
 def main():

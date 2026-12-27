@@ -17,8 +17,9 @@
 namespace bidi {
 
 // A character's direction: L, R (Unicode's R and AL), EN (European digits, Persian's ۰-۹ among them), AN (Arabic
-// digits), or Other (marks, spaces, symbols).
-enum class Class : uint8_t { Other, L, R, EN, AN };
+// digits), ET (a percent sign and the other marks that read with European digits, as in "50%"), or Other (marks,
+// spaces, symbols).
+enum class Class : uint8_t { Other, L, R, EN, AN, ET };
 Class class_of(char32_t c);
 
 // Words as shown, in reading order.

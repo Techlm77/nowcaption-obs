@@ -6,7 +6,7 @@
 //     are joined here (outputs/arabic-shaping), and each row is written in the order it is seen, left to right: its
 //     words placed as the caption source places them (style/bidi: the row's first word at its right end, a run of
 //     Latin words and its number kept in order), each right-to-left word's letters reversed with its brackets
-//     mirrored, its digits kept in order.
+//     mirrored, its digits (and a percent sign beside them, "50%") kept in order.
 //   - Text (GDI+) (Windows) joins letters and reads a row of Persian words from the right itself, but its rows
 //     go from the left, so a mark at a row's start or end goes to the wrong side ("۱۴۰۳،" with its comma on the
 //     right): each row starts and ends with a right-to-left mark (U+200F), which GDI+ draws as nothing. (Only a
