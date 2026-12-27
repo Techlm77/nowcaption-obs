@@ -24,8 +24,8 @@ private:
 	bool enabled_ = false;
 };
 
-// The languages written in Latin letters, by name: any other is not sent (Chinese, Greek, Cyrillic, Persian, and
-// any language a newer list of languages adds).
+// The languages written in Latin letters, by name: any other is not sent (Chinese, Greek, Cyrillic, Persian, Arabic,
+// and any language a newer list of languages adds).
 inline bool StreamCaptionsOutput::can_carry(const std::string &language)
 {
 	static const std::set<std::string> latin = {"en", "cs", "da", "de", "es", "fi", "fr", "hr", "hu",

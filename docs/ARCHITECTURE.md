@@ -96,7 +96,7 @@ flowchart TB
 | `src/style/caption-style.*` | The style settings and their defaults (the desktop app's look). |
 | `src/style/word-tracker.*` | Words followed from update to update (appear times for fades; hidden after a silence); rows by characters. |
 | `src/style/layout.*` | Rows of at most a width, from a measuring function (`break_rows`, shared with a Text source's rows: no row starts with a small kana or ー). |
-| `src/style/bidi.*`, `bidi-table.h` | A passage written right to left (Persian): each row placed from the right, Latin words kept in their order (the app's rule); each character's direction from Unicode's data (`tests/tools/bidi_table.py`). |
+| `src/style/bidi.*`, `bidi-table.h` | A passage written right to left (Arabic, Persian, Hebrew): each row placed from the right, Latin words kept in their order (the app's rule); each character's direction from Unicode's data (`tests/tools/bidi_table.py`). |
 | `src/style/motion.*` | Easing, word fade, rows gliding up (the app's timings). |
 | `src/style/render.*`, `blur.*` | Qt drawing: box, words as cached sprites with outline and blurred shadow; the fonts for the captions' language (`set_language`): for Hindi NowCaption's own Devanagari font first (`add_own_font`, called when the plugin loads), rows as tall as its vowel signs need. |
 | `src/ui/filter-properties.*` | The filter's settings in OBS (language, download, Text source, stream captions, subtitles). |
@@ -126,7 +126,7 @@ flowchart TB
 | `tests/unit/test-caption-worker.cpp` | `audio/input-buffer`, `audio/caption-worker` with fake models |
 | `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `rtl-rows`, `arabic-shaping`, `profanity`, `srt`, `caption-feed`, which languages stream captions carry |
 | `tests/unit/test-style.cpp` | `style/word-tracker`, `layout`, `bidi`, `motion`, `caption-style` |
-| `tests/unit/test-render.cpp` | `style/render` (Qt offscreen): pixels of several styles, Hindi's glyphs and shaping in NowCaption's Devanagari font, frame time; writes PNGs |
+| `tests/unit/test-render.cpp` | `style/render` (Qt offscreen): pixels of several styles, Hindi's glyphs and shaping in NowCaption's Devanagari font, Arabic's joined letters, frame time; writes PNGs |
 | `tests/tools/replay_record.py` + `nowcaption-cli replay` | The port against the desktop app's Python Captioner, call for call, on real models |
 | `tests/tools/reference.py` + `nowcaption-cli run` + `compare.py` | Word error rate of both engines on the same clips (`run-comparison.sh` runs all of it) |
 | `tests/tools/test-download.sh` | `packs/download` + `install` against a local http server with a real pack |
@@ -155,10 +155,10 @@ The results of every check so far are in [TEST-RESULTS.md](TEST-RESULTS.md).
 | The language list is wrong or a new language is missing | `packs/catalogue.cpp`, `data/languages.json`, Check for new languages (`Languages::check_for_new`) | `test-catalogue` |
 | Font, colour, outline, shadow or box looks wrong | `style/render.cpp`, `style/caption-style.h`, `ui/source-properties.cpp` (settings → style) | `test-render` (look at its PNGs) |
 | Rows wrap oddly, words fade or glide wrongly | `style/layout.cpp`, `style/motion.cpp`, `style/word-tracker.cpp` | `test-style` |
-| Persian words in the wrong order or against the wrong side | `style/bidi.cpp` (which passages read right to left, which words keep left to right), `style/render.cpp` (`sprite`) | `test-style`, `test-render` (its `persian-*.png`) |
+| Arabic or Persian words in the wrong order or against the wrong side | `style/bidi.cpp` (which passages read right to left, which words keep left to right), `style/render.cpp` (`sprite`) | `test-style`, `test-render` (its `persian-*.png`, `arabic*.png`) |
 | The caption source shows nothing | `obs/source.cpp` (feed lookup, sample text), `outputs/caption-feed.cpp`, the filter's status (`ui/status-text.cpp`) | `test-outputs`, `obs-headless/run.sh` |
 | The Text source is not updated | `outputs/text-source.cpp`, `outputs/caption-rows.cpp` | `test-outputs`, `obs-headless/run.sh` |
-| Persian in a Text source: letters apart or back to front | `outputs/rtl-rows.cpp` (by the source's kind), `outputs/arabic-shaping.cpp` | `test-outputs`, `obs-headless/run.sh` with `TEXT_FONT` |
+| Arabic or Persian in a Text source: letters apart or back to front | `outputs/rtl-rows.cpp` (by the source's kind), `outputs/arabic-shaping.cpp` | `test-outputs`, `obs-headless/run.sh` with `TEXT_FONT` |
 | Hindi shows boxes, or its vowel signs and joined letters come apart | caption source: `style/render.cpp` (`set_style`: NowCaption's Devanagari font first), `obs/plugin-main.cpp` (adds it), `data/fonts/`; a Text (FreeType 2) source cannot draw Hindi at all (`outputs/rtl-rows.h`, the filter's note) | `test-render` (its `hindi.png`), `obs-headless/run.sh` with `hi` |
 | Stream captions don't show on a platform | `outputs/stream-captions.cpp` (Latin only, 1 a second), `outputs/live.cpp` (streaming output); the platform must show captions sent in the video | a test stream to the platform |
 | No .srt beside a recording | `outputs/srt.cpp`, `obs/filter.cpp` (`recording_stopped`), `outputs/live.cpp` | `test-outputs`, `obs-headless/run.sh` |

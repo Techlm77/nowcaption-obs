@@ -504,6 +504,40 @@ with Windows' own text engine; Hindi there has not been tried. **Stream captions
 **Catalogue format 5** (`languages-5.json`): `tests/tools/test-download.sh` installed the real Hungarian pack (118 MB)
 from the format 5 list, and refused a redirect to plain http, a cut-off, a damaged and a missing download.
 
+## Arabic, written right to left (0.1.11)
+
+Arabic is written right to left in the Arabic script, as Persian is, so it goes the same way with no code of its own:
+the caption source places a passage with more Arabic letters than Latin ones from the right (`style/bidi`), a Text
+(FreeType 2) source gets the letters joined and each row in the order it is seen, and a Text (GDI+) source gets each
+row between right-to-left marks (`outputs/rtl-rows`). Its marks ، ؛ ؟ are Persian's, which the engine already takes
+as it takes , ; ?. The Arabic pack writes digits 0-9 and can write a Latin word (YouTube) and a percent sign.
+
+**Joined letters.** `test-outputs` checks Arabic words against arabic-reshaper 3.0 with only its lam-alef ligatures:
+teh marbuta (مدرسة), alef maksura (على, إلى), the hamzas (أنا, مسؤول, شيء), lam with alef, hamza and madda as one
+(السلام, لأن, الآن) and veh (ڤيديو); الله stays four letters, as no word is made one ligature. A letter that joins
+nothing, such as hamza, is written as it is, where arabic-reshaper gives its isolated form, which is drawn the same.
+
+**A percent sign** after European digits stays on their right ("50%"), as Qt draws it in the caption source
+(`test-render`); the rows for a Text (FreeType 2) source turned it round ("%50"), for Persian and Hebrew too. They
+now keep it beside the digits, as Unicode's bidi rule W5 says (`test-outputs`).
+
+**The caption source** has no font of NowCaption's own for Arabic, as for Persian: it takes the system's.
+`test-render` lays out an Arabic passage with a Latin word, 1,500, 50% and ، . ؟ in it: every glyph is found, ب ك م
+alone and joined in بكم share no glyph, لا is one glyph, and each word's first letter is at its right. Run again with
+fontconfig showing only DejaVu Sans, it passes the same way: DejaVu Sans has Arabic. Seen in the image: the letters
+join, each row reads from the right, 1,500 and 50% read left to right, and . and ؟ end their words on the left. A
+mark right after a Latin word (NowCaption،) stays on that word's right, so read from the right it comes before the
+word; not changed yet. A passage with as many Latin letters as Arabic ones, or more, is laid out left to right.
+
+![Arabic in the caption source, right-aligned](images/style-arabic.png)
+
+**Text (GDI+)**: a row with a Latin word in it came out in the wrong order there for Persian (above), and the Arabic
+pack can write Latin words; the README says to use the NowCaption Captions source for Arabic. **Stream captions** are
+not sent in Arabic (`test-outputs`). **Catalogue**: the desktop app's catalogues list Arabic from format 3, as Persian
+and Hebrew, so every version from 0.1.1 offers it; `test-catalogue` reads a format 3 list with an Arabic entry
+(Arabic (العربية)), and OBS in Arabic (`ar-SA`) starts captions in Arabic once it is offered. Arabic has no profanity
+list yet.
+
 ## Not checked yet
 
 - **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the
@@ -524,3 +558,7 @@ from the format 5 list, and refused a redirect to plain http, a cut-off, a damag
 - **Hindi on Windows and macOS**: NowCaption's Devanagari font added to OBS there, and the systems' own Devanagari
   fonts chosen by name (Nirmala UI; Kohinoor Devanagari, Devanagari Sangam MN), have not been run; nor has Hindi in
   a Text (GDI+) source.
+- **Arabic speech**: there is no Arabic pack yet; its captions, subtitle files, the comparison with the app and the
+  Text sources in OBS wait for it.
+- **Arabic on Windows and macOS**: the systems' own Arabic fonts in the caption source, and Arabic in a Text (GDI+)
+  source, have not been run.
