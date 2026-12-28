@@ -229,8 +229,8 @@ int main()
 	{ // the stream's caption track carries Latin letters only
 		for (const char *lang : {"en", "es", "fr", "de", "pt", "pl", "cs", "hr", "sk", "tr", "id"})
 			CHECK(StreamCaptionsOutput::can_carry(lang));
-		for (const char *lang : {"zh", "ru", "uk", "el", "fa", "ar", "he", "ja", "hi", ""})
-			CHECK(!StreamCaptionsOutput::can_carry(lang)); // Hindi too: Devanagari
+		for (const char *lang : {"zh", "ru", "uk", "bg", "el", "fa", "ar", "he", "ja", "hi", ""})
+			CHECK(!StreamCaptionsOutput::can_carry(lang)); // Bulgarian too: Cyrillic; Hindi: Devanagari
 	}
 	{
 		auto feed = std::make_shared<CaptionFeed>();

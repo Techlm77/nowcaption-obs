@@ -31,7 +31,7 @@ static std::string manifest(const std::string &id, const std::string &extra = ""
 int main()
 {
 	// The default caption language follows OBS's own language when NowCaption has it.
-	const std::vector<std::string> offered{"en", "es", "zh", "pt", "de", "fa", "ja", "ar", "id"};
+	const std::vector<std::string> offered{"en", "es", "zh", "pt", "de", "fa", "ja", "ar", "id", "bg"};
 	CHECK(speech_language_for("es-ES", offered) == "es");
 	CHECK(speech_language_for("zh-CN", offered) == "zh");
 	CHECK(speech_language_for("zh-TW", offered) == "zh");
@@ -46,6 +46,7 @@ int main()
 	CHECK(speech_language_for("fa-IR", offered) == "fa");
 	CHECK(speech_language_for("ar-SA", offered) == "ar"); // OBS in Arabic
 	CHECK(speech_language_for("id-ID", offered) == "id"); // OBS in Indonesian
+	CHECK(speech_language_for("bg-BG", offered) == "bg"); // OBS in Bulgarian
 
 	// the catalogue that comes with the plugin (format 5: with the languages written right to left, and Japanese):
 	// English is built in, these 26 are packs (Hindi's, Arabic's and Indonesian's among them)
