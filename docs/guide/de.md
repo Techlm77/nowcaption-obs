@@ -36,11 +36,11 @@ NowCaption für OBS läuft unter Windows, macOS und Linux, mit OBS Studio 31 ode
 - **Wortkorrekturen und Schimpfwortfilter.** Korrigieren Sie Namen und Wörter, die das Sprachmodell falsch
   versteht, z. B. obstudio → OBS Studio, oder legen Sie fest, wie ein Wort geschrieben wird, z. B. OBS; auf Wunsch
   werden Schimpfwörter maskiert, verborgen oder entfernt.
-- **27 Sprachen.** Englisch sowie Arabisch (العربية), Chinesisch (普通话), Kroatisch (Hrvatski), Tschechisch (Čeština),
-  Dänisch (Dansk), Niederländisch (Nederlands), Finnisch (Suomi), Französisch (Français), Deutsch, Griechisch
-  (Ελληνικά), Hebräisch (עברית), Hindi (हिन्दी), Ungarisch (Magyar), Indonesisch (Bahasa Indonesia), Italienisch
-  (Italiano), Japanisch (日本語), Persisch (فارسی), Polnisch (Polski), Portugiesisch (Português), Rumänisch (Română),
-  Russisch (Русский), Slowakisch (Slovenčina), Spanisch (Español), Schwedisch (Svenska), Türkisch (Türkçe) und
+- **28 Sprachen.** Englisch sowie Arabisch (العربية), Bulgarisch (Български), Chinesisch (普通话), Kroatisch (Hrvatski),
+  Tschechisch (Čeština), Dänisch (Dansk), Niederländisch (Nederlands), Finnisch (Suomi), Französisch (Français),
+  Deutsch, Griechisch (Ελληνικά), Hebräisch (עברית), Hindi (हिन्दी), Ungarisch (Magyar), Indonesisch (Bahasa Indonesia),
+  Italienisch (Italiano), Japanisch (日本語), Persisch (فارسی), Polnisch (Polski), Portugiesisch (Português), Rumänisch
+  (Română), Russisch (Русский), Slowakisch (Slovenčina), Spanisch (Español), Schwedisch (Svenska), Türkisch (Türkçe) und
   Ukrainisch (Українська). Jede Sprache wird einmal heruntergeladen, wenn Sie sie auswählen (etwa 120 MB; Chinesisch 166
   MB), und bleibt auf Ihrem Computer.
 - **Schont Ihren Computer.** Das Sprachmodell läuft auf einem einzigen CPU-Thread, neben Ihrem Spiel und Ihrem

@@ -38,12 +38,12 @@ NowCaption pentru OBS funcționează pe Windows, macOS și Linux, cu OBS Studio 
 - **Corecturi de cuvinte și filtru de vulgarități.** Corectați nume și cuvinte pe care modelul de vorbire le aude
   greșit, de exemplu obstudio → OBS Studio, sau stabiliți cum se scrie un cuvânt, ca OBS; și, dacă doriți,
   vulgaritățile sunt mascate, ascunse sau eliminate.
-- **27 de limbi.** Engleză, plus arabă (العربية), chineză (普通话), croată (Hrvatski), cehă (Čeština), daneză (Dansk),
-  neerlandeză (Nederlands), finlandeză (Suomi), franceză (Français), germană (Deutsch), greacă (Ελληνικά), ebraică
-  (עברית), hindi (हिन्दी), maghiară (Magyar), indoneziană (Bahasa Indonesia), italiană (Italiano), japoneză (日本語),
-  persană (فارسی), poloneză (Polski), portugheză (Português), română (Română), rusă (Русский), slovacă (Slovenčina),
-  spaniolă (Español), suedeză (Svenska), turcă (Türkçe) și ucraineană (Українська). Fiecare limbă se descarcă o singură
-  dată, când o alegeți (circa 120 MB; chineza 166 MB), și rămâne pe computer.
+- **28 de limbi.** Engleză, plus arabă (العربية), bulgară (Български), chineză (普通话), croată (Hrvatski), cehă (Čeština),
+  daneză (Dansk), neerlandeză (Nederlands), finlandeză (Suomi), franceză (Français), germană (Deutsch), greacă
+  (Ελληνικά), ebraică (עברית), hindi (हिन्दी), maghiară (Magyar), indoneziană (Bahasa Indonesia), italiană (Italiano),
+  japoneză (日本語), persană (فارسی), poloneză (Polski), portugheză (Português), română (Română), rusă (Русский), slovacă
+  (Slovenčina), spaniolă (Español), suedeză (Svenska), turcă (Türkçe) și ucraineană (Українська). Fiecare limbă se
+  descarcă o singură dată, când o alegeți (circa 120 MB; chineza 166 MB), și rămâne pe computer.
 - **Ușor pentru computer.** Modelul vocal rulează pe un singur fir de execuție al procesorului, alături de joc și de
   encoder; pentru subtitrări nu se folosește placa video.
 
