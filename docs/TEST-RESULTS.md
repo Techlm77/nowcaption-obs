@@ -567,6 +567,33 @@ and Hebrew, so every version from 0.1.1 offers it; `test-catalogue` reads a form
 plugin, and refused a redirect to plain http, a cut-off, a damaged and a missing download. Arabic has no profanity
 list yet.
 
+## Indonesian (0.1.12)
+
+The Indonesian pack (`nowcaption-id-v1`, in every catalogue format: it is written in Latin letters, with capitals,
+punctuation and digits) through the same comparison with the desktop app's engine (1.2.31, whose engine is 1.2.30's)
+as the other languages, on the pack's own 400 held-out YouTube test clips (`tests/tools/jsonl_set.py`), played as one
+recording, so the rates differ a little from the pack's own (YouTube 6.71%). With the server's scoring, the app has
+7.03% on these clips, the plugin 6.87%, and the app's own recognition worker, fed them as one stream with 2 s of
+silence between clips, 6.81%.
+
+| Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay |
+|---|---|---|---|---|---|---|
+| YouTube, 400 clips (73 min) | WER | 7.04% | 6.87% | 0.51% | 360 / 400 | PASS |
+
+The replay made the app's 284,274 calls in the same order and showed all 13,822 caption updates and 674 lines
+identically. On the Python package's own library (the sherpa-onnx 2.0.1 inside the app's Flatpak, for both) every
+clip, update and line was identical.
+
+**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with the pack): 56 s of Indonesian speech (four of the
+YouTube test clips): the filter captioned in Indonesian (Bahasa Indonesia), the `.id.srt` beside the recording has
+9 cues, 18.2% WER against the references (99 words; a price read out digit by digit is written in words there, "satu
+titik tiga empat nol satu lima" for 1.34015), the Text (FreeType 2) source shows the captions, and the filter's
+settings show no note under the Text source or under stream captions. **Stream captions** carry Indonesian: it is
+written in Latin letters (`test-outputs`). `tests/tools/test-download.sh` installed the real Indonesian pack (118 MB)
+from the list that comes with the plugin, and refused a redirect to plain http, a cut-off, a damaged and a missing
+download. OBS in Indonesian (`id-ID`) starts captions in Indonesian (`test-catalogue`). Indonesian has no profanity
+list yet.
+
 ## Not checked yet
 
 - **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the
