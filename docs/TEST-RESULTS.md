@@ -594,6 +594,32 @@ from the list that comes with the plugin, and refused a redirect to plain http, 
 download. OBS in Indonesian (`id-ID`) starts captions in Indonesian (`test-catalogue`). Indonesian has no profanity
 list yet.
 
+## Bulgarian (0.1.13)
+
+The Bulgarian pack (`nowcaption-bg-v1`, in every catalogue format: it is written in Cyrillic, as Russian and Ukrainian
+are, with capitals, punctuation and digits, and needs no font of its own) through the same comparison with the desktop
+app's engine (1.2.33, whose engine is 1.2.30's) as the other languages, on the pack's own 400 held-out YouTube test
+clips (`tests/tools/jsonl_set.py`), played as one recording, so the rates differ a little from the pack's own
+(YouTube 9.60%). With the server's scoring, the app has 9.65% on these clips, the plugin 9.70%, and the app's
+own recognition worker, fed them as one stream with 2 s of silence between clips, 9.51%.
+
+| Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay |
+|---|---|---|---|---|---|---|
+| YouTube, 400 clips (89 min) | WER | 9.65% | 9.70% | 0.84% | 336 / 400 | PASS |
+
+The replay made the app's 349,119 calls in the same order and showed all 20,631 caption updates and 766 lines
+identically. On the Python package's own library (the sherpa-onnx 2.0.1 inside the app's Flatpak, for both) every
+clip, update and line was identical.
+
+**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with the pack): 55 s of Bulgarian speech (four of the
+YouTube test clips): the filter captioned in Bulgarian (Български), the `.bg.srt` beside the recording has 8 cues,
+4.1% WER against the references (97 words), the Text (FreeType 2) source and the NowCaption Captions source show the
+captions, and the filter's settings show no note under the Text source and say that stream captions are not sent in
+Bulgarian. **Stream captions** are not sent in Bulgarian: it is written in Cyrillic (`test-outputs`).
+`tests/tools/test-download.sh` installed the real Bulgarian pack (118 MB) from the list that comes with the plugin,
+and refused a redirect to plain http, a cut-off, a damaged and a missing download. OBS in Bulgarian (`bg-BG`) starts
+captions in Bulgarian (`test-catalogue`). Bulgarian has no profanity list yet.
+
 ## Not checked yet
 
 - **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the

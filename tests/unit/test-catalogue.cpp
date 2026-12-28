@@ -49,17 +49,19 @@ int main()
 	CHECK(speech_language_for("bg-BG", offered) == "bg"); // OBS in Bulgarian
 
 	// the catalogue that comes with the plugin (format 5: with the languages written right to left, and Japanese):
-	// English is built in, these 26 are packs (Hindi's, Arabic's and Indonesian's among them)
+	// English is built in, these 27 are packs (Hindi's, Arabic's, Indonesian's and Bulgarian's among them)
 	std::string data, err;
 	CHECK(read_file("data/languages.json", data, 1 << 20));
 	Catalogue c;
 	CHECK(parse_catalogue(data, c, &err));
-	CHECK(c.offers.size() == 26);
+	CHECK(c.offers.size() == 27);
 	CHECK(c.offers.count("hi") && c.offers["hi"].id == "nowcaption-hi-v1");
 	CHECK(c.offers.count("ar") && c.offers["ar"].id == "nowcaption-ar-v1" && c.offers["ar"].wer_youtube > 0);
 	CHECK_EQ(language_title(c.offers["ar"].name, c.offers["ar"].native), "Arabic (العربية)");
 	CHECK(c.offers.count("id") && c.offers["id"].id == "nowcaption-id-v1" && c.offers["id"].wer_youtube > 0);
 	CHECK_EQ(language_title(c.offers["id"].name, c.offers["id"].native), "Indonesian (Bahasa Indonesia)");
+	CHECK(c.offers.count("bg") && c.offers["bg"].id == "nowcaption-bg-v1" && c.offers["bg"].wer_youtube > 0);
+	CHECK_EQ(language_title(c.offers["bg"].name, c.offers["bg"].native), "Bulgarian (Български)");
 	CHECK_EQ(language_title(c.offers["hi"].name, c.offers["hi"].native), "Hindi (हिन्दी)");
 	CHECK(c.offers.count("zh") && c.offers["zh"].id == "nowcaption-zh-v3");
 	CHECK(c.offers.count("fa") && c.offers["fa"].id == "nowcaption-fa-v1");
@@ -118,7 +120,8 @@ int main()
 		const std::string five = "\"catalogue\": 5";
 		three.replace(three.find(five), five.size(), "\"catalogue\": 3");
 		CHECK(parse_catalogue(three, c, &err));
-		CHECK(c.offers.size() == 24 && !c.offers.count("ja") && !c.offers.count("hi") && c.offers.count("id"));
+		CHECK(c.offers.size() == 25 && !c.offers.count("ja") && !c.offers.count("hi") && c.offers.count("id") &&
+		      c.offers.count("bg"));
 		CHECK(c.offers.count("ar") && c.offers.count("fa") && c.offers.count("he"));
 	}
 	CHECK(!parse_catalogue("[]", c, &err));
