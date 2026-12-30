@@ -38,7 +38,7 @@ NowCaption for OBS works on Windows, macOS and Linux, with OBS Studio 31 or newe
   say so), and Hindi in a Text (GDI+) source has not been tried yet.
 - **Captions inside the stream.** It can also send the captions in the stream itself, for platforms
   that let viewers turn captions on in their player (CC). A letter those captions cannot carry is sent without some
-  of its marks there (Lithuanian š as s, Turkish ı as i). Vietnamese is sent there without its marks (mỗi người as
+  of its marks there (Lithuanian š as s, Turkish ş as s). Vietnamese is sent there without its marks (mỗi người as
   moi nguoi), the way it is often typed; the captions shown in the video keep every letter.
 - **Subtitle files.** Each recording gets a `.srt` subtitle file beside it, ready to upload with the video.
 - **Word fixes and profanity filter.** Fix names and words the speech model mishears, such as
