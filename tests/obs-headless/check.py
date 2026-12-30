@@ -42,7 +42,8 @@ def main():
     out, refs = Path(sys.argv[1]), json.loads(Path(sys.argv[2]).read_text())
     language = sys.argv[3] if len(sys.argv) > 3 else 'en'
     names = {'en': 'English', 'zh': 'Chinese', 'es': 'Spanish', 'de': 'German', 'fr': 'French', 'fa': 'Persian',
-             'ja': 'Japanese', 'hi': 'Hindi', 'ar': 'Arabic', 'id': 'Indonesian', 'bg': 'Bulgarian'}
+             'ja': 'Japanese', 'hi': 'Hindi', 'ar': 'Arabic', 'id': 'Indonesian', 'bg': 'Bulgarian',
+             'lt': 'Lithuanian'}
     count = japanese_units if language == 'ja' else words
     log = (out / 'obs-log.txt').read_text(errors='replace') if (out / 'obs-log.txt').exists() else ''
     ok = True

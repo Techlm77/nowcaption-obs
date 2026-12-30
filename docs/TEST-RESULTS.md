@@ -620,6 +620,33 @@ Bulgarian. **Stream captions** are not sent in Bulgarian: it is written in Cyril
 and refused a redirect to plain http, a cut-off, a damaged and a missing download. OBS in Bulgarian (`bg-BG`) starts
 captions in Bulgarian (`test-catalogue`). Bulgarian has no profanity list yet.
 
+## Lithuanian (0.1.14)
+
+The Lithuanian pack (`nowcaption-lt-v1`, in every catalogue format: it is written in Latin letters, ą č ę ė į š ų ū ž
+among them, with capitals, punctuation and digits) through the same comparison with the desktop app's engine (1.2.33,
+whose engine is 1.2.30's) as the other languages, on the pack's own 400 held-out YouTube test clips
+(`tests/tools/jsonl_set.py`), played as one recording, so the rates differ a little from the pack's own (YouTube
+11.92%). With the server's scoring, the app has 12.61% on these clips, the plugin 12.42%, and the app's own
+recognition worker, fed them as one stream with 2 s of silence between clips, 12.42%.
+
+| Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay |
+|---|---|---|---|---|---|---|
+| YouTube, 400 clips (75 min) | WER | 12.60% | 12.41% | 0.97% | 334 / 400 | PASS |
+
+The replay made the app's 291,242 calls in the same order and showed all 16,522 caption updates and 656 lines
+identically. On the Python package's own library (the sherpa-onnx 2.0.1 inside the app's Flatpak, for both) every
+clip, update and line was identical.
+
+**In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with the pack): 56 s of Lithuanian speech (four of the
+YouTube test clips): the filter captioned in Lithuanian (Lietuvių), the `.lt.srt` beside the recording has 7 cues,
+14.1% WER against the references (92 words), the Text (FreeType 2) source and the NowCaption Captions source show the
+captions with their letters (š, ė, č), and the filter's settings show no note under the Text source or under stream
+captions. **Stream captions** carry Lithuanian, as they carry Czech, Polish, Romanian and Turkish: it is written in
+Latin letters (`test-outputs`); like theirs, its letters with marks are not in the caption track's own set.
+`tests/tools/test-download.sh` installed the real Lithuanian pack (118 MB) from the list that comes with the plugin,
+and refused a redirect to plain http, a cut-off, a damaged and a missing download. Lithuanian has no profanity list
+yet.
+
 ## Not checked yet
 
 - **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the
