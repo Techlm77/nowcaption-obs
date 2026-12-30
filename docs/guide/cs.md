@@ -34,13 +34,13 @@ NowCaption pro OBS funguje ve Windows, macOS a Linuxu, s OBS Studiem 31 nebo nov
 - **Opravy slov a filtr vulgarismů.** Opravte jména a slova, která model řeči slyší špatně, například
   obstudio → OBS Studio, nebo určete, jak se slovo píše, například OBS; a pokud chcete, vulgarismy
   maskujte, skryjte nebo odstraňte.
-- **29 jazyků.** Angličtina a dále arabština (العربية), bulharština (Български), čínština (普通话), chorvatština
+- **30 jazyků.** Angličtina a dále arabština (العربية), bulharština (Български), čínština (普通话), chorvatština
   (Hrvatski), čeština, dánština (Dansk), nizozemština (Nederlands), finština (Suomi), francouzština (Français), němčina
   (Deutsch), řečtina (Ελληνικά), hebrejština (עברית), hindština (हिन्दी), maďarština (Magyar), indonéština (Bahasa
   Indonesia), italština (Italiano), japonština (日本語), litevština (Lietuvių), perština (فارسی), polština (Polski),
   portugalština (Português), rumunština (Română), ruština (Русский), slovenština (Slovenčina), španělština (Español),
-  švédština (Svenska), turečtina (Türkçe) a ukrajinština (Українська). Každý jazyk se stáhne jednou, když si ho
-  vyberete (asi 120 MB; čínština 166 MB), a zůstane ve vašem počítači.
+  švédština (Svenska), turečtina (Türkçe), ukrajinština (Українська) a vietnamština (Tiếng Việt). Každý jazyk se stáhne
+  jednou, když si ho vyberete (asi 120 MB; čínština 166 MB), a zůstane ve vašem počítači.
 - **Šetrný k počítači.** Model rozpoznávání řeči běží na jednom vlákně procesoru vedle vaší hry a enkodéru; pro titulky
   se nepoužívá žádná grafická karta.
 

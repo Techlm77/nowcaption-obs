@@ -35,13 +35,13 @@ NowCaption dla OBS działa w systemach Windows, macOS i Linux, z OBS Studio 31 l
 - **Poprawki słów i filtr wulgaryzmów.** Popraw nazwy i słowa, które model mowy słyszy źle, na przykład
   obstudio → OBS Studio, albo ustal pisownię słowa, np. OBS; a jeśli chcesz, wulgaryzmy zostaną
   zamaskowane, ukryte lub usunięte.
-- **29 języków.** Angielski oraz arabski (العربية), bułgarski (Български), chiński (普通话), chorwacki (Hrvatski), czeski
+- **30 języków.** Angielski oraz arabski (العربية), bułgarski (Български), chiński (普通话), chorwacki (Hrvatski), czeski
   (Čeština), duński (Dansk), niderlandzki (Nederlands), fiński (Suomi), francuski (Français), niemiecki (Deutsch),
   grecki (Ελληνικά), hebrajski (עברית), hindi (हिन्दी), węgierski (Magyar), indonezyjski (Bahasa Indonesia), włoski
   (Italiano), japoński (日本語), litewski (Lietuvių), perski (فارسی), polski (Polski), portugalski (Português), rumuński
-  (Română), rosyjski (Русский), słowacki (Slovenčina), hiszpański (Español), szwedzki (Svenska), turecki (Türkçe) i
-  ukraiński (Українська). Każdy język jest pobierany raz, gdy go wybierzesz (około 120 MB; chiński 166 MB), i zostaje na
-  twoim komputerze.
+  (Română), rosyjski (Русский), słowacki (Slovenčina), hiszpański (Español), szwedzki (Svenska), turecki (Türkçe),
+  ukraiński (Українська) i wietnamski (Tiếng Việt). Każdy język jest pobierany raz, gdy go wybierzesz (około 120 MB;
+  chiński 166 MB), i zostaje na twoim komputerze.
 - **Lekki dla komputera.** Model mowy działa na jednym wątku procesora, obok twojej gry i enkodera; do napisów nie
   jest używana karta graficzna.
 

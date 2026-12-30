@@ -34,12 +34,12 @@ A NowCaption OBS-hez Windows, macOS és Linux rendszeren működik, OBS Studio 3
 - **Szójavítások és trágárságszűrő.** Javítsa a beszédmodell által rosszul hallott neveket és szavakat, például
   obstudio → OBS Studio, vagy adja meg egy szó írásmódját, például OBS; és ha szeretné, a trágár szavakat
   kitakarja, elrejti vagy eltávolítja.
-- **29 nyelv.** Angol, valamint arab (العربية), bolgár (Български), kínai (普通话), horvát (Hrvatski), cseh (Čeština), dán
+- **30 nyelv.** Angol, valamint arab (العربية), bolgár (Български), kínai (普通话), horvát (Hrvatski), cseh (Čeština), dán
   (Dansk), holland (Nederlands), finn (Suomi), francia (Français), német (Deutsch), görög (Ελληνικά), héber (עברית),
   hindi (हिन्दी), magyar, indonéz (Bahasa Indonesia), olasz (Italiano), japán (日本語), litván (Lietuvių), perzsa (فارسی),
   lengyel (Polski), portugál (Português), román (Română), orosz (Русский), szlovák (Slovenčina), spanyol (Español),
-  svéd (Svenska), török (Türkçe) és ukrán (Українська). Minden nyelv egyszer töltődik le, amikor kiválasztja (kb. 120
-  MB; a kínai 166 MB), és a számítógépén marad.
+  svéd (Svenska), török (Türkçe), ukrán (Українська) és vietnámi (Tiếng Việt). Minden nyelv egyszer töltődik le, amikor
+  kiválasztja (kb. 120 MB; a kínai 166 MB), és a számítógépén marad.
 - **Kíméli a számítógépét.** A beszédfelismerő modell egyetlen CPU-szálon fut a játéka és a kódolója mellett; a
   feliratokhoz nem használ videokártyát.
 
