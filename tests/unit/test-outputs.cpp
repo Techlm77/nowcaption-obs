@@ -7,6 +7,7 @@
 #include "outputs/arabic-shaping.h"
 #include "outputs/caption-feed.h"
 #include "outputs/caption-rows.h"
+#include "outputs/caption-track.h"
 #include "outputs/profanity.h"
 #include "outputs/srt.h"
 #include "outputs/rtl-rows.h"
@@ -231,6 +232,22 @@ int main()
 			CHECK(StreamCaptionsOutput::can_carry(lang));
 		for (const char *lang : {"zh", "ru", "uk", "bg", "el", "fa", "ar", "he", "ja", "hi", ""})
 			CHECK(!StreamCaptionsOutput::can_carry(lang)); // Bulgarian too: Cyrillic; Hindi: Devanagari
+	}
+	{ // letters the caption track lacks go as the nearest it has, one for one; the letters it has stay as they are
+		CHECK_EQ(for_caption_track("Chủ nhật ngày mùng chín"), "Chu nhât ngày mùng chín");
+		CHECK_EQ(for_caption_track("Tiếng Việt, đường, Ơn, Ưu, ỹ Ỹ, ạ Ạ"),
+			 "Tiêng Viêt, duòng, On, Uu, y Y, a A");
+		CHECK_EQ(for_caption_track("Lietuvių šalis, ąžuolas, ė"), "Lietuviu salis, azuolas, e");
+		CHECK_EQ(for_caption_track("Türkçe ışık, şehir, ğ; Łódź; Română: ș ț"),
+			 "Türkçe isik, sehir, g; Lódz; Româna: s t");
+		CHECK_EQ(for_caption_track("Ça va, élève, Straße, año, naïve; 50% ♪ — “ok”"),
+			 "Ça va, élève, Straße, año, naïve; 50% ♪ — “ok”");
+		CHECK_EQ(for_caption_track("Dansk tæt på, Æble; cœur – „Anführung“… 5 €"),
+			 "Dansk taet på, AEble; coeur - “Anführung“... 5 EUR");
+		// anything else it lacks is left out, so the row goes on: a Chinese word inside Vietnamese, an emoji
+		CHECK_EQ(for_caption_track("Công ty 公司 mới 🎉 nhé"), "Công ty  mói  nhé");
+		CHECK(from_utf8(for_caption_track("Đây là một câu tiếng Việt khá dài để thử")).size() ==
+		      from_utf8("Đây là một câu tiếng Việt khá dài để thử").size()); // letters one for one
 	}
 	{
 		auto feed = std::make_shared<CaptionFeed>();

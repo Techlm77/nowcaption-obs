@@ -90,6 +90,7 @@ flowchart TB
 | `src/outputs/rtl-rows.*` | Right-to-left rows made ready for the kind of Text source: FreeType 2 gets joined letters in the order they are seen; GDI+ gets each row between right-to-left marks. Which kind cannot show a language at all (`text_source_cannot_show`: Hindi in FreeType 2, which shapes nothing). |
 | `src/outputs/arabic-shaping.*`, `arabic-forms.h` | Arabic-script letters in their joined forms (Unicode's presentation forms, from `tests/tools/arabic_forms.py`), for FreeType 2. |
 | `src/outputs/stream-captions.*` | Captions sent in the stream (OBS's caption track): one caption a second, Latin-script languages only. |
+| `src/outputs/caption-track.*`, `caption-track-letters.h` | Text for the caption track, which libcaption ends a row at a character it lacks: a Latin letter it lacks goes as the nearest it has (ủ as u, ệ as ê, đ as d; from `tests/tools/caption_track_letters.py`), æ as ae, – as -, and anything else it lacks is left out. |
 | `src/outputs/profanity.*` | The profanity filter: whole words (Chinese: runs of characters) from `data/profanity/<language>.txt`, masked, hidden or removed. |
 | `src/outputs/srt.*` | Subtitle cues from final lines; the file beside the recording. |
 | `src/outputs/live.*` | OBS front-end events: streaming/recording/virtual camera on, the streaming output, recording start/stop. |
@@ -124,7 +125,7 @@ flowchart TB
 | `tests/unit/test-catalogue.cpp` | `packs/catalogue`, `manifest`, `names`, `models` |
 | `tests/unit/test-tar-install.cpp` | `packs/tar`, `packs/install`: good packs, path traversal, links, devices, wrong SHA-256/size, cut-off archives |
 | `tests/unit/test-caption-worker.cpp` | `audio/input-buffer`, `audio/caption-worker` with fake models |
-| `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `rtl-rows`, `arabic-shaping`, `profanity`, `srt`, `caption-feed`, which languages stream captions carry |
+| `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `rtl-rows`, `arabic-shaping`, `profanity`, `srt`, `caption-feed`, which languages stream captions carry and the letters they send |
 | `tests/unit/test-style.cpp` | `style/word-tracker`, `layout`, `bidi`, `motion`, `caption-style` |
 | `tests/unit/test-render.cpp` | `style/render` (Qt offscreen): pixels of several styles, Hindi's glyphs and shaping in NowCaption's Devanagari font, Arabic's joined letters, frame time; writes PNGs |
 | `tests/tools/replay_record.py` + `nowcaption-cli replay` | The port against the desktop app's Python Captioner, call for call, on real models |
