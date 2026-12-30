@@ -38,13 +38,13 @@ NowCaption pour OBS fonctionne sous Windows, macOS et Linux, avec OBS Studio 31 
 - **Corrections de mots et filtre de grossièretés.** Corrigez les noms et mots que le modèle vocal entend mal, par
   exemple obstudio → OBS Studio, ou fixez l'orthographe d'un mot, comme OBS ; et, si vous le souhaitez, masquez,
   cachez ou supprimez les grossièretés.
-- **28 langues.** L'anglais, ainsi que l'arabe (العربية), le bulgare (Български), le chinois (普通话), le croate
+- **29 langues.** L'anglais, ainsi que l'arabe (العربية), le bulgare (Български), le chinois (普通话), le croate
   (Hrvatski), le tchèque (Čeština), le danois (Dansk), le néerlandais (Nederlands), le finnois (Suomi), le français,
   l'allemand (Deutsch), le grec (Ελληνικά), l'hébreu (עברית), le hindi (हिन्दी), le hongrois (Magyar), l'indonésien
-  (Bahasa Indonesia), l'italien (Italiano), le japonais (日本語), le persan (فارسی), le polonais (Polski), le portugais
-  (Português), le roumain (Română), le russe (Русский), le slovaque (Slovenčina), l'espagnol (Español), le suédois
-  (Svenska), le turc (Türkçe) et l'ukrainien (Українська). Chaque langue est téléchargée une seule fois, quand vous la
-  choisissez (environ 120 Mo ; le chinois 166 Mo), et conservée sur votre ordinateur.
+  (Bahasa Indonesia), l'italien (Italiano), le japonais (日本語), le lituanien (Lietuvių), le persan (فارسی), le polonais
+  (Polski), le portugais (Português), le roumain (Română), le russe (Русский), le slovaque (Slovenčina), l'espagnol
+  (Español), le suédois (Svenska), le turc (Türkçe) et l'ukrainien (Українська). Chaque langue est téléchargée une
+  seule fois, quand vous la choisissez (environ 120 Mo ; le chinois 166 Mo), et conservée sur votre ordinateur.
 - **Léger pour votre ordinateur.** Le modèle vocal tourne sur un seul thread du processeur, à côté de votre jeu et de
   votre encodeur ; aucune carte graphique n'est utilisée pour les sous-titres.
 

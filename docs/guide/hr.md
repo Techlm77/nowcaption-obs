@@ -35,12 +35,13 @@ NowCaption za OBS radi na Windowsima, macOS-u i Linuxu, uz OBS Studio 31 ili nov
 - **Ispravci riječi i filtar psovki.** Ispravite imena i riječi koje govorni model pogrešno čuje, na
   primjer obstudio → OBS Studio, ili odredite kako se riječ piše, kao OBS; a po želji psovke prikrijte,
   sakrijte ili uklonite.
-- **28 jezika.** Engleski te arapski (العربية), bugarski (Български), kineski (普通话), hrvatski, češki (Čeština), danski
+- **29 jezika.** Engleski te arapski (العربية), bugarski (Български), kineski (普通话), hrvatski, češki (Čeština), danski
   (Dansk), nizozemski (Nederlands), finski (Suomi), francuski (Français), njemački (Deutsch), grčki (Ελληνικά),
   hebrejski (עברית), hindski (हिन्दी), mađarski (Magyar), indonezijski (Bahasa Indonesia), talijanski (Italiano),
-  japanski (日本語), perzijski (فارسی), poljski (Polski), portugalski (Português), rumunjski (Română), ruski (Русский),
-  slovački (Slovenčina), španjolski (Español), švedski (Svenska), turski (Türkçe) i ukrajinski (Українська). Svaki se
-  jezik preuzima jednom, kad ga odaberete (oko 120 MB; kineski 166 MB), i ostaje na vašem računalu.
+  japanski (日本語), litavski (Lietuvių), perzijski (فارسی), poljski (Polski), portugalski (Português), rumunjski
+  (Română), ruski (Русский), slovački (Slovenčina), španjolski (Español), švedski (Svenska), turski (Türkçe) i
+  ukrajinski (Українська). Svaki se jezik preuzima jednom, kad ga odaberete (oko 120 MB; kineski 166 MB), i ostaje na
+  vašem računalu.
 - **Lagan za vaše računalo.** Model za prepoznavanje govora radi na jednoj CPU niti, uz vašu igru i vaš enkoder; za
   titlove se ne koristi grafička kartica.
 

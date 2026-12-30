@@ -34,12 +34,12 @@ NowCaption voor OBS werkt op Windows, macOS en Linux, met OBS Studio 31 of nieuw
 - **Woordcorrecties en scheldwoordenfilter.** Verbeter namen en woorden die het spraakmodel verkeerd verstaat,
   bijvoorbeeld obstudio → OBS Studio, of leg vast hoe een woord geschreven wordt, zoals OBS; en laat scheldwoorden
   desgewenst maskeren, verbergen of weglaten.
-- **28 talen.** Engels, en Arabisch (العربية), Bulgaars (Български), Chinees (普通话), Kroatisch (Hrvatski), Tsjechisch
+- **29 talen.** Engels, en Arabisch (العربية), Bulgaars (Български), Chinees (普通话), Kroatisch (Hrvatski), Tsjechisch
   (Čeština), Deens (Dansk), Nederlands, Fins (Suomi), Frans (Français), Duits (Deutsch), Grieks (Ελληνικά), Hebreeuws
   (עברית), Hindi (हिन्दी), Hongaars (Magyar), Indonesisch (Bahasa Indonesia), Italiaans (Italiano), Japans (日本語),
-  Perzisch (فارسی), Pools (Polski), Portugees (Português), Roemeens (Română), Russisch (Русский), Slowaaks (Slovenčina),
-  Spaans (Español), Zweeds (Svenska), Turks (Türkçe) en Oekraïens (Українська). Elke taal wordt één keer gedownload,
-  wanneer u die kiest (ongeveer 120 MB; Chinees 166 MB), en blijft op uw computer staan.
+  Litouws (Lietuvių), Perzisch (فارسی), Pools (Polski), Portugees (Português), Roemeens (Română), Russisch (Русский),
+  Slowaaks (Slovenčina), Spaans (Español), Zweeds (Svenska), Turks (Türkçe) en Oekraïens (Українська). Elke taal wordt
+  één keer gedownload, wanneer u die kiest (ongeveer 120 MB; Chinees 166 MB), en blijft op uw computer staan.
 - **Licht voor uw computer.** Het spraakmodel draait op één CPU-thread, naast uw game en uw encoder; voor de
   ondertiteling wordt geen videokaart gebruikt.
 

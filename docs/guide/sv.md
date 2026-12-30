@@ -34,13 +34,13 @@ NowCaption för OBS fungerar på Windows, macOS och Linux, med OBS Studio 31 ell
 - **Ordrättelser och svordomsfilter.** Rätta namn och ord som talmodellen hör fel, till exempel
   obstudio → OBS Studio, eller bestäm hur ett ord stavas, som OBS; och om du vill kan svordomar
   maskeras, döljas eller tas bort.
-- **28 språk.** Engelska, samt arabiska (العربية), bulgariska (Български), kinesiska (普通话), kroatiska (Hrvatski),
+- **29 språk.** Engelska, samt arabiska (العربية), bulgariska (Български), kinesiska (普通话), kroatiska (Hrvatski),
   tjeckiska (Čeština), danska (Dansk), nederländska (Nederlands), finska (Suomi), franska (Français), tyska (Deutsch),
   grekiska (Ελληνικά), hebreiska (עברית), hindi (हिन्दी), ungerska (Magyar), indonesiska (Bahasa Indonesia), italienska
-  (Italiano), japanska (日本語), persiska (فارسی), polska (Polski), portugisiska (Português), rumänska (Română), ryska
-  (Русский), slovakiska (Slovenčina), spanska (Español), svenska (Svenska), turkiska (Türkçe) och ukrainska
-  (Українська). Varje språk laddas ned en gång, när du väljer det (cirka 120 MB; kinesiska 166 MB), och sparas på din
-  dator.
+  (Italiano), japanska (日本語), litauiska (Lietuvių), persiska (فارسی), polska (Polski), portugisiska (Português),
+  rumänska (Română), ryska (Русский), slovakiska (Slovenčina), spanska (Español), svenska (Svenska), turkiska (Türkçe)
+  och ukrainska (Українська). Varje språk laddas ned en gång, när du väljer det (cirka 120 MB; kinesiska 166 MB), och
+  sparas på din dator.
 - **Lätt för datorn.** Talmodellen körs på en enda processortråd, bredvid ditt spel och din kodare; inget grafikkort
   används för textningen.
 

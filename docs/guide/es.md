@@ -36,12 +36,12 @@ NowCaption para OBS funciona en Windows, macOS y Linux, con OBS Studio 31 o post
 - **Correcciones de palabras y filtro de palabrotas.** Corrija nombres y palabras que el modelo de voz entiende
   mal, por ejemplo obstudio → OBS Studio, o fije cómo se escribe una palabra, como OBS; y, si quiere, enmascare,
   oculte o quite las palabrotas.
-- **28 idiomas.** Inglés y, además, árabe (العربية), búlgaro (Български), chino (普通话), croata (Hrvatski), checo
+- **29 idiomas.** Inglés y, además, árabe (العربية), búlgaro (Български), chino (普通话), croata (Hrvatski), checo
   (Čeština), danés (Dansk), neerlandés (Nederlands), finés (Suomi), francés (Français), alemán (Deutsch), griego
   (Ελληνικά), hebreo (עברית), hindi (हिन्दी), húngaro (Magyar), indonesio (Bahasa Indonesia), italiano (Italiano),
-  japonés (日本語), persa (فارسی), polaco (Polski), portugués (Português), rumano (Română), ruso (Русский), eslovaco
-  (Slovenčina), español (Español), sueco (Svenska), turco (Türkçe) y ucraniano (Українська). Cada idioma se descarga una
-  sola vez, cuando lo elige (unos 120 MB; el chino, 166 MB), y se guarda en su ordenador.
+  japonés (日本語), lituano (Lietuvių), persa (فارسی), polaco (Polski), portugués (Português), rumano (Română), ruso
+  (Русский), eslovaco (Slovenčina), español (Español), sueco (Svenska), turco (Türkçe) y ucraniano (Українська). Cada
+  idioma se descarga una sola vez, cuando lo elige (unos 120 MB; el chino, 166 MB), y se guarda en su ordenador.
 - **Ligero para su ordenador.** El modelo de voz usa un solo hilo de la CPU, junto a su juego y su codificador; no se
   usa la tarjeta gráfica para los subtítulos.
 
