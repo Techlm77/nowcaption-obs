@@ -65,22 +65,27 @@ static const char *written_as(char32_t c)
 	}
 }
 
-std::string for_caption_track(const std::string &text)
+std::string for_caption_track(const std::string &text, bool base_letters)
 {
 	const std::u32string s = nc::from_utf8(text);
-	if (std::all_of(s.begin(), s.end(), on_track))
+	auto as_is = [base_letters](char32_t c) {
+		return c == '\n' || (base_letters ? c >= 0x20 && c < 0x7F : on_track(c));
+	};
+	if (std::all_of(s.begin(), s.end(), as_is))
 		return text;
 	std::u32string out;
 	out.reserve(s.size());
 	for (char32_t c : s) {
-		if (on_track(c)) {
+		if (as_is(c)) {
 			out.push_back(c);
 			continue;
 		}
 		auto it = std::lower_bound(std::begin(CAPTION_TRACK_LETTERS), std::end(CAPTION_TRACK_LETTERS), c,
 					   [](const auto &e, char32_t v) { return e.letter < v; });
 		if (it != std::end(CAPTION_TRACK_LETTERS) && it->letter == c)
-			out.push_back(it->sent);
+			out.push_back(base_letters ? it->base : it->sent);
+		else if (on_track(c))
+			out.push_back(c); // a letter with no base letter of its own (ß, ø), a mark (—, “, ♪)
 		else if (const char *w = written_as(c))
 			out += nc::from_utf8(w);
 	}

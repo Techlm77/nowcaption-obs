@@ -14,6 +14,10 @@
 #include "outputs/stream-captions.h"
 #include "util/files.h"
 
+#include <algorithm>
+#include <cctype>
+#include <optional>
+
 using namespace nc;
 
 // Code points as hex, to compare.
@@ -247,7 +251,54 @@ int main()
 		// anything else it lacks is left out, so the row goes on: a Chinese word inside Vietnamese, an emoji
 		CHECK_EQ(for_caption_track("Công ty 公司 mới 🎉 nhé"), "Công ty  mói  nhé");
 		CHECK(from_utf8(for_caption_track("Đây là một câu tiếng Việt khá dài để thử")).size() ==
-		      from_utf8("Đây là một câu tiếng Việt khá dài để thử").size()); // letters one for one
+		      from_utf8("Đây là một câu tiếng Việt khá dài để thử").size());     // letters one for one
+		CHECK_EQ(for_caption_track("hai dòng\nhai dòng"), "hai dòng\nhai dòng"); // line breaks stay
+	}
+	{ // Vietnamese goes with base letters only: no partial marks that make other words (mỗi as môi, "lips")
+		CHECK(caption_track_base_letters("vi"));
+		for (const char *lang : {"en", "fr", "de", "lt", "tr", "cs", "da", "pl", "ro", "hu", "id", ""})
+			CHECK(!caption_track_base_letters(lang)); // the others keep the nearest letter, marks and all
+		CHECK_EQ(for_caption_track("Mỗi người đều có quyền", true), "Moi nguoi deu co quyen");
+		CHECK_EQ(for_caption_track("Chủ nhật ngày mùng chín", true), "Chu nhat ngay mung chin");
+		CHECK_EQ(for_caption_track("Tiếng Việt, ĐƯỜNG, Ơn, Ưu, ỹ Ỹ, ạ Ạ, Đà Nẵng", true),
+			 "Tieng Viet, DUONG, On, Uu, y Y, a A, Da Nang");
+		CHECK_EQ(for_caption_track("MỖI NGƯỜI Ỗ Ẫ Ễ Ổ Ể Ẩ", true), "MOI NGUOI O A E O E A");
+		// what is not a letter stays as for the other languages: marks the track has, æ as ae, the rest left out
+		CHECK_EQ(for_caption_track("“Xin chào” — 50% ♪ … 5 €; ß", true), "“Xin chao” — 50% ♪ ... 5 EUR; ß");
+		CHECK_EQ(for_caption_track("Công ty 公司 mới 🎉 nhé", true), "Cong ty  moi  nhe");
+		CHECK_EQ(for_caption_track("hai dòng\nhai dòng", true), "hai dong\nhai dong");
+		CHECK_EQ(for_caption_track("plain text, 1 2 3", true), "plain text, 1 2 3");
+		// every Vietnamese letter (both cases) is one ASCII letter
+		std::u32string letters;
+		for (char32_t c = 0x1EA0; c <= 0x1EF9; c++)
+			letters += c;
+		letters += from_utf8("ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯư");
+		CHECK(letters.size() == 134);
+		const std::u32string sent = from_utf8(for_caption_track(to_utf8(letters), true));
+		CHECK(sent.size() == letters.size() && std::all_of(sent.begin(), sent.end(), [](char32_t c) {
+			      return c < 0x80 && std::isalpha((int)c);
+		      }));
+		CHECK_EQ(to_utf8(sent.substr(0, 12)), "AaAaAaAaAaAa"); // Ạ ạ Ả ả Ấ ấ ...
+	}
+	{ // the stream captions as sent: the passage made ready for the track before it is cut into rows
+		StreamCaptionsOutput vi, lt, da;
+		vi.configure(true, "vi", 0);
+		vi.passage("Mỗi người đường", 1.0);
+		CHECK(vi.due(2.0) == std::optional<std::string>("Moi nguoi duong"));
+		CHECK(!vi.due(2.5)); // at most one a second
+		lt.configure(true, "lt", 0);
+		lt.passage("Lietuvių šalis", 1.0);
+		CHECK(lt.due(2.0) == std::optional<std::string>("Lietuviu salis"));
+		// æ goes as ae: rows are cut by what is sent, so the two rows hold at most 2 x 32 characters and a space
+		da.configure(true, "da", 0);
+		std::string many;
+		for (int i = 0; i < 10; i++)
+			many += (i ? " " : "") + std::string("ææææææ");
+		da.passage(many, 1.0);
+		auto sent_da = da.due(2.0);
+		CHECK(sent_da && from_utf8(*sent_da).size() <= 65 &&
+		      sent_da->find("aeaeaeaeaeae") != std::string::npos);
+		printf("stream caption of ten ææææææ: '%s'\n", sent_da ? sent_da->c_str() : "");
 	}
 	{
 		auto feed = std::make_shared<CaptionFeed>();

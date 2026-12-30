@@ -6,7 +6,9 @@ can carry, and for each Latin letter it cannot, the nearest letter it can. OBS w
 ends the row there: the rest of the row never reaches viewers ("Chủ nhật ngày" arrives as "Ch", "Lietuvių šalis" as
 "Lietuvi"). A letter keeps as many of its marks as the set has a letter for (Unicode's canonical decomposition,
 Python's unicodedata: ệ as ê, ủ as u, ơ as o, š as s), and a few letters without a decomposition take their base
-letter (đ as d, ł as l, ı as i). Letters in U+00C0 to U+024F and U+1E00 to U+1EFF.
+letter (đ as d, ł as l, ı as i). Each letter also has its base letter, with no mark at all (ệ, ê and é as e), for the
+languages whose captions go with base letters only (Vietnamese: outputs/caption-track.h); the letters the track has
+are listed for that too, as themselves. Letters in U+00C0 to U+024F and U+1E00 to U+1EFF.
 
     python3 -I tests/tools/caption_track_letters.py > src/outputs/caption-track-letters.h
 """
@@ -36,24 +38,35 @@ def nearest(c):
     return None
 
 
+def base_letter(c):
+    """The letter with no mark at all, if it is an ASCII letter (đ: d), else None."""
+    if c in BASE:
+        return BASE[c]
+    d = unicodedata.normalize('NFD', c)
+    return d[0] if len(d) > 1 and d[0].isascii() and d[0].isalpha() else None
+
+
 def main():
-    pairs = []
+    rows = []
     for cp in [*range(0x00C0, 0x0250), *range(0x1E00, 0x1F00)]:
         c = chr(cp)
-        if c in TRACK_SET or not unicodedata.category(c).startswith('L'):
+        if not unicodedata.category(c).startswith('L'):
             continue
-        n = nearest(c)
-        if n is not None:
-            pairs.append((cp, ord(n)))
+        n = c if c in TRACK_SET else nearest(c)
+        b = base_letter(c)
+        if n is not None and (n != c or b is not None):
+            rows.append((cp, ord(n), ord(b or n)))
     out = sys.stdout
     out.write('// SPDX-License-Identifier: GPL-2.0-or-later\n')
     out.write('// NowCaption for OBS: the characters the stream\'s caption track (as OBS\'s libcaption writes it) has, '
               'and for each\n// Latin letter it lacks the nearest it has, for outputs/caption-track.cpp, from '
               f'Unicode {unicodedata.unidata_version}\'s canonical\n// decompositions '
               '(tests/tools/caption_track_letters.py writes this file).\n#pragma once\n\n// clang-format off\n'
-              'static const struct {\n\tchar32_t letter, sent;\n} CAPTION_TRACK_LETTERS[] = {\n')
-    for cp, n in pairs:
-        out.write(f'\t{{0x{cp:04X}, 0x{n:04X}}}, // {chr(cp)} {chr(n)}\n')
+              '// letter: one the track lacks or has; sent: the nearest it has (the letter itself if it has it); base: the\n'
+              '// letter with no mark at all (base letters only: caption-track.h)\n'
+              'static const struct {\n\tchar32_t letter, sent, base;\n} CAPTION_TRACK_LETTERS[] = {\n')
+    for cp, n, b in rows:
+        out.write(f'\t{{0x{cp:04X}, 0x{n:04X}, 0x{b:04X}}}, // {chr(cp)} {chr(n)} {chr(b)}\n')
     out.write('};\n// the characters beyond ASCII\'s printable ones (which it has, all of them) that the track has\n'
               'static const char32_t CAPTION_TRACK_SET[] = {\n')
     extra = sorted(ord(c) for c in TRACK_SET if ord(c) >= 0x7F)
