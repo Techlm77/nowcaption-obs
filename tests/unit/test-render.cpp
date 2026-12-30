@@ -260,6 +260,53 @@ int main(int argc, char **argv)
 		      r.font().families()[1].toStdString() == platform::chinese_font_families()[0]);
 	}
 
+	// Vietnamese: every letter, with its stacked marks (all of Ạ to ỹ, and đ, ơ, ư, ă...), and none is a box; when the
+	// font Qt draws the first of them from has them all, every one comes from it (no letter of a word from another
+	// font). On Linux the default "Sans Serif" is no family of its own, so Qt draws from the next in the list.
+	{
+		QString letters;
+		for (char32_t c = 0x1EA0; c <= 0x1EF9; c++)
+			letters += QString::fromUcs4(&c, 1);
+		letters += QString::fromUtf8("ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯư");
+		CHECK(letters.toStdU32String().size() == 134);
+		r.set_language("vi");
+		r.set_style(def);
+		int boxes = 0;
+		std::set<QString> fonts;
+		QRawFont first;
+		for (const QGlyphRun &run : glyph_runs(r.font(), letters)) {
+			boxes += boxes_in(run);
+			fonts.insert(run.rawFont().familyName());
+			if (!first.isValid())
+				first = run.rawFont();
+		}
+		int lacking = 0;
+		for (char32_t c : letters.toStdU32String())
+			lacking += !first.supportsCharacter(c);
+		printf("Vietnamese: the 134 letters drawn from %d font(s), %d boxes; %s, the first, lacks %d of them\n",
+		       (int)fonts.size(), boxes, first.familyName().toUtf8().constData(), lacking);
+		CHECK(boxes == 0);
+		if (lacking == 0)
+			CHECK(fonts.size() == 1);
+		const char *sentence = "Chủ nhật này, Người Việt ở Đà Nẵng xem trực tiếp: những trường học mới.";
+		r.render(words(sentence), 40, 10.0, 1.0, img);
+		img.save(out + "/vietnamese.png");
+		CHECK(count_pixels(img, [](QRgb p) { return qRed(p) > 240 && qAlpha(p) > 240; }) > 500);
+		CaptionStyle vb = bold; // bold, outlined, in capitals: Ư and Ơ among them
+		vb.bold = true;
+		vb.uppercase = true;
+		r.set_style(vb);
+		boxes = 0;
+		for (const QGlyphRun &run : glyph_runs(r.font(), letters.toUpper()))
+			boxes += boxes_in(run);
+		CHECK(boxes == 0);
+		r.render(words(sentence), 41, 10.0, 1.0, img);
+		img.save(out + "/vietnamese-bold-capitals.png");
+		r.set_language("en");
+		r.set_style(def);
+		CHECK(r.font().families()[1].toStdString() == platform::chinese_font_families()[0]);
+	}
+
 	bool moving = r.render(words("fading in", 10.0), 3, 10.06, 1.0, img);
 	CHECK(moving); // still fading
 	CHECK(!r.render(words("fading in", 10.0), 3, 11.0, 1.0, img));

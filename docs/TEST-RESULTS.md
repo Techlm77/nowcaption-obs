@@ -647,6 +647,50 @@ Latin letters (`test-outputs`); like theirs, its letters with marks are not in t
 and refused a redirect to plain http, a cut-off, a damaged and a missing download. Lithuanian has no profanity list
 yet.
 
+## Vietnamese (0.1.15)
+
+The Vietnamese pack (`nowcaption-vi-v1`, in every catalogue format: it is written in Latin letters with stacked tone
+marks, ă â đ ê ô ơ ư and ạ to ỹ, all precomposed (NFC), with capitals, punctuation and digits) through the same
+comparison with the desktop app's engine (1.2.34) as the other languages, on the pack's own 400 held-out YouTube test
+clips (`tests/tools/jsonl_set.py`), played as one recording, so the rates differ a little from the pack's own (YouTube
+5.81%). With the server's scoring, the app has 6.12% on these clips, the plugin 6.10%, and the app's own recognition
+worker, fed them as one stream with 2 s of silence between clips, 5.88%.
+
+| Clips | Measure | Desktop app | Plugin | Plugin vs app | Clips identical | Replay |
+|---|---|---|---|---|---|---|
+| YouTube, 400 clips (82 min) | WER | 6.13% | 6.11% | 0.62% | 327 / 400 | PASS |
+
+The replay made the app's 322,177 calls in the same order and showed all 17,973 caption updates and 742 lines
+identically. On the Python package's own library (sherpa-onnx 2.0.1's Python wheel, for both) every clip, update and
+line was identical.
+
+**Fonts.** OBS's Text (FreeType 2) source draws each character from its one font, with no other font for what it
+lacks, so the font must have every Vietnamese letter. Read from their character maps (fontTools): Noto Sans (what
+"Sans Serif" is on most Linux systems), DejaVu Sans, Liberation Sans, Adwaita Sans and FreeSans have all 134 of them
+(Ạ to ỹ, the vowels with one mark, đ, ơ, ư, ă, ĩ, ũ, in both cases) and the combining marks; Nimbus Sans (what
+"Helvetica" is on Linux) lacks 92, ơ and ư among them. The NowCaption Captions source lays text out with Qt, which
+takes what a font lacks from another: `test-render` draws all 134 letters with no box, all from one font, and in
+bold capitals with no box. **In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with the pack): 60 s of Vietnamese speech
+(four of the YouTube test clips): the filter captioned in Vietnamese (Tiếng Việt), the `.vi.srt` beside the recording
+has 9 cues, 9.1% WER against the references (209 words), the Text (FreeType 2) source and the NowCaption Captions
+source show the captions with their letters (ư, ế, ữ, ổ, ơ), and the filter's settings show no note under the Text
+source or under stream captions. In capitals, the plugin's own case mapping now changes ư and Ư too (`test-text`).
+
+**Stream captions** carry Vietnamese, as they carry Lithuanian, Czech and Turkish (`test-outputs`). OBS writes them
+with libcaption, whose character map has ASCII and some Western European letters; a character outside it was skipped
+and ended the row, so the rest of the row never reached viewers. With OBS's own libcaption (its `deps/libcaption`,
+built for the test) encoding each caption and decoding it again, on the test sentences cut as the plugin sends them,
+viewers got 30.7% of the words in Vietnamese (1,250 captions), 58.9% in Lithuanian and 64.2% in Turkish. Since 0.1.15
+each letter the track lacks is sent as the nearest it has (ủ as u, ệ as ê, đ as d, š as s), æ as ae, and anything
+else it lacks is left out (`outputs/caption-track`): viewers get 99.5%, 98.5% and 97.9%. The captions still not
+whole (9 of the 1,250 Vietnamese ones; 13 of 911 English ones) come out empty, blanked by libcaption itself: when a caption's
+codes end exactly at its 31-code message boundary, its end-of-caption code goes out a second time in a message of
+its own, which shows an empty caption in its place.
+
+`tests/tools/test-download.sh` installed the real Vietnamese pack (118 MB) from the list that comes with the plugin,
+and refused a redirect to plain http, a cut-off, a damaged and a missing download. OBS in Vietnamese (`vi-VN`)
+starts captions in Vietnamese (`test-catalogue`). Vietnamese has no profanity list yet.
+
 ## Not checked yet
 
 - **macOS by hand**: macOS was only run on CI's runners (above), not on a Mac someone uses. Not seen there: the
@@ -655,7 +699,11 @@ yet.
   microphone), and an Intel Mac's speed beside a game.
 - **Windows with a normal firewall**: downloads were tested with only OBS let out (and one root certificate
   added by hand), not on a PC where Windows' own certificate service can go online too, as on most PCs.
-- **Captions sent in the stream** have not been tried on a live platform.
+- **Captions sent in the stream** have not been tried on a live platform (since 0.1.15, only through OBS's libcaption
+  on this PC, encoded and decoded again).
+- **Vietnamese on Windows and macOS**: Segoe UI and Arial, the defaults there for the caption source and a Text
+  (GDI+) source, and Helvetica Neue and Helvetica on macOS, were not read or run; the caption source takes what a font
+  lacks from another, a Text (FreeType 2) source does not.
 - **Persian in OBS on Windows and macOS**: the caption source's rows from the right were seen in OBS on Linux
   only.
 - **Japanese in OBS on Windows and macOS**: the Japanese fonts there are the ones those systems come with, chosen by

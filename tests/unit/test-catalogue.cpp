@@ -31,7 +31,7 @@ static std::string manifest(const std::string &id, const std::string &extra = ""
 int main()
 {
 	// The default caption language follows OBS's own language when NowCaption has it.
-	const std::vector<std::string> offered{"en", "es", "zh", "pt", "de", "fa", "ja", "ar", "id", "bg"};
+	const std::vector<std::string> offered{"en", "es", "zh", "pt", "de", "fa", "ja", "ar", "id", "bg", "vi"};
 	CHECK(speech_language_for("es-ES", offered) == "es");
 	CHECK(speech_language_for("zh-CN", offered) == "zh");
 	CHECK(speech_language_for("zh-TW", offered) == "zh");
@@ -47,14 +47,16 @@ int main()
 	CHECK(speech_language_for("ar-SA", offered) == "ar"); // OBS in Arabic
 	CHECK(speech_language_for("id-ID", offered) == "id"); // OBS in Indonesian
 	CHECK(speech_language_for("bg-BG", offered) == "bg"); // OBS in Bulgarian
+	CHECK(speech_language_for("vi-VN", offered) == "vi"); // OBS in Vietnamese
 
 	// the catalogue that comes with the plugin (format 5: with the languages written right to left, and Japanese):
-	// English is built in, these 28 are packs (Hindi's, Arabic's, Indonesian's, Bulgarian's and Lithuanian's among them)
+	// English is built in, these 29 are packs (Hindi's, Arabic's, Indonesian's, Bulgarian's, Lithuanian's and
+	// Vietnamese's among them)
 	std::string data, err;
 	CHECK(read_file("data/languages.json", data, 1 << 20));
 	Catalogue c;
 	CHECK(parse_catalogue(data, c, &err));
-	CHECK(c.offers.size() == 28);
+	CHECK(c.offers.size() == 29);
 	CHECK(c.offers.count("hi") && c.offers["hi"].id == "nowcaption-hi-v1");
 	CHECK(c.offers.count("ar") && c.offers["ar"].id == "nowcaption-ar-v1" && c.offers["ar"].wer_youtube > 0);
 	CHECK_EQ(language_title(c.offers["ar"].name, c.offers["ar"].native), "Arabic (العربية)");
@@ -64,6 +66,8 @@ int main()
 	CHECK_EQ(language_title(c.offers["bg"].name, c.offers["bg"].native), "Bulgarian (Български)");
 	CHECK(c.offers.count("lt") && c.offers["lt"].id == "nowcaption-lt-v1" && c.offers["lt"].wer_youtube > 0);
 	CHECK_EQ(language_title(c.offers["lt"].name, c.offers["lt"].native), "Lithuanian (Lietuvių)");
+	CHECK(c.offers.count("vi") && c.offers["vi"].id == "nowcaption-vi-v1" && c.offers["vi"].wer_youtube > 0);
+	CHECK_EQ(language_title(c.offers["vi"].name, c.offers["vi"].native), "Vietnamese (Tiếng Việt)");
 	CHECK_EQ(language_title(c.offers["hi"].name, c.offers["hi"].native), "Hindi (हिन्दी)");
 	CHECK(c.offers.count("zh") && c.offers["zh"].id == "nowcaption-zh-v3");
 	CHECK(c.offers.count("fa") && c.offers["fa"].id == "nowcaption-fa-v1");
@@ -122,8 +126,8 @@ int main()
 		const std::string five = "\"catalogue\": 5";
 		three.replace(three.find(five), five.size(), "\"catalogue\": 3");
 		CHECK(parse_catalogue(three, c, &err));
-		CHECK(c.offers.size() == 26 && !c.offers.count("ja") && !c.offers.count("hi") && c.offers.count("id") &&
-		      c.offers.count("bg") && c.offers.count("lt"));
+		CHECK(c.offers.size() == 27 && !c.offers.count("ja") && !c.offers.count("hi") && c.offers.count("id") &&
+		      c.offers.count("bg") && c.offers.count("lt") && c.offers.count("vi"));
 		CHECK(c.offers.count("ar") && c.offers.count("fa") && c.offers.count("he"));
 	}
 	CHECK(!parse_catalogue("[]", c, &err));
