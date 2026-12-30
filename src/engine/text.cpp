@@ -150,7 +150,8 @@ bool is_word(char32_t c)
 }
 
 // Simple case mapping for Latin, Greek and Cyrillic: enough for the English model's text, which is the only
-// text the engine changes the case of (tidy, punctuation).
+// text the engine changes the case of (tidy, punctuation), and for every pack's text in capitals (a Text source's
+// "capitals" option), word fixes and the profanity filter: Vietnamese's letters among them (ơ, ư, ạ to ỹ).
 char32_t to_lower(char32_t c)
 {
 	if (c < 0x80)
@@ -159,6 +160,8 @@ char32_t to_lower(char32_t c)
 		return c + 32;
 	if (c == 0x178)
 		return 0xFF;
+	if (c == 0x1AF) // Ư (Vietnamese)
+		return 0x1B0;
 	if ((c >= 0x100 && c <= 0x137) || (c >= 0x14A && c <= 0x177) || (c >= 0x182 && c <= 0x185) ||
 	    (c >= 0x1A0 && c <= 0x1A5) || (c >= 0x1DE && c <= 0x1EF) || (c >= 0x1F8 && c <= 0x21F) ||
 	    (c >= 0x222 && c <= 0x233) || (c >= 0x460 && c <= 0x481) || (c >= 0x48A && c <= 0x4BF) ||
@@ -192,6 +195,8 @@ char32_t to_upper(char32_t c)
 		return c - 32;
 	if (c == 0xFF)
 		return 0x178;
+	if (c == 0x1B0) // ư (Vietnamese)
+		return 0x1AF;
 	if ((c >= 0x100 && c <= 0x137) || (c >= 0x14A && c <= 0x177) || (c >= 0x182 && c <= 0x185) ||
 	    (c >= 0x1A0 && c <= 0x1A5) || (c >= 0x1DE && c <= 0x1EF) || (c >= 0x1F8 && c <= 0x21F) ||
 	    (c >= 0x222 && c <= 0x233) || (c >= 0x460 && c <= 0x481) || (c >= 0x48A && c <= 0x4BF) ||

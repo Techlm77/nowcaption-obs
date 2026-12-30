@@ -34,6 +34,12 @@ int main()
 	CHECK(is_alnum(U'中') && is_alnum(U'ß') && !is_alnum(U'，') && !is_alnum(U'.'));
 	CHECK_EQ(u8(upper(U("straße ñ ж"))), "STRAßE Ñ Ж");
 	CHECK_EQ(u8(lower(U("ÉCOLE ΣΟΦΊΑ"))), "école σοφία");
+	// Vietnamese: every letter has its capital (ư and Ư too, which are not beside the other pairs)
+	CHECK_EQ(u8(upper(U("trường đại học ơn ưu ạ ỹ ă ĩ ũ ý"))), "TRƯỜNG ĐẠI HỌC ƠN ƯU Ạ Ỹ Ă Ĩ Ũ Ý");
+	CHECK_EQ(u8(lower(U("TRƯỜNG ĐẠI HỌC ƠN ƯU Ạ Ỹ Ă Ĩ Ũ Ý"))), "trường đại học ơn ưu ạ ỹ ă ĩ ũ ý");
+	CHECK(is_lower(U("người việt")) && is_upper(U("NGƯỜI VIỆT")));
+	for (char32_t c = 0x1EA0; c <= 0x1EF9; c += 2) // Ạ ạ to Ỹ ỹ
+		CHECK(to_lower(c) == c + 1 && to_upper(c + 1) == c && to_upper(c) == c && to_lower(c + 1) == c + 1);
 	// one word per Chinese character; marks stay with the character next to them
 	CHECK_EQ(u8(spaced(U("我们看YouTube视频，好吗？"))), "我 们 看 YouTube 视 频， 好 吗？");
 	CHECK_EQ(u8(unspaced(U("我 们 看 YouTube 视 频， 好 吗？"))), "我们看 YouTube 视频，好吗？");
