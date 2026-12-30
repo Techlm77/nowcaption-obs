@@ -673,19 +673,35 @@ takes what a font lacks from another: `test-render` draws all 134 letters with n
 bold capitals with no box. **In OBS Studio 33.0.3 on Linux** (`tests/obs-headless/run.sh` with the pack): 60 s of Vietnamese speech
 (four of the YouTube test clips): the filter captioned in Vietnamese (Tiếng Việt), the `.vi.srt` beside the recording
 has 9 cues, 9.1% WER against the references (209 words), the Text (FreeType 2) source and the NowCaption Captions
-source show the captions with their letters (ư, ế, ữ, ổ, ơ), and the filter's settings show no note under the Text
+source show the captions with their letters (ư, ế, ữ, ố, ơ), and the filter's settings show no note under the Text
 source or under stream captions. In capitals, the plugin's own case mapping now changes ư and Ư too (`test-text`).
+
+**The top row.** In many fonts Vietnamese capitals with two marks (Ỗ Ẫ Ễ Ổ Ể Ẩ) rise above the font's ascent, and the
+caption source cut off what rose above its rows: the top row lost the upper mark, so MỖI showed as MÔI, and Ổ and Ể
+looked like Ố and Ế. Since 0.1.15 the caption source leaves room above the first row for Vietnamese, only as much as
+the chosen font's capitals need (none with the default font on the Linux system tested, where they fit). `test-render`
+draws "MỖI NGƯỜI Ỗ Ẫ Ễ Ổ Ể Ẩ" as the top row and the same line far from any edge, and counts the text's pixels:
+before, 9 of 16 styles and fonts lost some (rows at 80%; DejaVu Sans, Adwaita Sans and FreeSans, plain and in bold
+capitals at 90%; Noto Sans and Liberation Sans in bold capitals only), and now none does. Rows closer together than
+the font's line height also cut off what is under the bottom row (the tone mark of Ợ and Ậ, the tails of j p q y); now
+they do not. In headless OBS 33.0.3, with that line as the caption sources' sample, the sources in DejaVu Sans and
+Adwaita Sans Bold lost the upper marks before (their ink began at the edge of the rows) and keep them now; in the
+default font nothing changed. OBS's own Text (FreeType 2) source showed the line whole both times.
 
 **Stream captions** carry Vietnamese, as they carry Lithuanian, Czech and Turkish (`test-outputs`). OBS writes them
 with libcaption, whose character map has ASCII and some Western European letters; a character outside it was skipped
 and ended the row, so the rest of the row never reached viewers. With OBS's own libcaption (its `deps/libcaption`,
 built for the test) encoding each caption and decoding it again, on the test sentences cut as the plugin sends them,
 viewers got 30.7% of the words in Vietnamese (1,250 captions), 58.9% in Lithuanian and 64.2% in Turkish. Since 0.1.15
-each letter the track lacks is sent as the nearest it has (ủ as u, ệ as ê, đ as d, š as s), æ as ae, and anything
-else it lacks is left out (`outputs/caption-track`): viewers get 99.5%, 98.5% and 97.9%. The captions still not
-whole (9 of the 1,250 Vietnamese ones; 13 of 911 English ones) come out empty, blanked by libcaption itself: when a caption's
-codes end exactly at its 31-code message boundary, its end-of-caption code goes out a second time in a message of
-its own, which shows an empty caption in its place.
+each letter the track lacks is sent as the nearest it has (š as s, ı as i, ș as s), æ as ae, and anything else it
+lacks is left out (`outputs/caption-track`), before the text is cut into rows, so each row is as long as what is sent.
+Vietnamese is sent with base letters only, every mark left out (mỗi người as moi nguoi, đường as duong), the way it is
+often typed: the nearest letters would keep only the few marks the track has, and turn many words into other words
+(mỗi, "each", into môi, "lips"). So Vietnamese reaches the stream's caption track without its marks; the captions
+shown in the video keep every letter. Viewers now get 98.9% of the Vietnamese words, 98.5% of the Lithuanian and
+97.9% of the Turkish. The captions still not whole (14 of the 1,250 Vietnamese ones; 13 of 911 English ones) come out
+empty, blanked by libcaption itself: when a caption's codes end exactly at its 31-code message boundary, its
+end-of-caption code goes out a second time in a message of its own, which shows an empty caption in its place.
 
 `tests/tools/test-download.sh` installed the real Vietnamese pack (118 MB) from the list that comes with the plugin,
 and refused a redirect to plain http, a cut-off, a damaged and a missing download. OBS in Vietnamese (`vi-VN`)
@@ -703,7 +719,8 @@ starts captions in Vietnamese (`test-catalogue`). Vietnamese has no profanity li
   on this PC, encoded and decoded again).
 - **Vietnamese on Windows and macOS**: Segoe UI and Arial, the defaults there for the caption source and a Text
   (GDI+) source, and Helvetica Neue and Helvetica on macOS, were not read or run; the caption source takes what a font
-  lacks from another, a Text (FreeType 2) source does not.
+  lacks from another, a Text (FreeType 2) source does not. The room above the top row is measured in the font chosen,
+  wherever it runs, but was only seen on Linux.
 - **Persian in OBS on Windows and macOS**: the caption source's rows from the right were seen in OBS on Linux
   only.
 - **Japanese in OBS on Windows and macOS**: the Japanese fonts there are the ones those systems come with, chosen by
