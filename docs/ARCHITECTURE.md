@@ -99,7 +99,7 @@ flowchart TB
 | `src/style/layout.*` | Rows of at most a width, from a measuring function (`break_rows`, shared with a Text source's rows: no row starts with a small kana or ー). |
 | `src/style/bidi.*`, `bidi-table.h` | A passage written right to left (Arabic, Persian, Hebrew): each row placed from the right, Latin words kept in their order (the app's rule); each character's direction from Unicode's data (`tests/tools/bidi_table.py`). |
 | `src/style/motion.*` | Easing, word fade, rows gliding up (the app's timings). |
-| `src/style/render.*`, `blur.*` | Qt drawing: box, words as cached sprites with outline and blurred shadow; the fonts for the captions' language (`set_language`): for Hindi NowCaption's own Devanagari font first (`add_own_font`, called when the plugin loads), rows as tall as its vowel signs need. |
+| `src/style/render.*`, `blur.*` | Qt drawing: box, words as cached sprites with outline and blurred shadow; the fonts for the captions' language (`set_language`): for Hindi NowCaption's own Devanagari font first (`add_own_font`, called when the plugin loads), rows as tall as its vowel signs need; for Vietnamese room above the first row when the font's capitals with two marks (Ỗ Ẫ Ễ) rise above it (`top_room`). |
 | `src/ui/filter-properties.*` | The filter's settings in OBS (language, download, Text source, stream captions, subtitles). |
 | `src/ui/source-properties.*` | The caption source's settings (captions from, font, colours, outline, shadow, box, layout, motion). |
 | `src/ui/status-text.*` | States in the user's words (from `data/locale/en-US.ini`). |
@@ -127,7 +127,7 @@ flowchart TB
 | `tests/unit/test-caption-worker.cpp` | `audio/input-buffer`, `audio/caption-worker` with fake models |
 | `tests/unit/test-outputs.cpp` | `outputs/caption-rows`, `rtl-rows`, `arabic-shaping`, `profanity`, `srt`, `caption-feed`, which languages stream captions carry and the letters they send |
 | `tests/unit/test-style.cpp` | `style/word-tracker`, `layout`, `bidi`, `motion`, `caption-style` |
-| `tests/unit/test-render.cpp` | `style/render` (Qt offscreen): pixels of several styles, Hindi's glyphs and shaping in NowCaption's Devanagari font, Arabic's joined letters, frame time; writes PNGs |
+| `tests/unit/test-render.cpp` | `style/render` (Qt offscreen): pixels of several styles, Hindi's glyphs and shaping in NowCaption's Devanagari font, Arabic's joined letters, Vietnamese's upper marks on the top row and the marks under the bottom row, frame time; writes PNGs |
 | `tests/tools/replay_record.py` + `nowcaption-cli replay` | The port against the desktop app's Python Captioner, call for call, on real models |
 | `tests/tools/reference.py` + `nowcaption-cli run` + `compare.py` | Word error rate of both engines on the same clips (`run-comparison.sh` runs all of it) |
 | `tests/tools/test-download.sh` | `packs/download` + `install` against a local http server with a real pack |

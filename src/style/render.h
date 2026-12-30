@@ -39,14 +39,17 @@ public:
 	void set_style(const CaptionStyle &style);
 	const CaptionStyle &style() const { return style_; }
 	// The captions' language ("ja", "zh"...): it picks the fonts for characters the chosen font lacks (Japanese
-	// ones for Japanese, see platform.h), and for Hindi NowCaption's own Devanagari font (see set_style). Nothing
-	// changes while it stays the same.
+	// ones for Japanese, see platform.h), for Hindi NowCaption's own Devanagari font (see set_style), and for
+	// Vietnamese the room above the first row (top_room). Nothing changes while it stays the same.
 	void set_language(const std::string &language);
 	const std::string &language() const { return language_; }
 	const QFont &font() const { return font_; }
 	// A row's height above and below its baseline (for Hindi, as both its fonts need: see set_style).
 	double ascent() const { return ascent_; }
 	double descent() const { return line_height_ - ascent_; }
+	// Room added above the first row, in pixels: for Vietnamese, when the font's capitals with two marks (Ỗ Ẫ Ễ Ở)
+	// rise above what a row leaves for them, so the top row keeps its upper marks (MỖI, not MÔI); otherwise 0.
+	int top_room() const { return top_room_; }
 
 	// Draw the words as of now into out (opacity: the whole caption's, for fading in and out). version: grows
 	// whenever the words change. Returns true while something still moves: draw again next frame.
@@ -69,6 +72,7 @@ private:
 	std::string language_;
 	QFont font_;
 	double ascent_ = 0, line_height_ = 0, pitch_ = 0, space_ = 0;
+	int top_room_ = 0;
 	std::unordered_map<std::string, double> widths_;
 	std::unordered_map<std::string, Sprite> sprites_;
 	std::vector<Row> rows_;

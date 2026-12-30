@@ -307,6 +307,109 @@ int main(int argc, char **argv)
 		CHECK(r.font().families()[1].toStdString() == platform::chinese_font_families()[0]);
 	}
 
+	// Vietnamese capitals with two marks (Ỗ Ẫ Ễ: a circumflex with a tilde above it) on the TOP row keep their upper
+	// mark: MỖI must not show as MÔI. The line is drawn as the top row, under it a plain line, and the same pixels of
+	// text must show as when it is drawn as the lower row with the rows far apart (nothing near it), less the plain
+	// line's. In several styles (the default, bold with an outline and shadow, rows closer together, capitals, large
+	// text, one row) and in each of the fonts this computer has of a few common ones, also in bold capitals.
+	{
+		const std::string vi_line = "MỖI NGƯỜI Ỗ Ẫ Ễ Ổ Ể Ẩ", plain = "xin chao cac ban";
+		CaptionStyle tight = def, big = def, one = def, caps = def, vb = bold;
+		tight.line_spacing = 80;
+		caps.uppercase = true;
+		big.font_size = 96;
+		one.rows = 1;
+		vb.bold = true;
+		struct Case {
+			const char *name;
+			CaptionStyle style;
+		};
+		auto text_pixels = [](const QImage &im) {
+			return count_pixels(im,
+					    [](QRgb p) { return qRed(p) > 200 && qGreen(p) > 200 && qAlpha(p) > 200; });
+		};
+		std::vector<Case> cases{{"default", def},   {"bold-outline-shadow", vb},
+					{"rows-80", tight}, {"capitals", caps},
+					{"large", big},     {"one-row", one}};
+		for (const char *family : {"Noto Sans", "DejaVu Sans", "Liberation Sans", "Adwaita Sans", "FreeSans",
+					   "Cantarell", "Ubuntu", "Arial", "Segoe UI", "Helvetica Neue"}) {
+			if (!QFontDatabase::hasFamily(QString::fromLatin1(family)))
+				continue; // the fonts this computer has
+			CaptionStyle f = def;
+			f.font_family = family;
+			cases.push_back({family, f});
+			f.uppercase = true;
+			f.bold = true;
+			f.line_spacing = 90;
+			cases.push_back({family, f}); // in bold capitals, rows a little closer
+		}
+		uint64_t version = 1000;
+		int needed = 0;
+		for (const Case &c : cases) {
+			CaptionStyle s = c.style;
+			r.set_language("vi");
+			r.set_style(s);
+			QFontMetricsF fm(r.font()); // as wide as the longer line, so each line is a row of its own
+			double wide = std::max(fm.horizontalAdvance(QString::fromStdString(vi_line)),
+					       fm.horizontalAdvance(QString::fromStdString(plain)));
+			s.width = (int)std::ceil(wide) + 2 * s.pad_x + 4;
+			r.set_style(s);
+			QImage top_img, lower_img, plain_img;
+			r.render(words((s.rows >= 2 ? vi_line + " " + plain : vi_line).c_str()), ++version, 10.0, 1.0,
+				 top_img);
+			const int room = r.top_room();
+			int top = text_pixels(top_img);
+			CaptionStyle apart = s; // the reference: the line as the lower of two rows, far apart
+			apart.rows = 2;
+			apart.line_spacing = 200;
+			r.set_style(apart);
+			r.render(words((plain + " " + vi_line).c_str()), ++version, 10.0, 1.0, lower_img);
+			r.render(words(plain.c_str()), ++version, 10.0, 1.0, plain_img);
+			int lower = text_pixels(lower_img) - text_pixels(plain_img);
+			if (s.rows >= 2) // the plain line under it, as in the reference
+				top = text_pixels(top_img) - text_pixels(plain_img);
+			printf("Vietnamese on the top row (%s%s): %d text pixels, %d as a lower row; room above the rows %d px\n",
+			       c.name, c.style.bold && !c.style.outline ? ", bold capitals" : "", top, lower, room);
+			CHECK(top > 500 && std::abs(top - lower) <= 2);
+			needed += room > 0;
+			top_img.save(out + "/vietnamese-top-row-" + QString::fromLatin1(c.name).replace(' ', '-') +
+				     (c.style.bold && !c.style.outline ? "-bold" : "") + ".png");
+		}
+		CHECK(needed > 0); // some of them need the room (rows at 80% do in any font)
+		// and the lowest row keeps what is under it when rows are closer together: descenders, and the tone mark
+		// under a letter (Ợ, Ậ, ặ, ạ), against the same rows far apart (closer than about 70%, the rows' letters touch
+		// one another, and the pixels counted differ for that reason)
+		const std::string under = "gặp ạy jpqy Ậ Ợ";
+		for (int spacing : {100, 80}) {
+			CaptionStyle s = def;
+			s.line_spacing = spacing;
+			r.set_style(s);
+			QFontMetricsF fm(r.font());
+			s.width = (int)std::ceil(std::max(fm.horizontalAdvance(QString::fromStdString(under)),
+							  fm.horizontalAdvance(QString::fromStdString(plain)))) +
+				  2 * s.pad_x + 4;
+			r.set_style(s);
+			QImage close_img, apart_img;
+			r.render(words((plain + " " + under).c_str()), ++version, 10.0, 1.0, close_img);
+			CaptionStyle apart = s;
+			apart.line_spacing = 200;
+			r.set_style(apart);
+			r.render(words((plain + " " + under).c_str()), ++version, 10.0, 1.0, apart_img);
+			int close = text_pixels(close_img), far = text_pixels(apart_img);
+			printf("Vietnamese on the bottom row, rows at %d%%: %d text pixels, %d with the rows far apart\n",
+			       spacing, close, far);
+			CHECK(close > 500 && std::abs(close - far) <= 2);
+			close_img.save(out + "/vietnamese-bottom-row-" + QString::number(spacing) + ".png");
+		}
+		// another language takes no room above the rows: the image keeps its size
+		for (const Case &c : cases) {
+			r.set_language("en");
+			r.set_style(c.style);
+			CHECK(r.top_room() == 0);
+		}
+		r.set_style(def);
+	}
+
 	bool moving = r.render(words("fading in", 10.0), 3, 10.06, 1.0, img);
 	CHECK(moving); // still fading
 	CHECK(!r.render(words("fading in", 10.0), 3, 11.0, 1.0, img));

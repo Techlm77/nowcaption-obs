@@ -35,6 +35,21 @@ static QString own_family(const std::string &language)
 	return language == "hi" ? QString::fromLatin1(DEVANAGARI_FAMILY) : QString();
 }
 
+// The languages whose letters stack two marks above a capital (Vietnamese Ỗ Ẫ Ễ Ở), and those letters: in many fonts
+// they rise above the font's ascent, past the top of the rows (see CaptionRenderer::top_room).
+static bool stacks_marks(const std::string &language)
+{
+	return language == "vi";
+}
+
+static QString stacked_capitals()
+{
+	QString s = QString::fromUtf8("ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝĂĐĨŨƠƯ");
+	for (char32_t c = 0x1EA0; c <= 0x1EF8; c += 2) // Ạ to Ỹ: the capitals
+		s += QString::fromUcs4(&c, 1);
+	return s;
+}
+
 // Whether a font has Devanagari itself (Qt's font database: the scripts it covers).
 static bool draws_devanagari(const QString &family)
 {
@@ -88,6 +103,15 @@ void CaptionRenderer::set_style(const CaptionStyle &style)
 		line_height_ = ascent_ + descent;
 	}
 	pitch_ = std::max(1.0, line_height_ * std::max(50, style.line_spacing) / 100.0);
+	// room above the first row, only as much as its tallest letters need beyond what the row leaves above its
+	// baseline (the rows' band starts there: render), and a pixel for the rounding of where a row goes
+	top_room_ = 0;
+	if (stacks_marks(language_)) {
+		const double above = -text_path(font_, stacked_capitals()).boundingRect().top();
+		const double leaves = (pitch_ - line_height_) / 2 + ascent_;
+		if (above > leaves)
+			top_room_ = (int)std::ceil(above - leaves) + 1;
+	}
 	space_ = fm.horizontalAdvance(QStringLiteral(" "));
 	widths_.clear();
 	sprites_.clear();
@@ -100,7 +124,8 @@ void CaptionRenderer::set_language(const std::string &language)
 	if (language == language_)
 		return;
 	bool fonts_change = platform::fallback_font_families(language) != platform::fallback_font_families(language_) ||
-			    own_family(language) != own_family(language_);
+			    own_family(language) != own_family(language_) ||
+			    stacks_marks(language) != stacks_marks(language_);
 	language_ = language;
 	if (fonts_change)
 		set_style(style_);
@@ -120,7 +145,7 @@ int CaptionRenderer::width() const
 
 int CaptionRenderer::height() const
 {
-	return (int)std::ceil(std::max(1, style_.rows) * pitch_) + 2 * style_.pad_y + 2 * margin();
+	return (int)std::ceil(std::max(1, style_.rows) * pitch_) + top_room_ + 2 * style_.pad_y + 2 * margin();
 }
 
 double CaptionRenderer::measure(const std::string &text)
@@ -251,10 +276,13 @@ bool CaptionRenderer::render(const std::vector<ShownWord> &words, uint64_t versi
 		rounded.addRoundedRect(QRectF(box_x, m + drop, box_w, H - 2 * m - drop), style_.radius, style_.radius);
 		p.fillPath(rounded, qcolour(style_.box_colour, opacity));
 	}
-	// only the rows' band shows: rows gliding out above it are cut off at its edge
+	// only the rows' band shows: rows gliding out above it are cut off at its edge. Below the last row it reaches
+	// as far as that row's letters go, also when rows are closer together than the font's line height (a row of
+	// "jpqy" or Vietnamese ợ, whose tone mark is under it, keeps its lowest part).
 	int below = style_.shadow ? std::max(0, style_.shadow_y) + style_.shadow_blur : 0;
-	p.setClipRect(
-		QRectF(0, m + drop + style_.pad_y - style_.outline, W, shown * pitch_ + 2 * style_.outline + below));
+	below += (int)std::ceil(std::max(0.0, (line_height_ - pitch_) / 2));
+	p.setClipRect(QRectF(0, m + drop + style_.pad_y - style_.outline, W,
+			     top_room_ + shown * pitch_ + 2 * style_.outline + below));
 	bool moving = glide > 0;
 	double word_s = style_.effect == WordEffect::Fade ? motion::WORD_S * style_.effect_speed : 0;
 	double inner = style_.width - 2 * style_.pad_x;
@@ -264,7 +292,7 @@ bool CaptionRenderer::render(const std::vector<ShownWord> &words, uint64_t versi
 			    (style_.align == Align::Left    ? 0
 			     : style_.align == Align::Right ? inner - row.width
 							    : (inner - row.width) / 2);
-		double y = m + drop + style_.pad_y + (double)(r - first) * pitch_ - offset +
+		double y = m + drop + style_.pad_y + top_room_ + (double)(r - first) * pitch_ - offset +
 			   (pitch_ - line_height_) / 2 + ascent_;
 		for (const RowWord &w : row.words) {
 			double a = motion::word_alpha(words[w.index].appeared, now, word_s);
