@@ -227,7 +227,7 @@ int main()
 		      profanity_mode("remove") == ProfanityMode::Remove && profanity_mode("") == ProfanityMode::Off);
 	}
 	{ // the stream's caption track carries Latin letters only
-		for (const char *lang : {"en", "es", "fr", "de", "pt", "pl", "cs", "hr", "sk", "tr", "id"})
+		for (const char *lang : {"en", "es", "fr", "de", "pt", "pl", "cs", "hr", "sk", "tr", "id", "lt"})
 			CHECK(StreamCaptionsOutput::can_carry(lang));
 		for (const char *lang : {"zh", "ru", "uk", "bg", "el", "fa", "ar", "he", "ja", "hi", ""})
 			CHECK(!StreamCaptionsOutput::can_carry(lang)); // Bulgarian too: Cyrillic; Hindi: Devanagari

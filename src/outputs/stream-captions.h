@@ -28,7 +28,7 @@ private:
 // and any language a newer list of languages adds).
 inline bool StreamCaptionsOutput::can_carry(const std::string &language)
 {
-	static const std::set<std::string> latin = {"en", "cs", "da", "de", "es", "fi", "fr", "hr", "hu",
-						    "id", "it", "nl", "pl", "pt", "ro", "sk", "sv", "tr"};
+	static const std::set<std::string> latin = {"en", "cs", "da", "de", "es", "fi", "fr", "hr", "hu", "id",
+						    "it", "lt", "nl", "pl", "pt", "ro", "sk", "sv", "tr"};
 	return latin.count(language) > 0;
 }
