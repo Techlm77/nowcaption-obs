@@ -48,7 +48,7 @@
   - **自带 OBS 的其他任何发行版**（Fedora、Arch Linux、CachyOS、EndeavourOS、Manjaro、openSUSE、NixOS 等）：把 `nowcaption-obs-*-user-folder.tar.xz` 解压到 `~/.config/obs-studio/plugins/`（`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`）。
   - **来自 Flathub 的 OBS**（Bazzite、SteamOS 或任何发行版）：改为把同一个包解压到 Flatpak 自己的文件夹 `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`。
   - **不支持：** Ubuntu 22.04 和 Debian 12（系统太旧）。Debian 13 自带的 OBS（30.2）也太旧：在 Debian 13 上请使用 Flathub 的 OBS。
-  - 已测试的发行版列在[英文 README](../../README.md#install)中。
+  - 已测试的发行版列在[英文 README](../../README.md#tested-distributions)中。
 
 语音引擎（sherpa-onnx 和 ONNX Runtime）内置在插件中，因此它可以与自带 ONNX Runtime 的其他插件同时使用（已在另一个这样做的字幕插件旁测试：[TEST-RESULTS.md](../TEST-RESULTS.md)）。
 

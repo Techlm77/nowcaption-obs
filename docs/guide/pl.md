@@ -97,7 +97,7 @@ Pobierz pakiet dla swojego systemu ze strony Releases i zainstaluj go jak każd�
     Flatpaka, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Nieobsługiwane:** Ubuntu 22.04 i Debian 12 (system jest zbyt stary). Własny OBS Debiana 13 (30.2) również
     jest zbyt stary: w Debianie 13 użyj OBS z Flathuba.
-  - Lista przetestowanych dystrybucji jest w [angielskim README](../../README.md#install).
+  - Lista przetestowanych dystrybucji jest w [angielskim README](../../README.md#tested-distributions).
 
 Silnik mowy (sherpa-onnx i ONNX Runtime) jest wbudowany we wtyczkę, więc działa obok innych wtyczek, które mają własny
 ONNX Runtime (przetestowano obok innej wtyczki do napisów, która go ma: [docs/TEST-RESULTS.md](../TEST-RESULTS.md)).

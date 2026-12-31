@@ -96,7 +96,7 @@ Stiahnite balík pre svoj systém zo stránky Releases a nainštalujte ho ako ak
     vlastného priečinka Flatpaku, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Nepodporované:** Ubuntu 22.04 a Debian 12 (systém je príliš starý). Vlastné OBS Debianu 13 (30.2) je tiež
     príliš staré: v Debiane 13 použite OBS z Flathubu.
-  - Zoznam otestovaných distribúcií je v [anglickom README](../../README.md#install).
+  - Zoznam otestovaných distribúcií je v [anglickom README](../../README.md#tested-distributions).
 
 Rečový engine (sherpa-onnx a ONNX Runtime) je zabudovaný v plugine, takže funguje popri iných pluginoch, ktoré si
 prinášajú vlastný ONNX Runtime (otestované popri inom plugine na titulky, ktorý to robí:

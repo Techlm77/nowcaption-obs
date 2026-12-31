@@ -96,7 +96,7 @@ Stáhněte si balíček pro svůj systém ze stránky Releases a nainstalujte ho
     složky Flatpaku, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Nepodporováno:** Ubuntu 22.04 a Debian 12 (systém je příliš starý). Vlastní OBS Debianu 13 (30.2) je také
     příliš staré: v Debianu 13 použijte OBS z Flathubu.
-  - Seznam otestovaných distribucí je v [anglickém README](../../README.md#install).
+  - Seznam otestovaných distribucí je v [anglickém README](../../README.md#tested-distributions).
 
 Rozpoznávání řeči (sherpa-onnx a ONNX Runtime) je zabudované přímo v pluginu, takže funguje i vedle jiných pluginů,
 které si přinášejí vlastní ONNX Runtime (vyzkoušeno vedle jiného pluginu pro titulky, který to dělá:

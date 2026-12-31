@@ -96,7 +96,7 @@ Download het pakket voor uw systeem van de pagina Releases en installeer het zoa
     eigen map van de Flatpak, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Niet ondersteund:** Ubuntu 22.04 en Debian 12 (het systeem is te oud). De eigen OBS van Debian 13 (30.2) is
     ook te oud: gebruik op Debian 13 OBS van Flathub.
-  - De geteste distributies staan in de [Engelse README](../../README.md#install).
+  - De geteste distributies staan in de [Engelse README](../../README.md#tested-distributions).
 
 De spraakherkenning (sherpa-onnx en ONNX Runtime) is in de plug-in ingebouwd, dus die werkt naast andere plug-ins die
 hun eigen ONNX Runtime meebrengen (getest naast een andere ondertitelingsplug-in die dat doet:

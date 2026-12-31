@@ -29,6 +29,18 @@ cmake -B build -DBUILD_TESTS=ON && cmake --build build && ctest --test-dir build
 Arabic's joined letters, Vietnamese's upper marks on the top row and the marks under the bottom row, and the frame
 time.
 
+## Translations
+
+`ctest` runs this check too, as `locales`, when Python 3 is installed. To run it on its own:
+
+```sh
+python3 tests/tools/check_locales.py
+```
+
+| Test | Covers |
+|---|---|
+| `tests/tools/check_locales.py` | The interface translations (`data/locale/*.ini`: the same keys and placeholders as `en-US.ini`, read the way OBS reads them) and the translated guides (`docs/guide/`) |
+
 ## Against the desktop app
 
 | Test | Covers |

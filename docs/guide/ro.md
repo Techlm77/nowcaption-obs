@@ -100,7 +100,7 @@ Descărcați pachetul pentru sistemul dumneavoastră de pe pagina Releases și i
     Flatpak-ului, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Nu sunt acceptate:** Ubuntu 22.04 și Debian 12 (sistemul este prea vechi). OBS-ul propriu al Debian 13 (30.2)
     este și el prea vechi: pe Debian 13, folosiți OBS de pe Flathub.
-  - Distribuțiile testate sunt enumerate în [README-ul în engleză](../../README.md#install).
+  - Distribuțiile testate sunt enumerate în [README-ul în engleză](../../README.md#tested-distributions).
 
 Motorul vocal (sherpa-onnx și ONNX Runtime) este integrat în plugin, așa că funcționează alături de alte pluginuri
 care își aduc propriul ONNX Runtime (testat alături de un alt plugin de subtitrare care face asta:

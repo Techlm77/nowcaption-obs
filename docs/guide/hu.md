@@ -98,7 +98,7 @@ Töltse le a rendszerének megfelelő csomagot a Releases oldalról, és telepí
     csomagolja ki ugyanazt a csomagot: `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Nem támogatott:** Ubuntu 22.04 és Debian 12 (a rendszer túl régi). A Debian 13 saját OBS-e (30.2) szintén túl
     régi: Debian 13-on használja a Flathubról telepített OBS-t.
-  - A tesztelt disztribúciók listája az [angol README-ben](../../README.md#install) található.
+  - A tesztelt disztribúciók listája az [angol README-ben](../../README.md#tested-distributions) található.
 
 A beszédfelismerő motor (sherpa-onnx és ONNX Runtime) be van építve a bővítménybe, így olyan bővítmények mellett is
 működik, amelyek saját ONNX Runtime-ot hoznak magukkal (kipróbálva egy másik, ilyen feliratozó bővítmény mellett:

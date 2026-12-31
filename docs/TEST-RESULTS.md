@@ -1,9 +1,13 @@
-# Test results (versions 0.1.0 to 0.1.4)
+# Test results (versions 0.1.0 to 0.1.15)
 
 How the plugin was checked before its releases, and how to run each check again. Persian, new in 0.1.1, has
 [its own section](#persian-written-right-to-left-011), as do word fixes, the profanity filter and the font fix of
 0.1.2 ([below](#word-fixes-profanity-filter-and-fonts-012)), and Japanese, new in 0.1.3
 ([below](#japanese-013)), with its spacing and line breaks of 0.1.4 ([below](#japanese-spacing-and-line-breaks-014)).
+Later languages have their own sections too: [Turkish](#turkish-018), [Hindi's script](#hindis-script-0110),
+[Arabic](#arabic-written-right-to-left-0111), [Indonesian](#indonesian-0112), [Bulgarian](#bulgarian-0113),
+[Lithuanian](#lithuanian-0114) and [Vietnamese](#vietnamese-0115). What is still untested is under
+[Not checked yet](#not-checked-yet).
 
 ## The engine against the desktop app
 

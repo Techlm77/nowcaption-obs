@@ -97,7 +97,7 @@ NowCaption для OBS працює у Windows, macOS і Linux, з OBS Studio 31 
     теку Flatpak, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Не підтримуються:** Ubuntu 22.04 і Debian 12 (система надто стара). Власний OBS Debian 13 (30.2) теж надто
     старий: у Debian 13 використовуйте OBS із Flathub.
-  - Перевірені дистрибутиви перелічено в [англійському README](../../README.md#install).
+  - Перевірені дистрибутиви перелічено в [англійському README](../../README.md#tested-distributions).
 
 Рушій розпізнавання мовлення (sherpa-onnx і ONNX Runtime) вбудовано в плагін, тому він працює поряд з іншими
 плагінами, які мають власний ONNX Runtime (перевірено поряд з іншим плагіном субтитрів, який так робить:

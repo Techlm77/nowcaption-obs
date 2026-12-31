@@ -99,7 +99,7 @@ Scarica il pacchetto per il tuo sistema dalla pagina Releases e installalo come 
     cartella del Flatpak, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Non supportati:** Ubuntu 22.04 e Debian 12 (il sistema è troppo vecchio). Anche l'OBS di Debian 13 (30.2) è
     troppo vecchio: su Debian 13 usa OBS da Flathub.
-  - Le distribuzioni testate sono elencate nel [README in inglese](../../README.md#install).
+  - Le distribuzioni testate sono elencate nel [README in inglese](../../README.md#tested-distributions).
 
 Il motore vocale (sherpa-onnx e ONNX Runtime) è integrato nel plugin, quindi funziona accanto ad altri plugin che
 portano con sé il proprio ONNX Runtime (provato accanto a un altro plugin per sottotitoli che lo fa:

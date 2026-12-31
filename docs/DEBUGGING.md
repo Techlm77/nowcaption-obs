@@ -1,14 +1,14 @@
 # Where to look when something goes wrong
 
-For each problem a user might report: the code to look at, and what reproduces it. Source files are under `src/`
-([what each file does](ARCHITECTURE.md#folders-and-files)), tests and their tools under `tests/`
-([what each test covers](TESTING.md)).
+For each problem a user might report: the code to look at, and what reproduces it. Paths such as `engine/` and `obs/`
+are under `src/`; `data/`, `cmake/`, `tests/` and `CMakeLists.txt` are at the top of the repository. See also
+[what each file does](ARCHITECTURE.md#folders-and-files) and [what each test covers](TESTING.md).
 
 - [Words and timing](#words-and-timing)
 - [How captions look](#how-captions-look)
 - [Where captions go](#where-captions-go)
 - [Languages and downloads](#languages-and-downloads)
-- [Loading and crashes](#loading-and-crashes)
+- [Loading, crashes and CPU use](#loading-crashes-and-cpu-use)
 
 ## Words and timing
 
@@ -19,7 +19,6 @@ For each problem a user might report: the code to look at, and what reproduces i
 | Captions stop after two people talk at once | `engine/captioner-watch.cpp` | `test-captioner`, the `overlap-en` replay |
 | Captions lag or come in bursts | `audio/caption-worker.cpp` (blocks, silence), `audio/input-buffer.cpp` (skipped sound warning in the OBS log) | `test-caption-worker` |
 | Last words never appear when a video ends | `audio/caption-worker.cpp` (silence fed after `QUIET_AFTER_S`) | `test-caption-worker` |
-| High CPU | the model runs on 1 thread (`engine/sherpa.cpp`, `ModelFiles::threads`); drawing only when something changes (`obs/source.cpp`, `style/render.cpp` sprites) | `nowcaption-cli run` prints CPU seconds; `test-render` prints frame time |
 
 ## How captions look
 
@@ -50,9 +49,8 @@ For each problem a user might report: the code to look at, and what reproduces i
 | A language won't install ("damaged", "does not match its manifest") | `packs/install.cpp`, `packs/tar.cpp`, `packs/manifest.cpp` | `test-tar-install`, `nowcaption-cli install` |
 | The language list is wrong or a new language is missing | `packs/catalogue.cpp`, `data/languages.json`, Check for new languages (`Languages::check_for_new`) | `test-catalogue` |
 | Windows: a download fails with "the secure connection failed" | `packs/download.cpp` (Schannel; revocation lookups are best effort); a firewall that also blocks Windows' certificate service, or a missing root certificate | `tests/tools/test-download.sh` (Linux), a Windows PC |
-| Windows: a model "could not be loaded" in a folder with non-English characters | `platform/platform.cpp` (`narrow_path`, 8.3 names) | Windows only |
 
-## Loading and crashes
+## Loading, crashes and CPU use
 
 | A user reports... | Look at | Reproduce with |
 |---|---|---|
@@ -60,3 +58,5 @@ For each problem a user might report: the code to look at, and what reproduces i
 | OBS crashes or the model fails to load only when another plugin is installed | another ONNX Runtime: the plugin must hold its own (`cmake/common/sherpa-onnx.cmake` static, `CMakeLists.txt` symbol options); check its imports/exports have no onnxruntime or sherpa | `tests/obs-clash/run-linux.sh`, CI's Windows + LocalVocal job |
 | Linux: "cannot enable executable stack", the plugin is not loaded | `CMakeLists.txt` (`-z noexecstack`); `readelf -lW nowcaption-obs.so \| grep GNU_STACK` must say RW | CI's Ubuntu 26.04 job |
 | macOS: the plugin does not load (signing, quarantine) | `CMakeLists.txt`; a package downloaded with a browser is quarantined: Privacy & Security → Open Anyway | CI's macOS jobs (their downloads carry no quarantine) |
+| Windows: a model "could not be loaded" in a folder with non-English characters | `platform/platform.cpp` (`narrow_path`, 8.3 names) | Windows only |
+| High CPU | the model runs on 1 thread (`engine/sherpa.cpp`, `ModelFiles::threads`); drawing only when something changes (`obs/source.cpp`, `style/render.cpp` sprites) | `nowcaption-cli run` prints CPU seconds; `test-render` prints frame time |

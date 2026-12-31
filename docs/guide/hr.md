@@ -97,7 +97,7 @@ Preuzmite paket za svoj sustav sa stranice Releases i instalirajte ga kao bilo k
     vlastitu mapu Flatpaka, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Nije podržano:** Ubuntu 22.04 i Debian 12 (sustav je prestar). Vlastiti OBS Debiana 13 (30.2) također je
     prestar: na Debianu 13 koristite OBS s Flathuba.
-  - Testirane distribucije navedene su u [engleskom README-u](../../README.md#install).
+  - Testirane distribucije navedene su u [engleskom README-u](../../README.md#tested-distributions).
 
 Mehanizam za prepoznavanje govora (sherpa-onnx i ONNX Runtime) ugrađen je u dodatak, pa radi uz druge dodatke koji
 donose vlastiti ONNX Runtime (testirano uz drugi dodatak za titlove koji to čini:

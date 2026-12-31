@@ -4,9 +4,9 @@ A map of the code for contributors: how sound becomes captions, what each file d
 
 - [Data flow](#data-flow)
 - [Folders and files](#folders-and-files)
-- [Conventions](#conventions)
 - [Tests](TESTING.md): what each test covers, and how to run them
 - [Where to look](DEBUGGING.md): the code and the test for each kind of problem
+- [Conventions](#conventions)
 
 Each folder under `src/` does one job behind small headers. Most of it needs neither OBS nor Qt:
 

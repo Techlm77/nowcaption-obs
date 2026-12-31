@@ -50,7 +50,7 @@ Releases ページからお使いのシステム用のパッケージをダウ�
   - **独自の OBS を持つそのほかのディストリビューション** (Fedora、Arch Linux、CachyOS、EndeavourOS、Manjaro、openSUSE、NixOS など)：`nowcaption-obs-*-user-folder.tar.xz` を `~/.config/obs-studio/plugins/` に展開します (`mkdir -p ~/.config/obs-studio/plugins && tar -xJf nowcaption-obs-*-user-folder.tar.xz -C ~/.config/obs-studio/plugins/`)。
   - **Flathub の OBS** (Bazzite、SteamOS、またはどのディストリビューションでも)：同じパッケージを Flatpak 専用のフォルダ `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/` に展開します。
   - **非対応：** Ubuntu 22.04 と Debian 12 (システムが古すぎます)。Debian 13 標準の OBS (30.2) も古すぎるため、Debian 13 では Flathub の OBS を使ってください。
-  - テスト済みのディストリビューションは[英語版 README](../../README.md#install)に載っています。
+  - テスト済みのディストリビューションは[英語版 README](../../README.md#tested-distributions)に載っています。
 
 音声エンジン (sherpa-onnx と ONNX Runtime) はプラグインに組み込まれているため、独自の ONNX Runtime を持つほかのプラグインと一緒に使えます (そのような別の字幕プラグインと並べてテストしています：[TEST-RESULTS.md](../TEST-RESULTS.md))。
 

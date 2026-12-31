@@ -96,7 +96,7 @@ Ladda ned paketet för ditt system från sidan Releases och installera det som v
     Flatpakens egen mapp, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Stöds inte:** Ubuntu 22.04 och Debian 12 (systemet är för gammalt). Debian 13:s egen OBS (30.2) är också för
     gammal: använd OBS från Flathub på Debian 13.
-  - De testade distributionerna finns i [README på engelska](../../README.md#install).
+  - De testade distributionerna finns i [README på engelska](../../README.md#tested-distributions).
 
 Taligenkänningsmotorn (sherpa-onnx och ONNX Runtime) är inbyggd i pluginet, så den fungerar bredvid andra plugin som
 har med sig sin egen ONNX Runtime (testat bredvid ett annat textningsplugin som gör det:

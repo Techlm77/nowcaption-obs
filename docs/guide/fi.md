@@ -96,7 +96,7 @@ Lataa järjestelmällesi sopiva paketti Releases-sivulta ja asenna se kuten mik�
     kansioon, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Ei tuettu:** Ubuntu 22.04 ja Debian 12 (järjestelmä on liian vanha). Myös Debian 13:n oma OBS (30.2) on liian
     vanha: käytä Debian 13:ssa Flathubin OBS:ää.
-  - Testatut jakelut on lueteltu [englanninkielisessä README:ssä](../../README.md#install).
+  - Testatut jakelut on lueteltu [englanninkielisessä README:ssä](../../README.md#tested-distributions).
 
 Puheentunnistus (sherpa-onnx ja ONNX Runtime) on rakennettu lisäosaan, joten se toimii sellaisten muiden lisäosien
 rinnalla, jotka tuovat oman ONNX Runtimensa (testattu toisen samoin tekevän tekstityslisäosan rinnalla:

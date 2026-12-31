@@ -100,7 +100,7 @@ Laden Sie das Paket für Ihr System von der Seite „Releases“ herunter und in
     eigenen Ordner des Flatpaks, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Nicht unterstützt:** Ubuntu 22.04 und Debian 12 (das System ist zu alt). Auch das eigene OBS von Debian 13
     (30.2) ist zu alt: Verwenden Sie unter Debian 13 OBS von Flathub.
-  - Die getesteten Distributionen stehen in der [englischen README](../../README.md#install).
+  - Die getesteten Distributionen stehen in der [englischen README](../../README.md#tested-distributions).
 
 Die Spracherkennung (sherpa-onnx und ONNX Runtime) ist in das Plugin eingebaut, deshalb funktioniert es neben anderen
 Plugins, die ihre eigene ONNX Runtime mitbringen (getestet neben einem anderen Untertitel-Plugin, das das tut:

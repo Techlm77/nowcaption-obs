@@ -1,4 +1,4 @@
-# Captions in detail
+# Captions and downloads in detail
 
 More about what the [README](../README.md) describes in brief: styling, Text sources, captions inside the stream, word
 fixes, and how languages are downloaded.

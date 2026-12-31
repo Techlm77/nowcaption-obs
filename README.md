@@ -11,7 +11,8 @@ captions, and the subtitle files it saves beside your recordings, are free to us
 
 **You need:** OBS Studio 31 or newer, on Windows, macOS or Linux.
 
-[Install](#install) · [How to use it](#how-to-use-it) · [Privacy](#privacy) · [Captions in detail](docs/CAPTIONS.md)
+[Install](#install) · [How to use it](#how-to-use-it) · [Privacy](#privacy) ·
+[Captions and downloads in detail](docs/CAPTIONS.md)
 
 Read this in: [中文](docs/guide/zh.md) · [Hrvatski](docs/guide/hr.md) · [Čeština](docs/guide/cs.md) ·
 [Dansk](docs/guide/da.md) · [Nederlands](docs/guide/nl.md) · [Suomi](docs/guide/fi.md) ·
@@ -23,9 +24,9 @@ Read this in: [中文](docs/guide/zh.md) · [Hrvatski](docs/guide/hr.md) · [Če
 
 ## What it does
 
-- **Captions any audio source:** your microphone, a guest's call, desktop audio, a game, or a video in a Media
+- **Works with any audio source:** your microphone, a guest's call, desktop audio, a game, or a video in a Media
   Source. Each NowCaption filter listens to one source.
-- **Shows captions in your style.** The *NowCaption Captions* source has its own font, colours, outline, shadow,
+- **Shows captions in your style.** Each *NowCaption Captions* source has its own font, colours, outline, shadow,
   background box and [more](docs/CAPTIONS.md#styling-the-captions), so every scene can have its own look.
 - **Writes into a Text source,** if you already have one styled the way you like. For Hindi, and for Arabic, Persian
   and other languages written right to left,
@@ -51,6 +52,9 @@ Croatian (Hrvatski), Czech (Čeština), Danish (Dansk), Dutch (Nederlands), Finn
 (Українська) and Vietnamese (Tiếng Việt).
 
 Each language is downloaded once, when you choose it (about 120 MB; Chinese 166 MB), and kept on your computer.
+
+The *NowCaption Captions* source has its own font for Hindi, so Hindi shows even on systems with no font for it:
+[details](docs/CAPTIONS.md#styling-the-captions).
 
 ## Install
 
@@ -188,10 +192,10 @@ This plugin is licensed GPL-2.0-or-later (it links OBS Studio's libobs): the GNU
 
 | Part | Source | Licence |
 |---|---|---|
-| The plugin's speech engine | A port of the NowCaption desktop app's engine, © Techlm77 | MIT |
+| Speech engine (NowCaption's port) | A port of the NowCaption desktop app's engine, © Techlm77 | MIT |
 | Speech models | NowCaption's own, trained from NVIDIA's FastConformer models (CC-BY-4.0) | CC-BY-4.0 |
 | English punctuation and capitals | Edge-Punct-Casing by frankyoujian, packaged by k2-fsa | Apache-2.0 |
-| Speech engine library | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) by k2-fsa | Apache-2.0 |
+| sherpa-onnx | [The library that runs the speech models](https://github.com/k2-fsa/sherpa-onnx), by k2-fsa | Apache-2.0 |
 | ONNX Runtime | Comes with sherpa-onnx | MIT |
 | Font for Hindi | NowCaption Sans Devanagari: [Noto Sans Devanagari](https://github.com/notofonts/devanagari) (© 2022 The Noto Project Authors), cut down by NowCaption to the Devanagari captions need | SIL Open Font License 1.1 ([data/fonts/OFL.txt](data/fonts/OFL.txt)) |
 

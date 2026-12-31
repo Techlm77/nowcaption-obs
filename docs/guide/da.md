@@ -97,7 +97,7 @@ Download pakken til dit system fra siden Releases, og installer den som ethvert 
     egen mappe, `~/.var/app/com.obsproject.Studio/config/obs-studio/plugins/`.
   - **Understøttes ikke:** Ubuntu 22.04 og Debian 12 (systemet er for gammelt). Debian 13's egen OBS (30.2) er også
     for gammel: brug OBS fra Flathub på Debian 13.
-  - Listen over testede distributioner står i den [engelske README](../../README.md#install).
+  - Listen over testede distributioner står i den [engelske README](../../README.md#tested-distributions).
 
 Talegenkendelsen (sherpa-onnx og ONNX Runtime) er bygget ind i pluginnet, så det virker sammen med andre plugins, der
 har deres egen ONNX Runtime med (testet sammen med et andet undertekst-plugin, der gør det:
