@@ -113,6 +113,17 @@ void CaptionWorker::feed(const std::vector<float> &at16)
 	at16_.erase(at16_.begin(), at16_.begin() + (long)used);
 }
 
+// The sound was cut off here. What is left of a block goes in with silence behind it, and nothing of this sound
+// stays in the block, the resampler or the Captioner's stream.
+void CaptionWorker::cut()
+{
+	if (!at16_.empty())
+		feed(std::vector<float>(BLOCK - at16_.size(), 0.0f));
+	resampler_.reset();
+	if (captioner_)
+		captioner_->cut();
+}
+
 void CaptionWorker::run()
 {
 	double silence_fed = 0, last_tick = clock_();
@@ -161,6 +172,10 @@ void CaptionWorker::run()
 		}
 		last_tick = now;
 		feed(at16);
+		if (t.cut) {
+			cut();
+			silence_fed = SILENCE_FEED_S; // no words are left to flush: wait for sound
+		}
 		sink_.on_tick(clock_());
 	}
 	if (captioner_)

@@ -126,6 +126,17 @@ void Captioner::restart_after_silence()
 	restart(!steady_);
 }
 
+void Captioner::cut()
+{
+	flush(); // the model's lookahead: the last words come out and end their line
+	partial_.clear();
+	partial_since_.reset();
+	quiet_ = 0.0;
+	silent_for_ = 0.0;
+	if (primed_ && fed_ > WARMUP_S) // the stream has heard something since it was made and warmed up
+		restart(true);
+}
+
 void Captioner::clear()
 {
 	recent_.clear();

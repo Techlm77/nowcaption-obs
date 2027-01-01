@@ -63,6 +63,7 @@ target_sources(
     src/packs/tar.cpp
     src/audio/caption-worker.cpp
     src/audio/input-buffer.cpp
+    src/audio/output-gate.cpp
     src/outputs/arabic-shaping.cpp
     src/outputs/caption-feed.cpp
     src/outputs/caption-rows.cpp
@@ -115,6 +116,7 @@ if(BUILD_PLUGIN)
     PRIVATE
       src/obs/plugin-main.cpp
       src/obs/filter.cpp
+      src/obs/output-tap.cpp
       src/obs/source.cpp
       src/audio/resampler-obs.cpp
       src/outputs/live.cpp
@@ -190,6 +192,7 @@ if(BUILD_TESTS)
     sha256
     catalogue
     tar-install
+    output-gate
     caption-worker
     outputs
     style
@@ -227,6 +230,28 @@ if(BUILD_TESTS)
       nowcaption-test-driver
       PROPERTIES PREFIX "" LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/rundir/$<CONFIG>"
     )
+  endif()
+  if(BUILD_PLUGIN)
+    # the filter on a source of OBS's own library, with no OBS window and a made-up speech model
+    add_executable(
+      test-obs-filter
+      tests/obs-filter/test-obs-filter.cpp
+      src/obs/filter.cpp
+      src/obs/output-tap.cpp
+      src/audio/resampler-obs.cpp
+      src/outputs/live.cpp
+      src/outputs/stream-captions.cpp
+      src/outputs/text-source.cpp
+      src/ui/filter-properties.cpp
+      src/ui/status-text.cpp
+    )
+    target_link_libraries(test-obs-filter PRIVATE OBS::libobs nowcaption-core)
+    find_program(XVFB_RUN xvfb-run) # OBS's hotkeys need an X server on Linux: one of the test's own
+    if(NOT UNIX OR APPLE)
+      add_test(NAME obs-filter COMMAND test-obs-filter)
+    elseif(XVFB_RUN)
+      add_test(NAME obs-filter COMMAND "${XVFB_RUN}" -a $<TARGET_FILE:test-obs-filter>)
+    endif()
   endif()
   add_executable(nowcaption-cli tests/tools/nowcaption-cli.cpp)
   target_link_libraries(nowcaption-cli PRIVATE nowcaption-core)

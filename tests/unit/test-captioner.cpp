@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Tests of engine/captioner with a scripted recogniser: line ends at pauses, the restart after digital silence,
-// late marks of a cased model, the overlap fix, and final lines. (tests/tools/replay_record.py and
+// late marks of a cased model, the overlap fix, the source muted, and final lines. (tests/tools/replay_record.py and
 // `nowcaption-cli replay` check the port against the desktop app call for call, on real models.)
 #include "check.h"
 #include "engine/captioner.h"
@@ -162,6 +162,55 @@ int main()
 		CHECK(run.cap.unstuck() == 1);
 		CHECK(run.last().find("rescued words") != std::string::npos);
 		CHECK(run.last().find("A b c") == 0); // the words before it are a line of their own
+	}
+	{ // the source muted in mid-sentence: the words on their way come out and end their line, and a new stream waits
+		FakeRecognizer rec([W](int s, double t) {
+			if (s > 0)
+				return std::string(t > W + 0.3 ? "after" : "");
+			return std::string(t > W + 1.3 ? "before the mute" : t > W + 0.3 ? "before the" : "");
+		});
+		Run run(rec, nullptr, false);
+		run.feed(1.0, 1000);
+		CHECK_EQ(run.last(), "Before the");
+		run.cap.cut();
+		CHECK_EQ(run.last(), "Before the mute"); // the model's lookahead
+		CHECK(run.cap.count() == 1 && !run.cap.has_partial());
+		CHECK(rec.made == 2);
+		run.cap.cut(); // muted again with nothing said: the new stream is still new
+		CHECK(rec.made == 2);
+		run.feed(0.6, 1000);
+		CHECK_EQ(run.last(), "Before the mute after");
+		CHECK(run.cap.count() == 1 && run.cap.has_partial()); // a line of its own
+		run.cap.finish();
+		CHECK(run.lines.size() == 2 && run.lines[0] == "Before the mute" && run.lines[1] == "after");
+	}
+	{ // muted before anything was said, and after silence that had already ended the line: nothing to do
+		FakeRecognizer rec([W](int s, double t) { return s == 0 && t > W + 0.3 ? "one two" : ""; });
+		Run run(rec, nullptr, false);
+		run.cap.cut();
+		CHECK(rec.made == 1 && run.passages.empty());
+		run.feed(1.0, 1000);
+		run.feed(2.0, 0);
+		CHECK(rec.made == 2);
+		run.cap.cut();
+		CHECK(rec.made == 2 && run.cap.count() == 1);
+		CHECK_EQ(run.last(), "One two");
+	}
+	{ // the overlap fix hears the last seconds again: not those from before a mute
+		FakeRecognizer rec([W](int s, double t) {
+			if (s == 0)
+				return std::string(t > W + 0.6   ? "a b c"
+						   : t > W + 0.4 ? "a b"
+						   : t > W + 0.2 ? "a"
+								 : "");
+			return std::string(s > 1 ? "heard again" : "");
+		});
+		Run run(rec, nullptr, false);
+		run.feed(1.0, 3000);
+		run.cap.cut();
+		run.feed(4.0, 3000);
+		CHECK(run.cap.unstuck() == 0);
+		CHECK_EQ(run.last(), "A b c");
 	}
 	{ // a line longer than 160 characters is cut at its last word that fits
 		std::string many;

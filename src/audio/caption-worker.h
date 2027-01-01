@@ -4,7 +4,8 @@
 // Captioner, exactly as the desktop app feeds its own, on one recogniser thread (NowCaption's CPU budget).
 // When the source stops sending sound (a media file that ended, a source hidden), it feeds silence in real
 // time for a few seconds, as the desktop app hears nothing playing, so the last words are flushed and the
-// stream restarts as the app's does. The captions go to a CaptionSink. No OBS in here.
+// stream restarts as the app's does. At a cut in the sound (the source was muted) the caption line ends at once,
+// and nothing of the sound before it is kept for what comes after. The captions go to a CaptionSink. No OBS in here.
 #pragma once
 
 #include "audio/input-buffer.h"
@@ -53,6 +54,7 @@ private:
 	void run();
 	void load(const std::string &language);
 	void feed(const std::vector<float> &at16);
+	void cut();
 
 	ModelSource &models_;
 	CaptionSink &sink_;

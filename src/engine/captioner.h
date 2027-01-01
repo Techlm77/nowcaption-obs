@@ -17,7 +17,7 @@
 //     decodes the last 3 s again and takes over (unstick: the overlap fix).
 //   - the user's word fixes (engine/word-fixes.h): what the model mishears is fixed in its words before
 //     punctuation, and the spelling in the punctuated words.
-// Sound labels of the desktop app are not part of this port.
+// Sound labels of the desktop app are not part of this port. cut() is the plugin's own: OBS can mute a source.
 // Not thread-safe: one thread owns a Captioner.
 #pragma once
 
@@ -69,6 +69,9 @@ public:
 
 	void feed(const int16_t *pcm, size_t n); // 16 kHz mono
 	void flush();
+	// The sound ends here (OBS muted the source), and what comes next does not follow on from it: the words said so
+	// far end their line, and a new stream waits for what comes next.
+	void cut();
 	void clear();
 	void finish();
 	u32 caption_text(bool growing = false);

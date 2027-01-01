@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the NowCaption audio filter, as OBS sees it. It joins the parts: OBS's audio thread puts
-// the sound into an InputBuffer (and passes it on unchanged); a CaptionWorker captions it on its own thread;
+// the sound into an InputBuffer (and passes it on unchanged), only what OBS then puts out (OutputGate, OutputTap:
+// nothing is captioned while the source is muted); a CaptionWorker captions it on its own thread;
 // what it hears goes to the outputs: the CaptionFeed that caption sources show, a Text source, the stream's
 // own captions and a subtitle file beside each recording. The user's word fixes are the Captioner's; the profanity
 // filter, if it is on, is applied here, to the passage and the lines, so every output shows the same.
+#include "obs/output-tap.h"
 #include "obs/plugin.h"
 
 #include "audio/caption-worker.h"
+#include "audio/output-gate.h"
 #include "engine/words.h"
 #include "outputs/caption-feed.h"
 #include "outputs/live.h"
@@ -53,6 +56,8 @@ public:
 	explicit Filter(obs_source_t *self)
 		: self_(self),
 		  feed_(std::make_shared<CaptionFeed>()),
+		  gate_(input_),
+		  tap_(self, [this](bool output) { gate_.decided(output, now_seconds()); }),
 		  worker_(Languages::get(), *this, input_, make_obs_resampler, now_seconds)
 	{
 	}
@@ -66,6 +71,7 @@ public:
 	void stop()
 	{
 		live::remove_recording_listener(this);
+		tap_.leave();
 		worker_.stop();
 		if (!published_.empty())
 			feeds::withdraw(published_, feed_.get());
@@ -96,14 +102,23 @@ public:
 		worker_.set_fixes(nc::WordFixes(nc::parse_word_fixes(s.word_fixes)));
 	}
 
+	// OBS's audio thread: every packet of the source's sound comes here, and then tap_ says whether OBS puts it out.
 	void audio(const struct obs_audio_data *a)
 	{
+		tap_.follow(obs_filter_get_parent(self_));
 		const float *planes[MAX_AV_PLANES];
 		size_t channels = audio_output_get_channels(obs_get_audio());
 		for (size_t c = 0; c < MAX_AV_PLANES; c++)
 			planes[c] = c < channels ? (const float *)a->data[c] : nullptr;
-		input_.push(planes, std::min<size_t>(channels, MAX_AV_PLANES), a->frames,
-			    audio_output_get_sample_rate(obs_get_audio()), now_seconds());
+		gate_.heard(planes, std::min<size_t>(channels, MAX_AV_PLANES), a->frames,
+			    audio_output_get_sample_rate(obs_get_audio()));
+	}
+
+	// The filter was taken off its source.
+	void removed()
+	{
+		tap_.leave();
+		gate_.decided(false, now_seconds());
 	}
 
 	std::string status()
@@ -245,6 +260,8 @@ private:
 	obs_source_t *self_;
 	std::shared_ptr<CaptionFeed> feed_;
 	InputBuffer input_;
+	OutputGate gate_;
+	OutputTap tap_;
 	CaptionWorker worker_;
 	std::mutex m_;
 	FilterSettings settings_;
@@ -297,6 +314,11 @@ struct obs_audio_data *filter_audio(void *data, struct obs_audio_data *audio)
 	return audio;
 }
 
+void filter_remove(void *data, obs_source_t *)
+{
+	((Filter *)data)->removed();
+}
+
 obs_properties_t *filter_get_properties(void *data)
 {
 	Filter *f = (Filter *)data;
@@ -317,5 +339,6 @@ struct obs_source_info nowcaption_filter_info = [] {
 	i.get_defaults = filter_defaults;
 	i.get_properties = filter_get_properties;
 	i.filter_audio = filter_audio;
+	i.filter_remove = filter_remove;
 	return i;
 }();
