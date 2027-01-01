@@ -148,7 +148,9 @@ subtitle files beside your recordings (on by default).
 - **Your sound stays on your computer.** Speech is recognised there, offline. Audio is never uploaded, recorded by the
   plugin or sent anywhere.
 - **Nothing is captioned while the source is muted** or turned down to zero, while push-to-talk is not pressed, or
-  while the source is off or not part of your stream or recording ([details](docs/CAPTIONS.md#muted-sources)).
+  while the source is off or not part of your stream or recording ([details](docs/CAPTIONS.md#muted-sources)). A
+  source with no audio track ticked, or set to Monitor Only, is still captioned: that is how to caption a sound without
+  putting it in your stream.
 - **No account, no tracking.** No sign-in, no analytics, no telemetry, no crash reports, no update checks.
 - **Online only when you click.** The plugin goes online only when you press **Download** (English or a language) or
   **Check for new languages**. It sends only its name and version (such as `NowCaption-OBS/0.1.0`), as any download
