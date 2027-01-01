@@ -345,6 +345,10 @@ static void test_ways_to_silence()
 	test_silenced(
 		"filter off", [](Microphone &m) { obs_source_set_enabled(m.filter, false); },
 		[](Microphone &m) { obs_source_set_enabled(m.filter, true); });
+	// hidden with the eye in its scene, or only in a scene that is not on air
+	test_silenced(
+		"not in the program", [](Microphone &m) { obs_source_dec_active(m.source); },
+		[](Microphone &m) { obs_source_inc_active(m.source); });
 }
 
 static void test_push_to_talk()

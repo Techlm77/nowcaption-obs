@@ -2,7 +2,7 @@
 // NowCaption for OBS: whether OBS puts out the sound of the source a filter is on. OBS runs a source's filters
 // first and decides afterwards (obs_source_output_audio: the mute button, push-to-mute and push-to-talk with their
 // delays); it tells the source's audio capture callbacks, for each packet, on the same thread. The push-to-talk key
-// cannot be asked for in any other way.
+// cannot be asked for in any other way. A source that is not in the program is not put out either.
 #pragma once
 
 #include <obs.h>

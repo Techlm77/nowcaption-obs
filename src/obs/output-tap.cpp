@@ -5,8 +5,9 @@
 void OutputTap::captured(void *param, obs_source_t *source, const struct audio_data *, bool muted)
 {
 	OutputTap *tap = (OutputTap *)param;
-	tap->decided_(!muted && obs_source_enabled(tap->filter_));
-	UNUSED_PARAMETER(source);
+	// `muted` leaves out a source that is not in the program (hidden in its scene, or in another scene), whose sound
+	// OBS neither mixes nor monitors. The filter itself is asked too: it may have been turned off.
+	tap->decided_(!muted && obs_source_active(source) && obs_source_enabled(tap->filter_));
 }
 
 void OutputTap::follow(obs_source_t *source)
