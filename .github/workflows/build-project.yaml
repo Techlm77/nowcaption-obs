@@ -237,6 +237,16 @@ jobs:
           target: x86_64
           config: ${{ needs.check-event.outputs.config }}
 
+      - name: Test the Filter on OBS's Own Library 🔇
+        timeout-minutes: 15
+        run: |
+          : Test the Filter on OBS's Own Library 🔇
+          # what is captioned while the source is muted or not on air (tests/obs-filter), on the OBS the build installed
+          sudo apt-get install -y --no-install-recommends xvfb xauth
+          cmake -S . -B build_filter_test -G Ninja -DBUILD_TESTS=ON
+          cmake --build build_filter_test --target test-obs-filter
+          ctest --test-dir build_filter_test -R '^obs-filter$' --no-tests=error --output-on-failure
+
       - name: Package Plugin 📀
         uses: ./.github/actions/package-plugin
         with:

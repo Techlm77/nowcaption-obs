@@ -246,11 +246,21 @@ if(BUILD_TESTS)
       src/ui/status-text.cpp
     )
     target_link_libraries(test-obs-filter PRIVATE OBS::libobs nowcaption-core)
-    find_program(XVFB_RUN xvfb-run) # OBS's hotkeys need an X server on Linux: one of the test's own
     if(NOT UNIX OR APPLE)
       add_test(NAME obs-filter COMMAND test-obs-filter)
-    elseif(XVFB_RUN)
-      add_test(NAME obs-filter COMMAND "${XVFB_RUN}" -a $<TARGET_FILE:test-obs-filter>)
+    else()
+      find_program(XVFB_RUN xvfb-run) # OBS's hotkeys need an X server on Linux: one of the test's own
+      if(XVFB_RUN)
+        add_test(NAME obs-filter COMMAND "${XVFB_RUN}" -a $<TARGET_FILE:test-obs-filter>)
+      else()
+        # not left out without a word: this test is what keeps muted speech out of the captions
+        set(_no_xvfb "the obs-filter test needs xvfb-run (Ubuntu: xvfb and xauth; Arch Linux: xorg-server-xvfb)")
+        message(WARNING "${_no_xvfb}: it will fail until that is installed and CMake is run again")
+        add_test(
+          NAME obs-filter
+          COMMAND sh -c "echo \"$1\" >&2; exit 1" sh "${_no_xvfb}"
+        )
+      endif()
     endif()
   endif()
   add_executable(nowcaption-cli tests/tools/nowcaption-cli.cpp)
