@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: the NowCaption filter (src/obs/filter.cpp, as the plugin has it) on a source of OBS's own
 // library, with no OBS window, no plugins, no sound devices and no speech model: what is captioned while the source
-// is muted in each way OBS has, and when the filter is turned off, moved, or swapped behind its back.
+// is silenced in each way OBS has or is not on air, and when the filter is turned off, moved, or swapped behind its
+// back.
 //
 // The "speech" is a level: the source plays 0.1 for the word "one", 0.2 for "two"... and the recogniser here turns
 // levels back into words, a little late, as a speech model does. It also keeps the loudest level it was ever given,
@@ -333,6 +334,12 @@ static void test_ways_to_silence()
 		"mute button", [](Microphone &m) { obs_source_set_muted(m.source, true); },
 		[](Microphone &m) { obs_source_set_muted(m.source, false); });
 	test_silenced(
+		"volume at zero", [](Microphone &m) { obs_source_set_volume(m.source, 0); },
+		[](Microphone &m) { obs_source_set_volume(m.source, 1); });
+	test_silenced( // -80 dB: OBS's mixer puts out silence from there down
+		"volume near zero", [](Microphone &m) { obs_source_set_volume(m.source, 0.0001f); },
+		[](Microphone &m) { obs_source_set_volume(m.source, 0.001f); });
+	test_silenced(
 		"push-to-mute",
 		[](Microphone &m) {
 			obs_source_enable_push_to_mute(m.source, true);
@@ -345,7 +352,7 @@ static void test_ways_to_silence()
 	test_silenced(
 		"filter off", [](Microphone &m) { obs_source_set_enabled(m.filter, false); },
 		[](Microphone &m) { obs_source_set_enabled(m.filter, true); });
-	// hidden with the eye in its scene, or only in a scene that is not on air
+	// hidden with the eye in its scene, or only in scenes that are not on air
 	test_silenced(
 		"not in the program", [](Microphone &m) { obs_source_dec_active(m.source); },
 		[](Microphone &m) { obs_source_inc_active(m.source); });
@@ -378,12 +385,12 @@ static void test_push_to_talk()
 	CHECK(loudest < 0.7f);
 }
 
-// A source turned all the way down, or on none of the audio tracks, is not muted: it is captioned, as it was before
-// (docs/CAPTIONS.md says so, and offers it for captions of sound the viewers do not hear).
+// A source turned down low is still put out. One on none of the audio tracks is not muted: it is captioned, as it was
+// before (docs/CAPTIONS.md offers it for captions of sound the viewers do not hear).
 static void test_not_muted()
 {
 	Microphone mic("not muted");
-	obs_source_set_volume(mic.source, 0);
+	obs_source_set_volume(mic.source, 0.001f); // -60 dB
 	mic.say(1);
 	EXPECT(mic, "one");
 	obs_source_set_volume(mic.source, 1);
@@ -392,20 +399,99 @@ static void test_not_muted()
 	EXPECT(mic, "one two");
 }
 
-// Muted in the middle of a word: what came before it is a line of its own, and the word's two halves never meet.
-static void test_cut_in_a_word()
+// A source shown in another canvas than the program's, as vertical-video plugins have: on air wherever OBS takes its
+// sources as active. Not in a preview, a projector or a view of a plugin's own: OBS mixes no sound from those, and they
+// are where a source is before it goes on air.
+static void test_other_canvases()
 {
-	Microphone mic("cut");
+#if LIBOBS_API_VER >= MAKE_SEMANTIC_VERSION(31, 1, 0)
+	loudest = 0;
+	Microphone mic("other canvases");
+	obs_canvas_t *vertical = obs_canvas_create("Vertical", nullptr, PROGRAM);
+	obs_canvas_t *copy = obs_canvas_create("Copy", nullptr, DEVICE);
+	obs_canvas_t *preview = obs_canvas_create("Preview", nullptr, PREVIEW);
+	obs_view_t *view = obs_view_create();
 	std::vector<float> on(PACKET, 0.1f);
 	const float *planes[2] = {on.data(), on.data()};
+
+	obs_canvas_set_channel(vertical, 0, mic.source);
+	for (int i = 0; i < 66; i++) {
+		if (i == 33) // it leaves the program, and is still in the other canvas: nothing is cut
+			obs_source_dec_active(mic.source);
+		mic.play(planes, PACKET);
+	}
+	EXPECT(mic, "one"); // cut in two, it would be "one one"
+	mic.say(2);
+	EXPECT(mic, "one two");
+	obs_canvas_set_channel(vertical, 0, nullptr);
+	mic.say(9);
+	EXPECT(mic, "one two");
+
+	obs_canvas_set_channel(copy, 0, mic.source);
+	mic.say(3);
+	obs_canvas_set_channel(copy, 0, nullptr);
+	mic.say(9);
+	EXPECT(mic, "one two three");
+
+	obs_source_inc_showing(mic.source); // Studio Mode's preview, a projector, the source's own settings
+	mic.say(9);
+	obs_source_dec_showing(mic.source);
+	obs_canvas_set_channel(preview, 0, mic.source);
+	mic.say(9);
+	obs_canvas_set_channel(preview, 0, nullptr);
+	obs_view_set_source(view, 0, mic.source);
+	mic.say(9);
+	obs_view_set_source(view, 0, nullptr);
+	EXPECT(mic, "one two three");
+
+	obs_source_inc_active(mic.source); // back in the program
+	mic.say(4);
+	EXPECT(mic, "one two three four");
+	CHECK(loudest < 0.7f);
+	obs_view_destroy(view);
+	for (obs_canvas_t *c : {vertical, copy, preview}) {
+		obs_canvas_remove(c);
+		obs_canvas_release(c);
+	}
+#endif
+}
+
+// Silenced in the middle of a word: what came before it is a line of its own, and the word's two halves never meet.
+static void test_cut_in_a_word(const char *what, const std::function<void(Microphone &)> &on,
+			       const std::function<void(Microphone &)> &off)
+{
+	int failures = check_failures();
+	Microphone mic(what);
+	std::vector<float> level(PACKET, 0.1f);
+	const float *planes[2] = {level.data(), level.data()};
 	for (int i = 0; i < 33; i++) // 0.33 s: not a whole number of the model's blocks
 		mic.play(planes, PACKET);
-	obs_source_set_muted(mic.source, true);
+	on(mic);
 	mic.play(planes, PACKET);
-	obs_source_set_muted(mic.source, false);
+	off(mic);
 	for (int i = 0; i < 33; i++)
 		mic.play(planes, PACKET);
 	EXPECT(mic, "one one"); // the same level on and on would be one word
+	printf("cut, %s: %s\n", what, check_failures() == failures ? "ok" : "FAILED");
+}
+
+static void test_cuts()
+{
+	test_cut_in_a_word(
+		"mute button", [](Microphone &m) { obs_source_set_muted(m.source, true); },
+		[](Microphone &m) { obs_source_set_muted(m.source, false); });
+	test_cut_in_a_word(
+		"volume at zero", [](Microphone &m) { obs_source_set_volume(m.source, 0); },
+		[](Microphone &m) { obs_source_set_volume(m.source, 1); });
+	test_cut_in_a_word(
+		"not in the program", [](Microphone &m) { obs_source_dec_active(m.source); },
+		[](Microphone &m) { obs_source_inc_active(m.source); });
+	test_cut_in_a_word(
+		"filter off", [](Microphone &m) { obs_source_set_enabled(m.filter, false); },
+		[](Microphone &m) { obs_source_set_enabled(m.filter, true); });
+	test_cut_in_a_word(
+		"filter taken off", [](Microphone &m) { obs_source_filter_remove(m.source, m.filter); },
+		[](Microphone &m) { obs_source_filter_add(m.source, m.filter); });
 }
 
 // A filter after NowCaption's that holds sound back, as OBS's noise suppression does: a packet waits for the next.
@@ -663,7 +749,8 @@ int main(int argc, char **argv)
 		test_ways_to_silence();
 		test_push_to_talk();
 		test_not_muted();
-		test_cut_in_a_word();
+		test_other_canvases();
+		test_cuts();
 		test_filter_after();
 		test_moved_filter();
 		test_undone_filters();

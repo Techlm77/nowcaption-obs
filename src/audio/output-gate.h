@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // NowCaption for OBS: only the sound OBS puts out is captioned. OBS gives a filter its source's sound even while
-// the source is muted, push-to-talk is not pressed or the source is off, and decides about each packet only after
-// the filters have had it. So a packet waits here until OBS has decided: then it goes on to the InputBuffer, or is
-// forgotten. Where OBS stops putting the sound out, the InputBuffer gets a cut, so the caption line ends there and
-// what comes after is heard afresh. No OBS in here: obs/output-tap.h tells it what OBS decided.
+// the source is muted or turned down to nothing, push-to-talk is not pressed or the source is off, and decides about
+// each packet only after the filters have had it. So a packet waits here until OBS has decided: then it goes on to
+// the InputBuffer, or is forgotten. Where OBS stops putting the sound out, the InputBuffer gets a cut, so the caption
+// line ends there and what comes after is heard afresh. No OBS in here: obs/output-tap.h tells it what OBS decided.
 #pragma once
 
 #include "audio/input-buffer.h"
