@@ -4,9 +4,12 @@
 // records for NOWCAPTION_TEST_RECORD_S seconds, takes screenshots of the program output on the way, then writes
 // what the Text source shows to text-source.txt and a `done` file. It is never part of the plugin.
 // NOWCAPTION_TEST_MUTE: the speech silenced for a while: WAY:FROM-TO[,WAY:FROM-TO...], in seconds of the speech. WAY is
-// button (the mute button), push-to-mute (held down), push-to-talk (not pressed), off (the source disabled), hidden
-// (the eye in the scene) or filter (the NowCaption filter off). Everything the Text source showed on the way goes to
-// text-history.txt, a line each time it changed.
+// button (the mute button), volume (turned down to zero), push-to-mute (held down), push-to-talk (not pressed), off
+// (the source disabled), filter (the NowCaption filter off), or not on air: hidden (the eye in the scene), scene (the
+// program goes to the scene Other) or studio (the same in Studio Mode, with the speech's scene in the preview). One way
+// does not silence it: canvas (hidden in the program, but on air in a second, vertical canvas). Everything the Text
+// source showed on the way goes to text-history.txt, a line each time it changed, and when each way began and ended to
+// silenced.txt.
 #include <obs-frontend-api.h>
 #include <obs-module.h>
 
@@ -15,6 +18,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <functional>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -105,10 +109,78 @@ void press(obs_source_t *source, const char *name, bool pressed)
 	obs_hotkey_trigger_routed_callback(find.id, pressed);
 }
 
+void on_ui_thread(std::function<void()> f)
+{
+	obs_queue_task(OBS_TASK_UI, [](void *p) { (*(std::function<void()> *)p)(); }, &f, true);
+}
+
+// The eye beside the speech in the program's scene.
+void show_in_program(bool visible)
+{
+	obs_source_t *scene = obs_get_source_by_name("Scene");
+	obs_sceneitem_set_visible(obs_scene_find_source(obs_scene_from_source(scene), "Speech"), visible);
+	obs_source_release(scene);
+}
+
+void put_on_air(const char *name)
+{
+	obs_source_t *scene = obs_get_source_by_name(name);
+	obs_frontend_set_current_scene(scene);
+	obs_source_release(scene);
+}
+
+#if LIBOBS_API_VER >= MAKE_SEMANTIC_VERSION(31, 1, 0)
+// The speech in a scene of a second canvas: Aitum Vertical's own, if run.sh loaded that plugin (FIRST_PLUGIN), or one
+// made and mixed the way it does.
+void second_canvas(obs_source_t *speech, bool on)
+{
+	static obs_canvas_t *canvas = nullptr;
+	static obs_scene_t *scene = nullptr;
+	static bool ours = false;
+	if (on) {
+		canvas = obs_get_canvas_by_name("Aitum Vertical");
+		ours = !canvas;
+		if (ours) {
+			struct obs_video_info video = {};
+			obs_get_video_info(&video);
+			video.base_width = video.output_width = 720;
+			video.base_height = video.output_height = 1280;
+			on_ui_thread([&] { canvas = obs_frontend_add_canvas("Vertical", &video, PROGRAM); });
+			scene = obs_canvas_scene_create(canvas, "Vertical scene");
+		} else {
+			obs_canvas_enum_scenes(
+				canvas,
+				[](void *found, obs_source_t *source) {
+					*(obs_scene_t **)found = obs_scene_get_ref(obs_scene_from_source(source));
+					return false;
+				},
+				&scene);
+		}
+		obs_scene_add(scene, speech);
+		if (ours)
+			obs_canvas_set_channel(canvas, 0, obs_scene_get_source(scene));
+		blog(LOG_INFO, "[nowcaption-test] the speech is in the canvas %s", obs_canvas_get_name(canvas));
+	} else if (canvas) {
+		obs_sceneitem_remove(obs_scene_find_source(scene, obs_source_get_name(speech)));
+		if (ours) {
+			obs_canvas_set_channel(canvas, 0, nullptr);
+			obs_canvas_scene_remove(scene);
+			on_ui_thread([&] { obs_frontend_remove_canvas(canvas); });
+		}
+		obs_scene_release(scene);
+		obs_canvas_release(canvas);
+		canvas = nullptr;
+		scene = nullptr;
+	}
+}
+#endif
+
 void silence(obs_source_t *speech, const std::string &way, bool on)
 {
 	if (way == "button") {
 		obs_source_set_muted(speech, on);
+	} else if (way == "volume") {
+		obs_source_set_volume(speech, on ? 0.0f : 1.0f);
 	} else if (way == "push-to-mute") {
 		obs_source_enable_push_to_mute(speech, true);
 		press(speech, "libobs.push-to-mute", on);
@@ -117,25 +189,43 @@ void silence(obs_source_t *speech, const std::string &way, bool on)
 	} else if (way == "off") {
 		obs_source_set_enabled(speech, !on);
 	} else if (way == "hidden") {
-		obs_source_t *scene = obs_get_source_by_name("Scene");
-		obs_sceneitem_t *item = obs_scene_find_source(obs_scene_from_source(scene), "Speech");
-		obs_sceneitem_set_visible(item, !on);
-		obs_source_release(scene);
+		show_in_program(!on);
+	} else if (way == "scene") {
+		put_on_air(on ? "Other" : "Scene");
+	} else if (way == "studio") {
+		if (on)
+			on_ui_thread([] { obs_frontend_set_preview_program_mode(true); });
+		put_on_air(on ? "Other" : "Scene"); // the scene in the preview stays the speech's
+		if (!on)
+			on_ui_thread([] { obs_frontend_set_preview_program_mode(false); });
+#if LIBOBS_API_VER >= MAKE_SEMANTIC_VERSION(31, 1, 0)
+	} else if (way == "canvas") {
+		// never out of both: a few frames in both at each change
+		if (on)
+			second_canvas(speech, true);
+		else
+			show_in_program(true);
+		std::this_thread::sleep_for(std::chrono::milliseconds(200));
+		if (on)
+			show_in_program(false);
+		else
+			second_canvas(speech, false);
+#endif
 	} else if (way == "filter") {
 		if (obs_source_t *f = obs_source_get_filter_by_name(speech, "NowCaption")) {
 			obs_source_set_enabled(f, !on);
 			obs_source_release(f);
 		}
 	}
-	blog(LOG_INFO, "[nowcaption-test] %s: %s at %.2f s of the speech", way.c_str(), on ? "silenced" : "back",
-	     (double)obs_source_media_get_time(speech) / 1000);
+	blog(LOG_INFO, "[nowcaption-test] %s: %s at %.2f s of the speech (on air: %s)", way.c_str(), on ? "on" : "back",
+	     (double)obs_source_media_get_time(speech) / 1000, obs_source_active(speech) ? "yes" : "no");
 }
 
 void run_mutes(const char *plan)
 {
 	struct Span {
 		std::string way;
-		double from, to;
+		double from, to, began = 0;
 		bool on = false;
 	};
 	std::vector<Span> spans;
@@ -148,15 +238,24 @@ void run_mutes(const char *plan)
 			spans.push_back(s);
 	}
 	obs_source_t *speech = obs_get_source_by_name("Speech");
-	std::string history, last;
+	std::string history, last, silenced;
 	while (speech && !quit) {
 		double t = (double)obs_source_media_get_time(speech) / 1000;
 		for (Span &s : spans) {
 			bool on = t >= s.from && t < s.to;
-			if (on != s.on) {
-				s.on = on;
-				silence(speech, s.way, on);
+			if (on == s.on)
+				continue;
+			s.on = on;
+			silence(speech, s.way, on);
+			double now = (double)obs_source_media_get_time(speech) / 1000;
+			if (on) {
+				s.began = now;
+				continue;
 			}
+			char line[80];
+			snprintf(line, sizeof(line), "%s %.2f %.2f\n", s.way.c_str(), s.began, now);
+			silenced += line;
+			write("silenced.txt", silenced);
 		}
 		std::string text = shown_text();
 		if (text != last) {

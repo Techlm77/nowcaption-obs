@@ -19,7 +19,8 @@
 # LD_LIBRARY_PATH, OTHER_FILTER=file.json puts that plugin's filter on the speech too (scene.py), and
 # OUT_DIR/loaded-libraries.txt lists the ONNX Runtime and sherpa-onnx files OBS has mapped. TEXT_FONT=face: the Text
 # source's font; WORD_FIXES, PROFANITY: the filter's word fixes and profanity filter (scene.py).
-# MUTE=WAY:FROM-TO,...: the speech muted, held silent or hidden for a while (test-driver.cpp lists the ways);
+# MUTE=WAY:FROM-TO,...: the speech muted, turned down, held silent or not on air for a while, or on air in a second
+# canvas only, where it is still captioned (test-driver.cpp lists the ways);
 # MUTED_REFS=file.json: what is said then, in the form of REFS.json, which holds the rest: check.py fails if any of it
 # was captioned.
 set -eu

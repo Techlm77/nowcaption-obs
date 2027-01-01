@@ -8,16 +8,18 @@ filter on it writing into a Text (FreeType 2) source, and a NowCaption Captions 
 OTHER_FILTER.json: another plugin's audio filter ({"id": ..., "settings": ...}) put on the speech before NowCaption's,
 so both work on the same sound (tests/obs-clash). $TEXT_FONT: the Text source's font (default Sans Serif, on Windows
 Arial), such as one with the language's letters. $WORD_FIXES and $PROFANITY: the filter's word fixes (one a line)
-and profanity filter ("mask", "hide", "remove"). $MUTE: run.sh's; when it hides the speech, the Media Source plays on
-while it is hidden, as a microphone does.
+and profanity filter ("mask", "hide", "remove"). $MUTE: run.sh's; with it, the Media Source plays on while it is not
+on air, as a microphone does.
 
-A grey background is behind them, so the caption source's dark box shows in screenshots.
+A grey background is behind them, so the caption source's dark box shows in screenshots. A second scene, Other, has the
+background only.
 """
 import json
 import os
 import sys
 
 SPEECH, TEXT, CAPTIONS, SCENE, FILTER, BACKGROUND = (f'00000000-0000-4000-8000-00000000000{i}' for i in range(1, 7))
+OTHER = '00000000-0000-4000-8000-000000000008'
 
 
 def item(name, uuid, n, x, y):
@@ -42,7 +44,7 @@ def scene(wav, language='en', text='ft2', other_filter=None, text_font=None):
                                'profanity': os.environ.get('PROFANITY', 'off')}, 'enabled': True}
     collection = {
         'name': 'Test', 'current_scene': 'Scene', 'current_program_scene': 'Scene',
-        'scene_order': [{'name': 'Scene'}], 'groups': [], 'quick_transitions': [], 'transitions': [],
+        'scene_order': [{'name': 'Scene'}, {'name': 'Other'}], 'groups': [], 'quick_transitions': [], 'transitions': [],
         'saved_projectors': [], 'current_transition': 'Fade', 'transition_duration': 300,
         'preview_locked': False, 'scaling_enabled': False, 'modules': {},
         'sources': [
@@ -51,10 +53,12 @@ def scene(wav, language='en', text='ft2', other_filter=None, text_font=None):
                 item('Speech', SPEECH, 1, 0, 0),
                 item('Captions Text', TEXT, 2, 40, 40),
                 item('NowCaption Captions', CAPTIONS, 3, 40, 480)]}),
+            source('Other', OTHER, 'scene', {'id_counter': 1, 'custom_size': False, 'items': [
+                item('Background', BACKGROUND, 1, 0, 0)]}),
             source('Background', BACKGROUND, 'color_source', {'color': 0xFF707070, 'width': 1280, 'height': 720},
                    versioned_id='color_source_v3'),
             source('Speech', SPEECH, 'ffmpeg_source', {'local_file': wav, 'is_local_file': True, 'looping': False,
-                                                         'restart_on_activate': 'hidden' not in os.environ.get('MUTE', ''),
+                                                         'restart_on_activate': not os.environ.get('MUTE'),
                                                          'close_when_inactive': False},
                    filters=([{'name': 'Other plugin', 'uuid': '00000000-0000-4000-8000-000000000007', 'enabled': True,
                               'versioned_id': other_filter['id'], **other_filter}] if other_filter else []) + [nowcaption]),

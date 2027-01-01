@@ -6,8 +6,10 @@ recording and screenshots exist. Prints a summary; exits non-zero if something i
 
     python3 -I check.py OUT_DIR REFS.json [LANGUAGE [MUTED_REFS.json]]
 Chinese and Japanese are scored by characters (Japanese as its pack's results count them: tools/japanese_text.py).
-MUTED_REFS.json: what was said while the source was muted (run.sh's MUTE): words only said then must be in neither the
-subtitle file nor anything the Text source showed.
+MUTED_REFS.json: what was said while the source was silenced (run.sh's MUTE): words only said then must be in neither
+the subtitle file nor anything the Text source showed. Short words are left out, and words that begin one said aloud
+("along" on its way to "alongside"): the model mishears the one and shows the other. So the Text source must also not
+change at all while the source is silenced, once its last words are out; and must while it is on air in another canvas.
 """
 import json
 import re
@@ -18,6 +20,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
 from japanese_text import units as japanese_units  # noqa: E402
 
+
+LAST_WORDS = 1.0  # seconds after the source is silenced in which what was said before it may still come
 
 CJK = re.compile('[぀-ヿ㐀-䶿一-鿿豈-﫿]')
 
@@ -80,12 +84,23 @@ def main():
         check(wer < 25, 'the subtitles have the speech\'s words')
     if len(sys.argv) > 4:
         muted = json.loads(Path(sys.argv[4]).read_text())
-        secret = {w for w in words(' '.join(muted)) if len(w) > 3} - set(words(' '.join(refs)))
+        aloud = set(words(' '.join(refs)))
+        secret = {w for w in words(' '.join(muted)) if len(w) > 4 and not any(a.startswith(w) for a in aloud)}
         history = (out / 'text-history.txt').read_text() if (out / 'text-history.txt').exists() else ''
         for where, shown in (('the subtitle file', '\n'.join(s.read_text() for s in srts)), ('the Text source', history)):
             found = sorted(secret & set(words(shown)))
             check(bool(shown) and not found, f'nothing said while muted is in {where}: {len(found)} of its {len(secret)} '
                   f'words {" ".join(found)}')
+        changes = [float(line.split(' ', 1)[0]) for line in history.splitlines()]
+        spans = (out / 'silenced.txt').read_text().splitlines() if (out / 'silenced.txt').exists() else []
+        check(bool(spans), f'the source was silenced: {len(spans)} times')
+        for span in spans:
+            way, start, end = span.split()
+            n = sum(float(start) + LAST_WORDS < t < float(end) for t in changes)
+            if way == 'canvas':
+                check(n > 0, f'captioned while on air in a second canvas only, {start}-{end} s: {n} changes')
+            else:
+                check(n == 0, f'no new captions while silenced ({way}), {start}-{end} s: {n} changes')
     check((out / 'recording.mkv').exists(), 'the recording')
     shots = sorted(out.glob('Screenshot*.png'))
     check(len(shots) >= 1, f'screenshots of the program output: {len(shots)}')
