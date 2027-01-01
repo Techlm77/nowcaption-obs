@@ -52,6 +52,9 @@ til et andet sprog i realtid, efterhånden som de vises.
 
 - **Din lyd bliver på din computer.** Tale genkendes på din egen computer, offline. Lyd bliver aldrig uploadet,
   optaget af pluginnet eller sendt nogen steder hen.
+- **Kun det, dit publikum kan høre, bliver tekstet:** intet, mens kildens lyd er slået fra eller skruet ned på nul,
+  mens push-to-talk-tasten ikke er trykket ned, eller mens kilden er slukket eller ikke er med i din stream eller
+  optagelse.
 - **Ingen konto, ingen sporing.** Intet login, ingen analyse, ingen telemetri, ingen nedbrudsrapporter, intet tjek for
   opdateringer.
 - **Kun online, når du klikker.** Pluginnet går kun online, når du trykker på **Download** (engelsk eller et andet

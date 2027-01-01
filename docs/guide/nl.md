@@ -51,6 +51,9 @@ in realtime naar een andere taal, terwijl die verschijnt.
 
 - **Uw geluid blijft op uw computer.** Spraak wordt op uw eigen computer herkend, offline. Audio wordt nooit
   geüpload, door de plug-in opgenomen of ergens naartoe gestuurd.
+- **Alleen wat uw publiek kan horen, wordt ondertiteld:** niets zolang de bron gedempt is of het volume op nul staat,
+  zolang de push-to-talk-toets niet is ingedrukt, of zolang de bron uit staat of geen deel uitmaakt van uw stream of
+  opname.
 - **Geen account, geen tracking.** Geen aanmelding, geen analytics, geen telemetrie, geen crashrapporten, geen
   controles op updates.
 - **Alleen online als u klikt.** De plug-in gaat alleen online wanneer u op **… downloaden** drukt (voor Engels of een

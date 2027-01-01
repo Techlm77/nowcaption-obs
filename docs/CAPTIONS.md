@@ -46,20 +46,30 @@ The captions shown in the video keep every letter.
 
 ## Muted sources
 
-NowCaption follows what OBS does with the source. Nothing is captioned, on screen, in the stream or in the subtitle
-file, while:
+Only what your audience can hear is captioned: nothing while the source is muted, turned down to zero, push-to-talk is
+not pressed, the source is off, or it is not on air. That goes for the captions on screen, in the stream and in the
+subtitle file.
 
-- the source is muted in the Audio Mixer, or with a hotkey
-- push-to-mute is held down
-- push-to-talk is on and its key is not pressed (OBS's delay after you let go still counts as pressed)
-- the source is off: hidden with the eye in its scene, or only in a scene that is not on air
-- the NowCaption filter itself is off
+| Nothing is captioned while | That is |
+|---|---|
+| The source is muted | In the Audio Mixer, with a hotkey, or while push-to-mute is held down |
+| It is turned down to zero | The volume slider is all the way down. OBS puts out no sound at -80 dB or lower |
+| Push-to-talk is not pressed | Only if you turned push-to-talk on. OBS's delay after you let go still counts as pressed |
+| The source is off | It is hidden with the eye in its scene |
+| It is not on air | It is only in scenes that are not shown, or only in Studio Mode's preview. A device you chose in OBS's **Settings → Audio** is always on air |
+| The NowCaption filter is off | With the eye in the source's **Filters** |
 
-Words you said just before you muted still appear, as they were on your stream. What you say after you unmute starts a
-new line.
+Words you said just before you muted still appear. What you say after you unmute starts a new line.
 
-The volume slider is not a mute: a source turned all the way down is still captioned. To caption a source your viewers
-should not hear, leave it unmuted and untick its tracks in OBS's **Advanced Audio Properties**.
+**Vertical video:** a source that is on air only in a second canvas, such as the one of the Aitum Vertical plugin, is
+captioned too.
+
+Some outputs show a source without OBS counting it as on air, and a source that is shown nowhere else is not captioned.
+These are OBS's Virtual Camera when it is set to a scene or source of its own (it carries no sound), and plugins that
+record or send out one source by itself, such as Source Record.
+
+**To caption a source your viewers should not hear,** leave it unmuted with its volume up, and untick its tracks in
+OBS's **Advanced Audio Properties**. Such a source is captioned on purpose, and so is one set to **Monitor Only**.
 
 ## Word fixes and profanity filter
 

@@ -18,7 +18,7 @@ are under `src/`; `data/`, `cmake/`, `tests/` and `CMakeLists.txt` are at the to
 | Punctuation or capitals odd (English) | `engine/captioner-lines.cpp` (`format`, `punctuated`, `grown`) | `replay_record.py` + `nowcaption-cli replay` |
 | Captions stop after two people talk at once | `engine/captioner-watch.cpp` | `test-captioner`, the `overlap-en` replay |
 | Captions lag or come in bursts | `audio/caption-worker.cpp` (blocks, silence), `audio/input-buffer.cpp` (skipped sound warning in the OBS log) | `test-caption-worker` |
-| Captions of what was said while muted, or none when not muted | `obs/output-tap.cpp` (what OBS decides: the muted flag, in the program, the filter on), `audio/output-gate.cpp`; a filter after NowCaption's that gives no sound on | `test-obs-filter`, `test-output-gate`, `obs-headless/run.sh` with `MUTE` |
+| Captions of what was said while muted, or none when not muted | `obs/output-tap.cpp` (what OBS decides: the muted flag, the volume, on air or not, the filter on), `audio/output-gate.cpp`; a filter after NowCaption's that gives no sound on | `test-obs-filter`, `test-output-gate`, `obs-headless/run.sh` with `MUTE` |
 | Last words never appear when a video ends | `audio/caption-worker.cpp` (silence fed after `QUIET_AFTER_S`) | `test-caption-worker` |
 
 ## How captions look

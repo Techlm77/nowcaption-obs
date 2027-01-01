@@ -52,6 +52,9 @@ język w miarę ich pojawiania się, w czasie rzeczywistym.
 
 - **Twój dźwięk zostaje na twoim komputerze.** Mowa jest rozpoznawana na twoim własnym komputerze, offline. Dźwięk
   nigdy nie jest przesyłany do internetu, nagrywany przez wtyczkę ani nigdzie wysyłany.
+- **Napisy powstają tylko z tego, co mogą usłyszeć twoi widzowie:** nie ma ich, gdy źródło jest wyciszone lub ściszone
+  do zera, gdy klawisz „naciśnij, aby mówić” nie jest wciśnięty ani gdy źródło jest wyłączone lub nie jest częścią
+  twojego streamu albo nagrania.
 - **Bez konta, bez śledzenia.** Bez logowania, bez analityki, bez telemetrii, bez raportów o awariach, bez sprawdzania
   aktualizacji.
 - **Online tylko po kliknięciu.** Wtyczka łączy się z siecią tylko wtedy, gdy naciśniesz **Pobierz** (angielski lub

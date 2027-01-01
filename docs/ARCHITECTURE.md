@@ -62,7 +62,7 @@ flowchart TB
 ```
 
 1. **Filter** (`obs/filter.cpp`): copies each audio packet as mono on OBS's audio thread and returns straight away. OBS
-   decides only after its filters whether it puts a packet out (mute, push-to-talk and so on), so the copy waits in the
+   decides only after its filters whether it puts a packet out (mute, volume, push-to-talk and so on), so the copy waits in the
    `OutputGate` until `obs/output-tap` hears the decision, moments later on the same thread. A packet that is not put
    out is forgotten, and the sound is cut there: the caption line ends, and a new stream hears what comes next.
 2. **Worker** (`audio/`): buffers the audio, resamples it to 16 kHz in 40 ms blocks (feeding silence in real time when
@@ -196,7 +196,7 @@ FreeType 2, which shapes nothing.
 |---|---|
 | `plugin-main.cpp` | Module load/unload, registration, the languages folder. |
 | `filter.cpp` | The audio filter: joins OutputGate, InputBuffer, CaptionWorker and the outputs. |
-| `output-tap.*` | Whether OBS puts out the sound of the filter's source: an audio capture callback on it (OBS's own muted flag), and whether it is in the program. |
+| `output-tap.*` | Whether OBS puts out the sound of the filter's source: an audio capture callback on it (OBS's own muted flag), its volume, and whether it is on air (active in the program or another canvas). |
 | `source.cpp` | The caption source: reads its feed each frame, draws, uploads the texture. |
 
 ### Data, build and third-party files

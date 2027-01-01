@@ -53,6 +53,9 @@ traducirá los subtítulos a otro idioma a medida que aparezcan, en tiempo real.
 
 - **Su sonido se queda en su ordenador.** La voz se reconoce en su propio ordenador, sin conexión. El audio nunca se
   sube a internet, ni lo graba el plugin, ni se envía a ningún sitio.
+- **Solo se subtitula lo que su público puede oír:** nada mientras la fuente esté silenciada o con el volumen a cero,
+  mientras no se pulse la tecla de pulsar para hablar, o mientras la fuente esté desactivada o no forme parte de su
+  directo o su grabación.
 - **Sin cuenta, sin rastreo.** Sin inicio de sesión, sin analíticas, sin telemetría, sin informes de fallos, sin
   comprobación de actualizaciones.
 - **En línea solo cuando hace clic.** El plugin solo se conecta a internet cuando pulsa **Descargar** (el inglés u

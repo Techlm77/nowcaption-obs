@@ -34,10 +34,11 @@ time.
 
 | Test | Covers |
 |---|---|
-| `tests/obs-filter/test-obs-filter.cpp` | `obs/filter.cpp`, `obs/output-tap` and `audio/` on a source of the real libobs, with a made-up speech model: nothing captioned while the source is muted, push-to-mute is held, push-to-talk is not pressed, the source is off or not in the program, or the filter is off; the filter moved to another source, or swapped by OBS's undo |
+| `tests/obs-filter/test-obs-filter.cpp` | `obs/filter.cpp`, `obs/output-tap` and `audio/` on a source of the real libobs, with a made-up speech model: nothing captioned while the source is muted or turned down to zero, push-to-mute is held, push-to-talk is not pressed, the source is off or not on air, or the filter is off; captioned while it is on air in another canvas only, not in a preview or a view; the line ends where it was silenced; the filter moved to another source, or swapped by OBS's undo |
 
-`ctest` runs it as `obs-filter` when the plugin is built too (`BUILD_PLUGIN`, on by default). It needs no OBS window and
-no sound devices. On Linux it needs `xvfb-run`, for OBS's hotkeys.
+`ctest` runs it as `obs-filter` when the plugin is built too (`BUILD_PLUGIN`, on by default), and so does CI's Ubuntu
+build, with the OBS the plugin is built against (31.1.1). It needs no OBS window and no sound devices. On Linux it needs
+`xvfb-run`, for OBS's hotkeys: without it CMake warns, and the test fails instead of being left out.
 
 `test-obs-filter speech SPEECH.wav MODELS_DIR OUT.txt` runs the filter with the real English model on a recording and
 writes down every block of sound the model was given, so two builds of the plugin can be compared byte for byte.
@@ -72,7 +73,7 @@ python3 tests/tools/check_locales.py
 
 | Test | Covers |
 |---|---|
-| `tests/obs-headless/run.sh` | The plugin in a real, sealed-off OBS: captions into a Text source, the caption source, a recording with its .srt; with `MUTE` and `MUTED_REFS`, the speech muted in every way OBS has |
+| `tests/obs-headless/run.sh` | The plugin in a real, sealed-off OBS: captions into a Text source, the caption source, a recording with its .srt; with `MUTE` and `MUTED_REFS`, the speech silenced in every way OBS has, not on air, or on air in a second canvas only (its own, or Aitum Vertical's with `FIRST_PLUGIN`) |
 | `tests/obs-windows/` (`stage.py`, `obsws.py`, `tour.py`) | The CI's Windows package in OBS on Windows (a test VM): config, an obs-websocket client over an SSH tunnel, every language in turn on screen |
 | `tests/obs-clash/run-linux.sh` (+ `fetch-localvocal-linux.sh`) | Another plugin with its own ONNX Runtime (LocalVocal's official build) loaded first in the sealed OBS, both filters on the same speech: both work, only LocalVocal's ONNX Runtime is mapped |
 | `tests/obs-smoke/smoke.py` + `.github/workflows/obs-smoke.yaml` | After every CI build: the packages in the official OBS 33.0.3 on macOS (Apple, Intel), Windows (also beside LocalVocal) and Ubuntu 26.04, recording `tests/data/speech-en.flac`: log line, captions, the .srt's word error rate |

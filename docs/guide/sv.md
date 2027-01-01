@@ -51,6 +51,9 @@ till ett annat språk i takt med att den visas, i realtid.
 
 - **Ditt ljud stannar på din dator.** Talet känns igen på din egen dator, offline. Ljudet laddas aldrig upp, spelas
   aldrig in av pluginet och skickas aldrig någonstans.
+- **Bara det som din publik kan höra textas:** ingenting medan källans ljud är avstängt eller neddraget till noll,
+  medan push-to-talk-tangenten inte hålls ned, eller medan källan är avslagen eller inte är med i din stream eller
+  inspelning.
 - **Inget konto, ingen spårning.** Ingen inloggning, ingen analys, ingen telemetri, inga kraschrapporter, inga
   uppdateringskontroller.
 - **Online bara när du klickar.** Pluginet går ut på nätet bara när du trycker på **Ladda ned** (engelska eller ett

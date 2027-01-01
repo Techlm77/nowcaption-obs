@@ -51,6 +51,8 @@ jazyka hneď, ako sa objavia, v reálnom čase.
 
 - **Váš zvuk zostáva vo vašom počítači.** Reč sa rozpoznáva priamo vo vašom počítači, offline. Zvuk sa nikdy
   nenahráva na internet, plugin ho nezaznamenáva ani ho nikam neposiela.
+- **Titulkuje sa iba to, čo môže počuť vaše publikum:** nič, keď je zdroj stlmený alebo stiahnutý na nulu, keď nie je
+  stlačený kláves push-to-talk, keď je zdroj vypnutý alebo keď nie je súčasťou vášho streamu ani nahrávky.
 - **Žiadny účet, žiadne sledovanie.** Žiadne prihlasovanie, žiadna analytika, žiadna telemetria, žiadne hlásenia o
   pádoch, žiadne kontroly aktualizácií.
 - **Online iba po kliknutí.** Plugin sa pripojí na internet iba vtedy, keď stlačíte **Stiahnuť** (angličtinu alebo

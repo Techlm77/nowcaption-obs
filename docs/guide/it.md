@@ -54,6 +54,9 @@ tradurrà i sottotitoli in un'altra lingua mentre compaiono, in tempo reale.
 
 - **Il tuo audio resta sul tuo computer.** Il parlato viene riconosciuto sul tuo computer, offline. L'audio non viene
   mai caricato online, registrato dal plugin o inviato da nessuna parte.
+- **Viene sottotitolato solo ciò che il tuo pubblico può sentire:** niente mentre la fonte è silenziata o ha il volume
+  a zero, mentre il tasto push-to-talk non è premuto o mentre la fonte è disattivata o non fa parte della tua diretta
+  o registrazione.
 - **Nessun account, nessun tracciamento.** Nessun accesso, nessuna analisi statistica, nessuna telemetria, nessun
   rapporto sugli arresti anomali, nessun controllo degli aggiornamenti.
 - **Online solo quando fai clic.** Il plugin va online solo quando premi **Scarica** (l'inglese o un'altra lingua) o

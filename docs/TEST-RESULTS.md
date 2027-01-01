@@ -1,4 +1,4 @@
-# Test results (versions 0.1.0 to 0.1.15)
+# Test results (versions 0.1.0 to 0.1.16)
 
 How the plugin was checked before its releases, and how to run each check again. Persian, new in 0.1.1, has
 [its own section](#persian-written-right-to-left-011), as do word fixes, the profanity filter and the font fix of
@@ -6,9 +6,8 @@ How the plugin was checked before its releases, and how to run each check again.
 ([below](#japanese-013)), with its spacing and line breaks of 0.1.4 ([below](#japanese-spacing-and-line-breaks-014)).
 Later languages have their own sections too: [Turkish](#turkish-018), [Hindi's script](#hindis-script-0110),
 [Arabic](#arabic-written-right-to-left-0111), [Indonesian](#indonesian-0112), [Bulgarian](#bulgarian-0113),
-[Lithuanian](#lithuanian-0114) and [Vietnamese](#vietnamese-0115). Muted sources, fixed after 0.1.15, are
-[before the last section](#muted-sources-after-0115). What is still untested is under
-[Not checked yet](#not-checked-yet).
+[Lithuanian](#lithuanian-0114) and [Vietnamese](#vietnamese-0115). Muted sources, fixed in 0.1.16, are
+[before the last section](#muted-sources-0116). What is still untested is under [Not checked yet](#not-checked-yet).
 
 ## The engine against the desktop app
 
@@ -712,25 +711,40 @@ end-of-caption code goes out a second time in a message of its own, which shows 
 and refused a redirect to plain http, a cut-off, a damaged and a missing download. OBS in Vietnamese (`vi-VN`)
 starts captions in Vietnamese (`test-catalogue`). Vietnamese has no profanity list yet.
 
-## Muted sources (after 0.1.15)
+## Muted sources (0.1.16)
 
 Up to 0.1.15, what was said while the source was muted was captioned: OBS gives a filter its source's sound before it
-decides whether to put it out. Checked on Linux, 1 January 2027, with OBS Studio 33.0.3, the version before the fix and
-the one with it side by side:
+decides whether to put it out. Since 0.1.16 only what OBS puts out is captioned, so nothing is while the source is
+muted, turned down to zero or not on air. Checked on Linux, 1 January 2027, with OBS Studio 33.0.3, 0.1.15 and 0.1.16
+side by side:
 
-| Check | Before | With the fix |
+| Check | 0.1.15 | 0.1.16 |
 |---|---|---|
-| `test-obs-filter`: the filter on a source of OBS's own library, silenced in every way (mute button, push-to-mute, push-to-talk with its delay, source off, filter off, not in the program), moved, and swapped by OBS's undo | 30 of 58 checks fail | 58 of 58 pass |
-| The same under the address and thread sanitizers | | no errors |
-| `obs-headless/run.sh` with `MUTE`: 13 FLEURS sentences in OBS, 6 of them while the source was silenced, each in a different way | 45 of the 70 words only said then are in the subtitle file, and in the Text source | 0 of 70, in either; the other 7 sentences: word error rate 9.8% |
+| `test-obs-filter`: the filter on a source of OBS's own library, silenced in every way (mute button, volume at zero, push-to-mute, push-to-talk with its delay, source off, filter off, not on air), on air in another canvas only, moved, and swapped by OBS's undo | 47 of 79 checks fail | 79 of 79 pass, and on OBS 31.1.1 too |
+| The same under the address and thread sanitizers | | no errors in NowCaption's code (see below) |
+| `obs-headless/run.sh` with `MUTE`: 22 FLEURS sentences in OBS, 9 of them while the source was silenced, each in a different way | 60 of the 85 words only said then are in the subtitle file, and in the Text source | 0 of 85, in either, and the captions never change while it is silenced; the other 13 sentences: word error rate 13.5% |
+| The same run, two of those 13 sentences with the speech on air only in a second, vertical canvas | captioned | captioned |
+| The same with the Aitum Vertical plugin (1.6.9) and the speech only in its canvas | | captioned |
 | `obs-headless/run.sh`, never muted (`tests/data/speech-en.flac`) | word error rate 7.0% | the same captions, word for word |
 | `test-obs-filter speech`: 195 s of speech, never muted, through the filter with the real English model | | the model is given the same 4,299 blocks of sound, byte for byte, and gives the same text |
 | `nowcaption-cli run` on 382 clips (92 minutes: English, two voices at once, Chinese, Japanese) | | every caption update and line the same |
 
-While the source is hidden, the recording itself is silent, as it is while it is muted. To run it again:
+The nine ways: the mute button, the volume at zero, push-to-mute, push-to-talk, the source off, the source hidden, the
+program on another scene, the same in Studio Mode with the source's scene in the preview, and the filter off. In the
+first eight the recording itself is silent, to the last sample; with only the filter off it is not, and neither is it
+with the speech in the second canvas, whose sound OBS mixes in.
+
+The thread sanitizer does report OBS's own library: how it frees a source that is being destroyed. It is a false alarm.
+The library's reference counts are kept in a way the sanitizer cannot see, and it reports a filter with none of
+NowCaption's code in it just the same.
+
+A source that is only in a view OBS gives no account of (its Virtual Camera set to a scene or source of its own, or a
+plugin's own view, as Source Record has) does not count as on air, and OBS mixes no sound from it. It is not captioned.
+
+To run it again:
 
 ```sh
-MUTE=button:9-16,hidden:24-29 MUTED_REFS=muted.json \
+MUTE=button:9-16,volume:24-29 MUTED_REFS=muted.json \
     tests/obs-headless/run.sh build/rundir/RelWithDebInfo SPEECH.wav REFS.json MODELS_DIR OUT_DIR SECONDS
 ```
 

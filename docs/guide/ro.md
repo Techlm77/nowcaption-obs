@@ -55,6 +55,9 @@ subtitrările în altă limbă pe măsură ce apar, în timp real.
 
 - **Sunetul rămâne pe computerul dumneavoastră.** Vorbirea este recunoscută pe propriul computer, offline. Sunetul nu
   este niciodată încărcat pe internet, înregistrat de plugin sau trimis nicăieri.
+- **Se subtitrează doar ce poate auzi publicul dumneavoastră:** nimic cât timp sursa este pe mut sau are volumul la
+  zero, cât timp tasta push-to-talk nu este apăsată sau cât timp sursa este oprită ori nu face parte din streamul sau
+  înregistrarea dumneavoastră.
 - **Fără cont, fără urmărire.** Fără autentificare, fără statistici de utilizare, fără telemetrie, fără rapoarte de
   blocare, fără verificări de actualizări.
 - **Online doar când apăsați.** Pluginul se conectează la internet doar când apăsați **Descărcați** (engleza sau altă
