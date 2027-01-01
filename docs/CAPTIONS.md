@@ -1,7 +1,7 @@
 # Captions and downloads in detail
 
-More about what the [README](../README.md) describes in brief: styling, Text sources, captions inside the stream, word
-fixes, and how languages are downloaded.
+More about what the [README](../README.md) describes in brief: styling, Text sources, captions inside the stream, muted
+sources, word fixes, and how languages are downloaded.
 
 ## Styling the captions
 
@@ -43,6 +43,23 @@ player (CC). Those captions cannot carry every letter:
 - Vietnamese is sent without its marks (mỗi người as moi nguoi), the way it is often typed.
 
 The captions shown in the video keep every letter.
+
+## Muted sources
+
+NowCaption follows what OBS does with the source. Nothing is captioned, on screen, in the stream or in the subtitle
+file, while:
+
+- the source is muted in the Audio Mixer, or with a hotkey
+- push-to-mute is held down
+- push-to-talk is on and its key is not pressed (OBS's delay after you let go still counts as pressed)
+- the source is off: hidden with the eye in its scene, or only in a scene that is not on air
+- the NowCaption filter itself is off
+
+Words you said just before you muted still appear, as they were on your stream. What you say after you unmute starts a
+new line.
+
+The volume slider is not a mute: a source turned all the way down is still captioned. To caption a source your viewers
+should not hear, leave it unmuted and untick its tracks in OBS's **Advanced Audio Properties**.
 
 ## Word fixes and profanity filter
 

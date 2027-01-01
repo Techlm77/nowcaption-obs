@@ -4,8 +4,10 @@
 subtitle file beside the recording has the speech's words (word error rate against the references), the
 recording and screenshots exist. Prints a summary; exits non-zero if something is missing.
 
-    python3 -I check.py OUT_DIR REFS.json [LANGUAGE]
+    python3 -I check.py OUT_DIR REFS.json [LANGUAGE [MUTED_REFS.json]]
 Chinese and Japanese are scored by characters (Japanese as its pack's results count them: tools/japanese_text.py).
+MUTED_REFS.json: what was said while the source was muted (run.sh's MUTE): words only said then must be in neither the
+subtitle file nor anything the Text source showed.
 """
 import json
 import re
@@ -76,6 +78,14 @@ def main():
         unit = 'character' if language in ('zh', 'ja') else 'word'
         print(f'     {len(cues)} cues; {unit} error rate against the references {wer:.1f}% ({len(ref)} {unit}s)')
         check(wer < 25, 'the subtitles have the speech\'s words')
+    if len(sys.argv) > 4:
+        muted = json.loads(Path(sys.argv[4]).read_text())
+        secret = {w for w in words(' '.join(muted)) if len(w) > 3} - set(words(' '.join(refs)))
+        history = (out / 'text-history.txt').read_text() if (out / 'text-history.txt').exists() else ''
+        for where, shown in (('the subtitle file', '\n'.join(s.read_text() for s in srts)), ('the Text source', history)):
+            found = sorted(secret & set(words(shown)))
+            check(bool(shown) and not found, f'nothing said while muted is in {where}: {len(found)} of its {len(secret)} '
+                  f'words {" ".join(found)}')
     check((out / 'recording.mkv').exists(), 'the recording')
     shots = sorted(out.glob('Screenshot*.png'))
     check(len(shots) >= 1, f'screenshots of the program output: {len(shots)}')

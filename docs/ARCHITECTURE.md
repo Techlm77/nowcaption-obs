@@ -24,6 +24,7 @@ program.
 %%{init: {"flowchart": {"wrappingWidth": 280, "nodeSpacing": 28, "rankSpacing": 42}, "themeVariables": {"fontSize": "15px"}}}%%
 flowchart TB
     filter["<b>NowCaption filter</b><br/>obs/filter.cpp<br/><i>on OBS's audio thread</i>"]
+    gate["<b>OutputGate</b><br/>audio/output-gate.cpp<br/><i>waits for OBS's decision</i>"]
     languages[("<b>Languages</b><br/>packs/languages.cpp")]
 
     subgraph worker["Caption worker thread, one per filter: audio/caption-worker.cpp"]
@@ -33,7 +34,8 @@ flowchart TB
         buffer --> resampler -->|40 ms blocks| captioner
     end
 
-    filter -->|copy, mono| buffer
+    filter -->|copy, mono| gate
+    gate -->|only what OBS puts out| buffer
     languages -.->|models| captioner
 
     captioner -->|caption passage| feed
@@ -51,7 +53,7 @@ flowchart TB
     classDef out fill:#5c0f24,stroke:#d01030,color:#ffffff
     classDef result fill:#2a2a2a,stroke:#d01030,color:#ffffff
     classDef store fill:#2a2a2a,stroke:#7a1a9c,color:#ffffff
-    class filter obs
+    class filter,gate obs
     class buffer,resampler,captioner work
     class feed,text,stream,srt out
     class source,textsrc,cea,file result
@@ -59,7 +61,10 @@ flowchart TB
     style worker fill:transparent,stroke:#a8155e,stroke-dasharray:4 3
 ```
 
-1. **Filter** (`obs/filter.cpp`): copies each audio packet as mono on OBS's audio thread and returns straight away.
+1. **Filter** (`obs/filter.cpp`): copies each audio packet as mono on OBS's audio thread and returns straight away. OBS
+   decides only after its filters whether it puts a packet out (mute, push-to-talk and so on), so the copy waits in the
+   `OutputGate` until `obs/output-tap` hears the decision, moments later on the same thread. A packet that is not put
+   out is forgotten, and the sound is cut there: the caption line ends, and a new stream hears what comes next.
 2. **Worker** (`audio/`): buffers the audio, resamples it to 16 kHz in 40 ms blocks (feeding silence in real time when
    the source stops) and runs the **Captioner** (`engine/`).
 3. **Caption passages** (`on_passage`) go to the outputs: NowCaption's own caption source (through
@@ -126,7 +131,8 @@ In `words.*`:
 
 | File | What it does |
 |---|---|
-| `input-buffer.*` | Sound from OBS's audio thread to the worker: mix-down, at most 10 s waiting. |
+| `output-gate.*` | Only the sound OBS puts out goes on: each packet waits for OBS's decision. |
+| `input-buffer.*` | Sound from OBS's audio thread to the worker: mix-down, at most 10 s waiting, cuts where the source was muted. |
 | `resampler.h`, `resampler-obs.cpp` | To 16 kHz, with OBS's own resampler. |
 | `caption-worker.*` | The filter's thread: models, 40 ms blocks, silence when the source stops, `CaptionSink` callbacks. |
 | `model-source.h` | The interface the worker loads models through. |
@@ -189,7 +195,8 @@ FreeType 2, which shapes nothing.
 | File | What it does |
 |---|---|
 | `plugin-main.cpp` | Module load/unload, registration, the languages folder. |
-| `filter.cpp` | The audio filter: joins InputBuffer, CaptionWorker and the outputs. |
+| `filter.cpp` | The audio filter: joins OutputGate, InputBuffer, CaptionWorker and the outputs. |
+| `output-tap.*` | Whether OBS puts out the sound of the filter's source: an audio capture callback on it (OBS's own muted flag), and whether it is in the program. |
 | `source.cpp` | The caption source: reads its feed each frame, draws, uploads the texture. |
 
 ### Data, build and third-party files

@@ -6,7 +6,8 @@ How the plugin was checked before its releases, and how to run each check again.
 ([below](#japanese-013)), with its spacing and line breaks of 0.1.4 ([below](#japanese-spacing-and-line-breaks-014)).
 Later languages have their own sections too: [Turkish](#turkish-018), [Hindi's script](#hindis-script-0110),
 [Arabic](#arabic-written-right-to-left-0111), [Indonesian](#indonesian-0112), [Bulgarian](#bulgarian-0113),
-[Lithuanian](#lithuanian-0114) and [Vietnamese](#vietnamese-0115). What is still untested is under
+[Lithuanian](#lithuanian-0114) and [Vietnamese](#vietnamese-0115). Muted sources, fixed after 0.1.15, are
+[before the last section](#muted-sources-after-0115). What is still untested is under
 [Not checked yet](#not-checked-yet).
 
 ## The engine against the desktop app
@@ -710,6 +711,30 @@ end-of-caption code goes out a second time in a message of its own, which shows 
 `tests/tools/test-download.sh` installed the real Vietnamese pack (118 MB) from the list that comes with the plugin,
 and refused a redirect to plain http, a cut-off, a damaged and a missing download. OBS in Vietnamese (`vi-VN`)
 starts captions in Vietnamese (`test-catalogue`). Vietnamese has no profanity list yet.
+
+## Muted sources (after 0.1.15)
+
+Up to 0.1.15, what was said while the source was muted was captioned: OBS gives a filter its source's sound before it
+decides whether to put it out. Checked on Linux, 1 January 2027, with OBS Studio 33.0.3, the version before the fix and
+the one with it side by side:
+
+| Check | Before | With the fix |
+|---|---|---|
+| `test-obs-filter`: the filter on a source of OBS's own library, silenced in every way (mute button, push-to-mute, push-to-talk with its delay, source off, filter off, not in the program), moved, and swapped by OBS's undo | 30 of 58 checks fail | 58 of 58 pass |
+| The same under the address and thread sanitizers | | no errors |
+| `obs-headless/run.sh` with `MUTE`: 13 FLEURS sentences in OBS, 6 of them while the source was silenced, each in a different way | 45 of the 70 words only said then are in the subtitle file, and in the Text source | 0 of 70, in either; the other 7 sentences: word error rate 9.8% |
+| `obs-headless/run.sh`, never muted (`tests/data/speech-en.flac`) | word error rate 7.0% | the same captions, word for word |
+| `test-obs-filter speech`: 195 s of speech, never muted, through the filter with the real English model | | the model is given the same 4,299 blocks of sound, byte for byte, and gives the same text |
+| `nowcaption-cli run` on 382 clips (92 minutes: English, two voices at once, Chinese, Japanese) | | every caption update and line the same |
+
+While the source is hidden, the recording itself is silent, as it is while it is muted. To run it again:
+
+```sh
+MUTE=button:9-16,hidden:24-29 MUTED_REFS=muted.json \
+    tests/obs-headless/run.sh build/rundir/RelWithDebInfo SPEECH.wav REFS.json MODELS_DIR OUT_DIR SECONDS
+```
+
+Only Linux was run. Which sound is put out is OBS's own decision, made in the same code on every system.
 
 ## Not checked yet
 

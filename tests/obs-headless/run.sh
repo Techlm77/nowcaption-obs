@@ -19,6 +19,9 @@
 # LD_LIBRARY_PATH, OTHER_FILTER=file.json puts that plugin's filter on the speech too (scene.py), and
 # OUT_DIR/loaded-libraries.txt lists the ONNX Runtime and sherpa-onnx files OBS has mapped. TEXT_FONT=face: the Text
 # source's font; WORD_FIXES, PROFANITY: the filter's word fixes and profanity filter (scene.py).
+# MUTE=WAY:FROM-TO,...: the speech muted, held silent or hidden for a while (test-driver.cpp lists the ways);
+# MUTED_REFS=file.json: what is said then, in the form of REFS.json, which holds the rest: check.py fails if any of it
+# was captioned.
 set -eu
 rundir=$(realpath "$1") wav=$(realpath "$2") refs=$(realpath "$3") models=$(realpath "$4") out=$5 seconds=${6:-40}
 language=${7:-en} pack=${8:-}
@@ -113,6 +116,7 @@ env -i HOME="$T" PATH=/usr/bin:/bin LANG=C.UTF-8 XDG_CONFIG_HOME="$T/config" XDG
     XDG_CACHE_HOME="$T/cache" XDG_RUNTIME_DIR="$T/run" PULSE_SERVER="unix:$T/no-sound-server" \
     LIBGL_ALWAYS_SOFTWARE=1 VK_DRIVER_FILES="$T/none.json" VK_ICD_FILENAMES="$T/none.json" OCL_ICD_VENDORS="$T/run" \
     QT_QPA_PLATFORM=xcb NOWCAPTION_TEST_OUT="$out" NOWCAPTION_TEST_RECORD_S="$seconds" \
+    NOWCAPTION_TEST_MUTE="${MUTE:-}" \
     "${first[@]}" "${libs[@]}" \
     unshare --user --map-root-user --net --mount \
     sh -c 'u=$1 g=$2; shift 2; mount -t tmpfs -o ro none /dev/dri || exit 1
@@ -148,4 +152,4 @@ if [ -n "$rec" ]; then
     ffmpeg -nostdin -loglevel error -y -ss "$(echo "$seconds * 0.7" | bc)" -i "$rec" -frames:v 1 "$out/frame.png" || true
 fi
 rm -rf "$T"
-python3 -I "$here/check.py" "$out" "$refs" "$language"
+python3 -I "$here/check.py" "$out" "$refs" "$language" ${MUTED_REFS:+"$MUTED_REFS"}

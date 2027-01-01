@@ -8,7 +8,8 @@ filter on it writing into a Text (FreeType 2) source, and a NowCaption Captions 
 OTHER_FILTER.json: another plugin's audio filter ({"id": ..., "settings": ...}) put on the speech before NowCaption's,
 so both work on the same sound (tests/obs-clash). $TEXT_FONT: the Text source's font (default Sans Serif, on Windows
 Arial), such as one with the language's letters. $WORD_FIXES and $PROFANITY: the filter's word fixes (one a line)
-and profanity filter ("mask", "hide", "remove").
+and profanity filter ("mask", "hide", "remove"). $MUTE: run.sh's; when it hides the speech, the Media Source plays on
+while it is hidden, as a microphone does.
 
 A grey background is behind them, so the caption source's dark box shows in screenshots.
 """
@@ -53,7 +54,8 @@ def scene(wav, language='en', text='ft2', other_filter=None, text_font=None):
             source('Background', BACKGROUND, 'color_source', {'color': 0xFF707070, 'width': 1280, 'height': 720},
                    versioned_id='color_source_v3'),
             source('Speech', SPEECH, 'ffmpeg_source', {'local_file': wav, 'is_local_file': True, 'looping': False,
-                                                         'restart_on_activate': True, 'close_when_inactive': False},
+                                                         'restart_on_activate': 'hidden' not in os.environ.get('MUTE', ''),
+                                                         'close_when_inactive': False},
                    filters=([{'name': 'Other plugin', 'uuid': '00000000-0000-4000-8000-000000000007', 'enabled': True,
                               'versioned_id': other_filter['id'], **other_filter}] if other_filter else []) + [nowcaption]),
             source('Captions Text', TEXT, 'text_ft2_source', {'text': '', 'font': {'face': text_font or 'Sans Serif', 'size': 40},

@@ -378,6 +378,20 @@ static void test_push_to_talk()
 	CHECK(loudest < 0.7f);
 }
 
+// A source turned all the way down, or on none of the audio tracks, is not muted: it is captioned, as it was before
+// (docs/CAPTIONS.md says so, and offers it for captions of sound the viewers do not hear).
+static void test_not_muted()
+{
+	Microphone mic("not muted");
+	obs_source_set_volume(mic.source, 0);
+	mic.say(1);
+	EXPECT(mic, "one");
+	obs_source_set_volume(mic.source, 1);
+	obs_source_set_audio_mixers(mic.source, 0);
+	mic.say(2);
+	EXPECT(mic, "one two");
+}
+
 // Muted in the middle of a word: what came before it is a line of its own, and the word's two halves never meet.
 static void test_cut_in_a_word()
 {
@@ -648,6 +662,7 @@ int main(int argc, char **argv)
 	} else {
 		test_ways_to_silence();
 		test_push_to_talk();
+		test_not_muted();
 		test_cut_in_a_word();
 		test_filter_after();
 		test_moved_filter();
