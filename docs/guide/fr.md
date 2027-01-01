@@ -56,9 +56,9 @@ traduira les sous-titres dans une autre langue au fur et à mesure qu'ils appara
 
 - **Votre son reste sur votre ordinateur.** La parole est reconnue sur votre propre ordinateur, hors ligne. L'audio
   n'est jamais mis en ligne, enregistré par le plugin ni envoyé où que ce soit.
-- **Seul ce que votre public peut entendre est sous-titré :** rien tant que le son de la source est coupé ou son
-  volume à zéro, que la touche push-to-talk (appuyer pour parler) n'est pas enfoncée, ou que la source est désactivée
-  ou ne fait pas partie de votre stream ou de votre enregistrement.
+- **Rien n'est sous-titré tant que le son de la source est coupé** ou son volume à zéro, que la touche push-to-talk
+  (appuyer pour parler) n'est pas enfoncée, ou que la source est désactivée ou ne fait pas partie de votre stream ou
+  de votre enregistrement.
 - **Aucun compte, aucun pistage.** Aucune connexion à un compte, aucune statistique d'utilisation, aucune télémétrie,
   aucun rapport de plantage, aucune recherche de mises à jour.
 - **En ligne uniquement quand vous cliquez.** Le plugin ne se connecte à Internet que lorsque vous appuyez sur

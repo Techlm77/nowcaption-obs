@@ -53,9 +53,9 @@ Untertitel in Echtzeit in eine andere Sprache, während sie erscheinen.
 
 - **Ihr Ton bleibt auf Ihrem Computer.** Die Sprache wird auf Ihrem eigenen Computer erkannt, offline. Audio wird nie
   hochgeladen, vom Plugin aufgezeichnet oder irgendwohin gesendet.
-- **Untertitelt wird nur, was Ihr Publikum hören kann:** nichts, solange die Quelle stummgeschaltet oder auf null
-  heruntergeregelt ist, die Push-To-Talk-Taste nicht gedrückt ist oder die Quelle ausgeschaltet oder nicht Teil Ihres
-  Streams oder Ihrer Aufnahme ist.
+- **Es wird nichts untertitelt, solange die Quelle stummgeschaltet** oder auf null heruntergeregelt ist, die
+  Push-To-Talk-Taste nicht gedrückt ist oder die Quelle ausgeschaltet oder nicht Teil Ihres Streams oder Ihrer
+  Aufnahme ist.
 - **Kein Konto, kein Tracking.** Keine Anmeldung, keine Analysen, keine Telemetrie, keine Absturzberichte, keine
   Update-Prüfungen.
 - **Nur online, wenn Sie klicken.** Das Plugin geht nur online, wenn Sie auf **… herunterladen** (Englisch oder eine

@@ -2,6 +2,8 @@
 // NowCaption for OBS: whether OBS puts out the sound of the source a filter is on (see output-tap.h).
 #include "obs/output-tap.h"
 
+#include <cmath>
+
 // OBS's mixer puts out silence for a source at this volume or below it, -80 dB (get_source_volume in obs-source.c, the
 // same in OBS 31 to 33).
 static const float SILENT_VOLUME = 0.0001f;
@@ -13,7 +15,7 @@ void OutputTap::captured(void *param, obs_source_t *source, const struct audio_d
 	// neither mixes nor monitors: hidden in its scene, or in no scene that is shown. Active: shown in the program, or
 	// in any other canvas whose sources OBS takes as on air (a vertical-video plugin's); a preview is not. The filter
 	// itself is asked too: it may have been turned off.
-	tap->decided_(!muted && obs_source_get_volume(source) > SILENT_VOLUME && obs_source_active(source) &&
+	tap->decided_(!muted && std::fabs(obs_source_get_volume(source)) > SILENT_VOLUME && obs_source_active(source) &&
 		      obs_source_enabled(tap->filter_));
 }
 

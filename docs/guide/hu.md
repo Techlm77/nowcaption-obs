@@ -50,9 +50,8 @@ fordítja le a feliratokat egy másik nyelvre.
 
 - **A hang a számítógépén marad.** A beszédfelismerés az Ön saját számítógépén történik, offline. A hang soha nem kerül
   feltöltésre vagy elküldésre sehová, és a bővítmény nem is rögzíti.
-- **Csak az kerül feliratra, amit a közönsége is hallhat:** semmi, amíg a forrás el van némítva vagy nullára van
-  halkítva, amíg a push-to-talk gomb nincs lenyomva, illetve amíg a forrás ki van kapcsolva, vagy nem része a
-  streamjének vagy a felvételének.
+- **Semmi sem jelenik meg feliratként, amíg a forrás el van némítva** vagy nullára van halkítva, amíg a push-to-talk
+  gomb nincs lenyomva, illetve amíg a forrás ki van kapcsolva, vagy nem része a streamjének vagy a felvételének.
 - **Nincs fiók, nincs követés.** Nincs bejelentkezés, nincs analitika, nincs telemetria, nincsenek hibajelentések,
   nincs frissítéskeresés.
 - **Csak akkor online, ha Ön kattint.** A bővítmény csak akkor kapcsolódik az internethez, amikor megnyomja a

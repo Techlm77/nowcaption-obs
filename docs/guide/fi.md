@@ -51,9 +51,8 @@ kielelle reaaliajassa sitä mukaa kuin se ilmestyy.
 
 - **Äänesi pysyy tietokoneellasi.** Puhe tunnistetaan omalla tietokoneellasi, ilman verkkoyhteyttä. Ääntä ei koskaan
   lähetetä verkkoon eikä minnekään muualle, eikä lisäosa tallenna sitä.
-- **Vain se, minkä yleisösi voi kuulla, tekstitetään:** ei mitään, kun lähde on mykistetty tai sen äänenvoimakkuus on
-  nollassa, kun puhepainiketta (push-to-talk) ei paineta tai kun lähde on pois päältä tai ei ole mukana striimissäsi
-  tai tallenteessasi.
+- **Mitään ei tekstitetä, kun lähde on mykistetty** tai sen äänenvoimakkuus on nollassa, kun puhepainiketta
+  (push-to-talk) ei paineta tai kun lähde on pois päältä tai ei ole mukana striimissäsi tai tallenteessasi.
 - **Ei tiliä, ei seurantaa.** Ei kirjautumista, ei analytiikkaa, ei telemetriaa, ei kaatumisraportteja, ei
   päivitystarkistuksia.
 - **Verkossa vain, kun napsautat.** Lisäosa muodostaa yhteyden verkkoon vain, kun painat **Lataa** (englanti tai muu

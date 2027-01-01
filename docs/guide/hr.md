@@ -52,8 +52,8 @@ stvarnom vremenu, dok se pojavljuju.
 
 - **Vaš zvuk ostaje na vašem računalu.** Govor se prepoznaje na vašem vlastitom računalu, izvanmrežno. Zvuk se nikada
   ne prenosi na internet, dodatak ga ne snima i nikamo se ne šalje.
-- **Titluje se samo ono što vaša publika može čuti:** ništa dok je zvuk izvora isključen ili stišan na nulu, dok tipka
-  push-to-talk nije pritisnuta ili dok je sam izvor isključen ili nije dio vašeg streama ili snimke.
+- **Ništa se ne titluje dok je zvuk izvora isključen** ili stišan na nulu, dok tipka push-to-talk (Stisni-za-govor)
+  nije pritisnuta ili dok je sam izvor isključen ili nije dio vašeg streama ili snimke.
 - **Bez računa, bez praćenja.** Bez prijave, bez analitike, bez telemetrije, bez izvješća o rušenju, bez provjera
   ažuriranja.
 - **Na mreži samo kad kliknete.** Dodatak se povezuje s internetom samo kad pritisnete **Preuzmi** (engleski ili neki

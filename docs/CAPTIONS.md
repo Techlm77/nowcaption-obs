@@ -46,9 +46,9 @@ The captions shown in the video keep every letter.
 
 ## Muted sources
 
-Only what your audience can hear is captioned: nothing while the source is muted, turned down to zero, push-to-talk is
-not pressed, the source is off, or it is not on air. That goes for the captions on screen, in the stream and in the
-subtitle file.
+Nothing is captioned while the source is muted or turned down to zero, while push-to-talk is not pressed, or while the
+source is off or not on air (not part of your stream or recording). That goes for the captions on screen, in the stream
+and in the subtitle file.
 
 | Nothing is captioned while | That is |
 |---|---|
@@ -61,15 +61,16 @@ subtitle file.
 
 Words you said just before you muted still appear. What you say after you unmute starts a new line.
 
-**Vertical video:** a source that is on air only in a second canvas, such as the one of the Aitum Vertical plugin, is
-captioned too.
+**Vertical video:** a source that is on air only in a second canvas, such as the Aitum Vertical plugin's, is captioned
+too.
 
 Some outputs show a source without OBS counting it as on air, and a source that is shown nowhere else is not captioned.
 These are OBS's Virtual Camera when it is set to a scene or source of its own (it carries no sound), and plugins that
 record or send out one source by itself, such as Source Record.
 
-**To caption a source your viewers should not hear,** leave it unmuted with its volume up, and untick its tracks in
-OBS's **Advanced Audio Properties**. Such a source is captioned on purpose, and so is one set to **Monitor Only**.
+**To caption a sound without putting it in the stream,** leave its source unmuted with its volume up, and untick all its
+tracks in OBS's **Advanced Audio Properties**. A source with no track ticked is still captioned, and so is one set to
+**Monitor Only**.
 
 ## Word fixes and profanity filter
 

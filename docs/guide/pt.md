@@ -54,9 +54,8 @@ legendas para outro idioma à medida que elas aparecem, em tempo real.
 
 - **O seu som fica no seu computador.** A fala é reconhecida no seu próprio computador, offline. O áudio nunca é
   enviado para a internet, gravado pelo plugin nem mandado para lugar nenhum.
-- **Só é legendado o que o seu público pode ouvir:** nada enquanto a fonte está no mudo ou com o volume no zero,
-  enquanto a tecla de pressionar para falar não está pressionada, ou enquanto a fonte está desativada ou não faz parte
-  da sua transmissão ou gravação.
+- **Nada é legendado enquanto a fonte está no mudo** ou com o volume no zero, enquanto a tecla de pressionar para
+  falar não está pressionada, ou enquanto a fonte está desativada ou não faz parte da sua transmissão ou gravação.
 - **Sem conta, sem rastreamento.** Sem login, sem análises, sem telemetria, sem relatórios de falhas, sem verificação
   de atualizações.
 - **Online só quando você clica.** O plugin só se conecta à internet quando você pressiona **Baixar** (inglês ou

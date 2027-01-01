@@ -714,9 +714,8 @@ starts captions in Vietnamese (`test-catalogue`). Vietnamese has no profanity li
 ## Muted sources (0.1.16)
 
 Up to 0.1.15, what was said while the source was muted was captioned: OBS gives a filter its source's sound before it
-decides whether to put it out. Since 0.1.16 only what OBS puts out is captioned, so nothing is while the source is
-muted, turned down to zero or not on air. Checked on Linux, 1 January 2027, with OBS Studio 33.0.3, 0.1.15 and 0.1.16
-side by side:
+decides whether to put it out. Since 0.1.16 nothing is captioned while the source is muted, turned down to zero or not
+on air. Checked on Linux, 1 January 2027, with OBS Studio 33.0.3, 0.1.15 and 0.1.16 side by side:
 
 | Check | 0.1.15 | 0.1.16 |
 |---|---|---|
